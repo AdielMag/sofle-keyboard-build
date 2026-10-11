@@ -6,30 +6,24 @@ A custom Sofle with a clean floating profile, rounded case edges, hidden fastene
 
 ## The complete view
 
-<img src="docs/v11/turntable.gif" alt="Sofle V11 rotating view" width="720" />
-
-[Interactive 360](https://files.instinct.com/285sb4guab1d-sofle-v11-360-and-layers) · [Offline viewer](docs/v11/viewer.html)
-
-The spin plays here. For arrows, swipe and rotate/pause, use the owner-only interactive viewer.
+https://github.com/user-attachments/assets/463d3774-02fd-4593-bc39-f93a8091ba5f
 
 ## Layers in motion
 
-https://github.com/user-attachments/assets/2f2a3e79-7543-4930-b9a3-250ee79c9889
+https://github.com/user-attachments/assets/23d25edc-65cb-439b-ac6f-1324d0e56289
+
+The showcase reveals the case layers, then turns underneath to show the four folding stands in their sockets. Right-side stands open in the opposite direction for tenting.
 
 <details>
-<summary>Looping showcase and annotated layer guide</summary>
+<summary>Exploded layer guide</summary>
 
-![V11 layers showcase](docs/v11/layers-motion.gif)
-
-![V11 exploded layers](docs/v11/layers.png)
-
-[Download the MP4](docs/v11/layers-motion.mp4)
+<img src="https://github.com/user-attachments/assets/7874b379-b5d0-4fc9-83f9-518716a5513d" alt="Sofle V11 exploded layers with navy shells and slate-blue keycaps" width="720" />
 
 </details>
 
 ### Prototype, not a print release
 
-V11 is a visual CAD review. Keycaps are stand-ins; electronics are not modeled. Physical fit, cable reach, touch sensing and print tolerances still need real parts. The saved V9 CAD remains the current file release.
+V11 is a visual CAD review, not a physically validated build. The renders use THT-style slate-blue shine-through caps, a full-glass narrow SSD1306 OLED, and visual models of the purchased folding stands. OLED dimensions and stand mechanisms still need checking against the delivered parts. The OLED surround and encoder trim are proposed render-only inserts, not changes to the printable CAD. Physical fit, cable reach, touch sensing and print tolerances remain to verify. The saved V9 CAD remains the current file release.
 
 ---
 
