@@ -1,31 +1,42 @@
-# Sofle keyboard build
+# Sofle V11
 
-A custom wireless Sofle split keyboard with RGB, a TPS65 trackpad integrated into the right half, a removable battery bottom and a 3D-printed case. The aim is a clean surface, rounded edges, no exposed top screws, and a trackpad level with the keycap tops.
+Wireless split keyboard · RGB · integrated TPS65 trackpad
 
-![V9 assembled model](docs/renders/assembled_preview.png)
+A custom Sofle with a clean floating profile, rounded case edges, hidden fasteners and removable battery bottoms.
 
-## V11 showcase
+## The complete view
 
-[Open the interactive 360 viewer](https://files.instinct.com/285sb4guab1d-sofle-v11-360-and-layers) - click arrows, swipe, use keyboard arrows, or rotate/pause. Owner-only viewing.
+<img src="docs/v11/turntable.gif" alt="Sofle V11 rotating view" width="720" />
 
-[![V11 turntable](docs/v11/turntable.gif)](https://files.instinct.com/285sb4guab1d-sofle-v11-360-and-layers)
+[Interactive 360](https://files.instinct.com/285sb4guab1d-sofle-v11-360-and-layers) · [Offline viewer](docs/v11/viewer.html)
 
-### Layers in motion
+The spin plays here. For arrows, swipe and rotate/pause, use the owner-only interactive viewer.
 
-[![V11 layers showcase](docs/v11/layers-motion.gif)](docs/v11/layers-motion.mp4)
+## Layers in motion
 
-[Watch or download the MP4](docs/v11/layers-motion.mp4) · [Download the offline 360 viewer](docs/v11/viewer.html)
+https://github.com/user-attachments/assets/2f2a3e79-7543-4930-b9a3-250ee79c9889
 
 <details>
-<summary>Annotated layer guide</summary>
+<summary>Looping showcase and annotated layer guide</summary>
+
+![V11 layers showcase](docs/v11/layers-motion.gif)
 
 ![V11 exploded layers](docs/v11/layers.png)
 
+[Download the MP4](docs/v11/layers-motion.mp4)
+
 </details>
 
-V11 is a visual CAD review. Keycaps are stand-ins; electronics are not modeled. Physical fit, cable reach, touch sensing and print tolerances still need real parts. The V11 CAD release has not replaced the saved V9 files below.
+### Prototype, not a print release
 
-## Current status
+V11 is a visual CAD review. Keycaps are stand-ins; electronics are not modeled. Physical fit, cable reach, touch sensing and print tolerances still need real parts. The saved V9 CAD remains the current file release.
+
+---
+
+<details>
+<summary>Build status, files and technical notes</summary>
+
+## Build status
 
 **October 11, 2026:** V9 is approved for private file delivery and saved in Drive. It is a development prototype, not a physically validated production design. Vendor re-quotes and V9 sends are on hold. No print order has been placed.
 
@@ -105,6 +116,9 @@ Magnets and the TPS65 are ordered. **Rubber feet still need to be bought.** Full
 2. Dry-fit the populated PCB, controller, sockets, battery leads and sensor cable. Check full key travel and touch sensing before a full case print.
 3. Decide whether to buy a printer or resume vendor quotes. Existing prices are historical and do not quote V9.
 4. Build and test firmware for both halves, TPS65, keymap, RGB and power management.
+
+
+</details>
 
 ## Source and attribution
 
