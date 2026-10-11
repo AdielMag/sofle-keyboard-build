@@ -1,0 +1,31 @@
+{
+  "0p8_right_shell_tolerance_box_overlap_mm3": 0.0,
+  "0p8_right_keyplate_tolerance_box_overlap_mm3": 0.0,
+  "0p8_test_cover_0p8_tolerance_box_overlap_mm3": 0.0,
+  "1p0_right_shell_tolerance_box_overlap_mm3": 0.0,
+  "1p0_right_keyplate_tolerance_box_overlap_mm3": 0.0,
+  "1p0_test_cover_1p0_tolerance_box_overlap_mm3": 0.0,
+  "1p2_right_shell_tolerance_box_overlap_mm3": 0.0,
+  "1p2_right_keyplate_tolerance_box_overlap_mm3": 0.0,
+  "1p2_test_cover_1p2_tolerance_box_overlap_mm3": 0.0,
+  "pcb_max_mm": [
+    49.2,
+    65.2
+  ],
+  "well_mm": [
+    50.6,
+    66.6
+  ],
+  "residual_side_clearance_with_pcb_max_cavity_minus_0p3_and_centering_0p2_mm": 0.35,
+  "position_error_budget_radial_per_part_mm": 0.2,
+  "screw_hole_nominal_mm": 3.4,
+  "screw_hole_min_assumed_mm": 3.1,
+  "m2_max_assumed_mm": 2.0,
+  "minimum_radial_screw_clearance_mm": 0.55,
+  "two_part_radial_axis_error_budget_mm": 0.4,
+  "remaining_radial_margin_mm": 0.15,
+  "cable_connector_proof": "BLOCKED missing exact dimensions/model",
+  "insert_head_proof": "BLOCKED exact hardware dimensions or fit coupon missing",
+  "seating_style": "on flat shell top, not a press-in lid pocket",
+  "physical_warp_flatness": "must be measured by printer; not proved by nominal CAD"
+}

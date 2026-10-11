@@ -1,0 +1,70 @@
+[
+  {
+    "side": "left",
+    "stand_centers": [
+      [
+        13.25,
+        -20.5
+      ],
+      [
+        35,
+        -94.5
+      ]
+    ],
+    "stand_to_exterior_min_mm": 2.1299687398044878,
+    "stand_to_counterbore_min_mm": 1.902000000000001,
+    "stand_to_foot_pocket_min_mm": 4.0,
+    "counterbore_to_exterior_min_mm": 2.5715062795249546,
+    "foot_to_exterior_min_mm": 5.588721927037659,
+    "counterbore_to_foot_min_mm": 2.1192403522471306,
+    "counterbore_to_counterbore_min_mm": 46.02362618966788,
+    "foot_to_foot_min_mm": 62.66342339767683,
+    "stand_to_stand_min_mm": 53.400000000000006,
+    "stand_roof_mm": 2.1,
+    "foot_roof_mm": 6.3,
+    "battery_tray_wall_mm": 1.8,
+    "bottom_screw_boss_radial_wall_mm": 3.35,
+    "bottom_recessed_screw_head_roof_shoulder_mm": 3.5,
+    "shell_insert_boss_radial_wall_mm": 3.0,
+    "stand_hardware_clearance_dimensions_mm": [
+      65.6,
+      20.6,
+      5.4
+    ],
+    "outer_outline_change_mm2": 0.0
+  },
+  {
+    "side": "right",
+    "stand_centers": [
+      [
+        -13.25,
+        -20.5
+      ],
+      [
+        -35,
+        -94.5
+      ]
+    ],
+    "stand_to_exterior_min_mm": 2.1299687397975458,
+    "stand_to_counterbore_min_mm": 1.902000000000001,
+    "stand_to_foot_pocket_min_mm": 4.0,
+    "counterbore_to_exterior_min_mm": 2.5715062795222146,
+    "foot_to_exterior_min_mm": 5.5887219270387485,
+    "counterbore_to_foot_min_mm": 2.119240352247126,
+    "counterbore_to_counterbore_min_mm": 46.02362618966788,
+    "foot_to_foot_min_mm": 39.87009606399358,
+    "stand_to_stand_min_mm": 53.400000000000006,
+    "stand_roof_mm": 2.1,
+    "foot_roof_mm": 6.3,
+    "battery_tray_wall_mm": 1.8,
+    "bottom_screw_boss_radial_wall_mm": 3.35,
+    "bottom_recessed_screw_head_roof_shoulder_mm": 3.5,
+    "shell_insert_boss_radial_wall_mm": 3.0,
+    "stand_hardware_clearance_dimensions_mm": [
+      65.6,
+      20.6,
+      5.4
+    ],
+    "outer_outline_change_mm2": 0.0
+  }
+]
