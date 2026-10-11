@@ -4,6 +4,27 @@ A custom wireless Sofle split keyboard with RGB, a TPS65 trackpad integrated int
 
 ![V9 assembled model](docs/renders/assembled_preview.png)
 
+## V11 showcase
+
+[Open the interactive 360 viewer](https://files.instinct.com/285sb4guab1d-sofle-v11-360-and-layers) - click arrows, swipe, use keyboard arrows, or rotate/pause. Owner-only viewing.
+
+[![V11 turntable](docs/v11/turntable.gif)](https://files.instinct.com/285sb4guab1d-sofle-v11-360-and-layers)
+
+### Layers in motion
+
+[![V11 layers showcase](docs/v11/layers-motion.gif)](docs/v11/layers-motion.mp4)
+
+[Watch or download the MP4](docs/v11/layers-motion.mp4) · [Download the offline 360 viewer](docs/v11/viewer.html)
+
+<details>
+<summary>Annotated layer guide</summary>
+
+![V11 exploded layers](docs/v11/layers.png)
+
+</details>
+
+V11 is a visual CAD review. Keycaps are stand-ins; electronics are not modeled. Physical fit, cable reach, touch sensing and print tolerances still need real parts. The V11 CAD release has not replaced the saved V9 files below.
+
 ## Current status
 
 **October 11, 2026:** V9 is approved for private file delivery and saved in Drive. It is a development prototype, not a physically validated production design. Vendor re-quotes and V9 sends are on hold. No print order has been placed.
