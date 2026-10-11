@@ -29,6 +29,6 @@ jobs:
           rm .github/workflows/import-v11-visuals.yml
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add docs/v11 _v11_import _v11_labels .github/workflows/import-v11-visuals.yml
+          git add -A docs/v11 _v11_labels .github/workflows/import-v11-visuals.yml
           git commit -m 'Update V11 showcase with approved typography'
           git push
