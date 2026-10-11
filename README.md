@@ -6,24 +6,32 @@ A custom Sofle with a clean floating profile, rounded case edges, hidden fastene
 
 ## The complete view
 
-https://github.com/user-attachments/assets/463d3774-02fd-4593-bc39-f93a8091ba5f
+https://github.com/user-attachments/assets/92d166ab-10d2-4d03-b808-2b1bcb8cc092
 
 ## Layers in motion
 
-https://github.com/user-attachments/assets/23d25edc-65cb-439b-ac6f-1324d0e56289
+https://github.com/user-attachments/assets/9514d573-8af4-40d0-a358-ed4e446dfc03
 
 The showcase reveals the case layers, then turns underneath to show the four folding stands in their sockets. Right-side stands open in the opposite direction for tenting.
 
 <details>
 <summary>Exploded layer guide</summary>
 
-<img src="https://github.com/user-attachments/assets/7874b379-b5d0-4fc9-83f9-518716a5513d" alt="Sofle V11 exploded layers with navy shells and slate-blue keycaps" width="720" />
+<img src="https://github.com/user-attachments/assets/be5ac097-fdb1-4a5a-961b-4adce5a67a13" alt="Sofle V11 exploded layers with navy shells and slate-blue keycaps" width="720" />
 
 </details>
 
-### Prototype, not a print release
+### Updated development CAD
 
-V11 is a visual CAD review, not a physically validated build. The renders use THT-style slate-blue shine-through caps, a full-glass narrow SSD1306 OLED, and visual models of the purchased folding stands. OLED dimensions and stand mechanisms still need checking against the delivered parts. The OLED surround and encoder trim are proposed render-only inserts, not changes to the printable CAD. Physical fit, cable reach, touch sensing and print tolerances remain to verify. The saved V9 CAD remains the current file release.
+V11 now includes the filled and rounded left underside, exposed screw service access, and outer-edge silicone seats on both bottoms. All seven STEP solids are valid, seven STL meshes are watertight, and the four stand sockets retain 65.6 x 20.6 x 5.4mm clearance. This is development CAD, not a physically validated build.
+
+The renders use THT-style slate-blue shine-through caps, full-glass narrow SSD1306 OLED, and visual models of the purchased folding stands. The OLED surround and encoder trim remain render-only inserts. Actual hardware fit, silicone adhesion, stand-stop desk contact, cable reach, touch sensing and print tolerances need testing. The deployed-stand animation does not prove all four tips touch together.
+
+#### Outer-edge silicone
+
+Use black self-adhesive silicone, **300x10x2mm**, **1PCS** from [XT-Home Store on AliExpress](https://he.aliexpress.com/item/1005008131582629.html?gatewayAdapt=glo2isr). Observed October 12: ILS3.76 plus ILS11.34 economy shipping before checkout tax, not purchased. Cut two 54mm lengths; about 7mm of the width sits on each underside seat and the rest returns around the outer lower edge. The 0.5mm seat leaves nominally 1.5mm proud. Test bend compliance and adhesive on an edge coupon first. Thickness adds cushioning, not a guaranteed friction coefficient.
+
+[Download the updated V11 STEP/STL development package](https://drive.google.com/file/d/1MwyvHQJrw8hHP6b1wnnak9-1JZhYnWLA/view?usp=drivesdk&authuser=adiel12430%40gmail.com). The private Drive package includes build notes and checks; GitHub binary import is still pending. V9 remains archived separately; do not mix V9 and V11 bodies.
 
 ---
 
@@ -44,7 +52,7 @@ V11 is a visual CAD review, not a physically validated build. The renders use TH
 
 | Path | Contents |
 | --- | --- |
-| [case/v9/](case/v9/) | Current CAD, individual STLs, all-parts 3MFs, bed layouts, coupons and measurements |
+| [case/v9/](case/v9/) | Prior V9 CAD, individual STLs, all-parts 3MFs, bed layouts, coupons and measurements |
 | [case/v9/print/PRINT_NOTES.md](case/v9/print/PRINT_NOTES.md) | Printing orientation and limitations |
 | [case/v9/DESIGN_REVIEW.md](case/v9/DESIGN_REVIEW.md) | V9 changes and measured bottom walls |
 | [case/archive/](case/archive/) | V6, V7 and V8 historical packages, not current print files |
@@ -102,7 +110,7 @@ These are measured cutout webs and selected structural features, not a claim tha
 
 The kit is the long pole, with an estimated arrival around **November 8, 2026**. Stands were estimated around **October 24, 2026**; most other AliExpress parts were estimated October 24-30. These are recorded order estimates, not live tracking promises.
 
-Magnets and the TPS65 are ordered. **Rubber feet still need to be bought.** Full tracker: [parts and orders](planning/parts-and-orders.md).
+Magnets and the TPS65 are ordered. **The V11 edge silicone still needs to be bought; old round rubber feet are superseded in V11.** Full tracker: [parts and orders](planning/parts-and-orders.md).
 
 ## Next steps
 
