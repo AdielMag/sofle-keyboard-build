@@ -10,32 +10,34 @@ A custom Sofle with a clean floating profile, rounded case edges, hidden fastene
 
 An eight-second orbit, rendered at 30fps with 240 distinct angles.
 
-https://github.com/user-attachments/assets/86b189f2-f82f-46cd-8cf1-e2cc42f1a440
+https://github.com/user-attachments/assets/9514b6b6-2cd0-44a9-94af-83d790d92aad
 
 ## Inside Sofle Touch
 
 A 30fps layer reveal, followed by the mounted folding stands.
 
-https://github.com/user-attachments/assets/d1754fab-e997-40ef-87e7-cd39335f71c7
+https://github.com/user-attachments/assets/fdbf1e5a-5e5d-4914-9c09-314706ec0149
 
 The showcase separates the keycaps, 58 Brown switches, plates, PCB references, shells and bottoms before turning underneath. Right-side stands open in the opposite direction for tenting.
 
 <details>
 <summary>Exploded layer guide</summary>
 
-<img src="https://github.com/user-attachments/assets/2ef45cc9-b13c-4080-9bfc-f7a9fd1a5037" alt="Sofle V11 exploded layers with navy shells and slate-blue keycaps" width="720" />
+<img src="https://github.com/user-attachments/assets/ac695de6-4eb2-4f3e-bb9b-a7e3d0a120aa" alt="Sofle V11 exploded layers with navy shells and slate-blue keycaps" width="720" />
 
 </details>
 
 ### Updated development CAD
 
-V11 now includes the filled and rounded left underside, exposed screw service access, and outer-edge silicone seats on both bottoms. All seven STEP solids are valid, seven STL meshes are watertight, and the four stand sockets retain 65.6 x 20.6 x 5.4mm clearance. This is development CAD, not a physically validated build.
+V11 now includes the filled and rounded left underside, exposed screw service access, and one straight underside silicone seat near the outer edge of each bottom. All seven STEP solids are valid, seven STL meshes are watertight, and the four stand sockets retain 65.6 x 20.6 x 5.4mm clearance. This is development CAD, not a physically validated build.
 
 The renders use THT-style slate-blue shine-through caps, 58 clear-housing Outemu GTMX LOW Brown switch references, full-glass narrow SSD1306 OLED, and visual models of the purchased folding stands. The switch dimensions and green PCB outlines are illustrative, not measured hardware or PCB manufacturing files. The OLED surround and encoder trim remain render-only inserts. Actual hardware fit, silicone adhesion, stand-stop desk contact, cable reach, touch sensing and print tolerances need testing. The deployed-stand animation does not prove all four tips touch together.
 
+<img src="https://github.com/user-attachments/assets/1cbd657d-c8b8-4f61-9fba-e9d6cebe7f59" alt="Sofle Touch underside with one straight flat strip per half" width="720" />
+
 #### Outer-edge silicone
 
-Use black self-adhesive silicone, **300x10x2mm**, **1PCS** from [XT-Home Store on AliExpress](https://he.aliexpress.com/item/1005008131582629.html?gatewayAdapt=glo2isr). Observed October 12: ILS3.76 plus ILS11.34 economy shipping before checkout tax, not purchased. Cut two 54mm lengths; about 7mm of the width sits on each underside seat and the rest returns around the outer lower edge. The 0.5mm seat leaves nominally 1.5mm proud. Test bend compliance and adhesive on an edge coupon first. Thickness adds cushioning, not a guaranteed friction coefficient.
+Use black self-adhesive silicone, **300x10x2mm**, **1PCS** from [XT-Home Store on AliExpress](https://he.aliexpress.com/item/1005008131582629.html?gatewayAdapt=glo2isr). Earlier observation on October 12: ILS3.76 plus ILS11.34 economy shipping before checkout tax, not purchased. Cut two flat 54 x 7mm strips from the sheet, one per half. Each sits entirely underneath near the outer edge, with no side wrap, bevel or rounded profile. The straight 0.5mm seat is inset at least 1.07mm from the outer edge and leaves nominally 1.5mm proud. Test the adhesive and desk contact on a printed coupon first. Thickness adds cushioning, not a guaranteed friction coefficient.
 
 [Download the updated V11 STEP/STL development package](https://drive.google.com/file/d/1MwyvHQJrw8hHP6b1wnnak9-1JZhYnWLA/view?usp=drivesdk&authuser=adiel12430%40gmail.com). The private Drive package includes build notes and checks; GitHub binary import is still pending. V9 remains archived separately; do not mix V9 and V11 bodies.
 
