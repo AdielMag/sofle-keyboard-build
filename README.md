@@ -1,23 +1,29 @@
-# Sofle V11
+# Sofle Touch
 
-Wireless split keyboard · RGB · integrated TPS65 trackpad
+**Wireless split keyboard · integrated TPS65 trackpad · RGB**
+
+Sofle Touch is our custom Sofle build. **V11** is the current development CAD revision.
 
 A custom Sofle with a clean floating profile, rounded case edges, hidden fasteners and removable battery bottoms.
 
-## The complete view
+## A closer look
 
-https://github.com/user-attachments/assets/92d166ab-10d2-4d03-b808-2b1bcb8cc092
+An eight-second orbit, rendered at 30fps with 240 distinct angles.
 
-## Layers in motion
+https://github.com/user-attachments/assets/86b189f2-f82f-46cd-8cf1-e2cc42f1a440
 
-https://github.com/user-attachments/assets/9514d573-8af4-40d0-a358-ed4e446dfc03
+## Inside Sofle Touch
 
-The showcase reveals the case layers, then turns underneath to show the four folding stands in their sockets. Right-side stands open in the opposite direction for tenting.
+A 30fps layer reveal, followed by the mounted folding stands.
+
+https://github.com/user-attachments/assets/d1754fab-e997-40ef-87e7-cd39335f71c7
+
+The showcase separates the keycaps, 58 Brown switches, plates, PCB references, shells and bottoms before turning underneath. Right-side stands open in the opposite direction for tenting.
 
 <details>
 <summary>Exploded layer guide</summary>
 
-<img src="https://github.com/user-attachments/assets/be5ac097-fdb1-4a5a-961b-4adce5a67a13" alt="Sofle V11 exploded layers with navy shells and slate-blue keycaps" width="720" />
+<img src="https://github.com/user-attachments/assets/2ef45cc9-b13c-4080-9bfc-f7a9fd1a5037" alt="Sofle V11 exploded layers with navy shells and slate-blue keycaps" width="720" />
 
 </details>
 
@@ -25,7 +31,7 @@ The showcase reveals the case layers, then turns underneath to show the four fol
 
 V11 now includes the filled and rounded left underside, exposed screw service access, and outer-edge silicone seats on both bottoms. All seven STEP solids are valid, seven STL meshes are watertight, and the four stand sockets retain 65.6 x 20.6 x 5.4mm clearance. This is development CAD, not a physically validated build.
 
-The renders use THT-style slate-blue shine-through caps, full-glass narrow SSD1306 OLED, and visual models of the purchased folding stands. The OLED surround and encoder trim remain render-only inserts. Actual hardware fit, silicone adhesion, stand-stop desk contact, cable reach, touch sensing and print tolerances need testing. The deployed-stand animation does not prove all four tips touch together.
+The renders use THT-style slate-blue shine-through caps, 58 clear-housing Outemu GTMX LOW Brown switch references, full-glass narrow SSD1306 OLED, and visual models of the purchased folding stands. The switch dimensions and green PCB outlines are illustrative, not measured hardware or PCB manufacturing files. The OLED surround and encoder trim remain render-only inserts. Actual hardware fit, silicone adhesion, stand-stop desk contact, cable reach, touch sensing and print tolerances need testing. The deployed-stand animation does not prove all four tips touch together.
 
 #### Outer-edge silicone
 
