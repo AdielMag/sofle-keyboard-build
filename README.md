@@ -17,12 +17,22 @@ The OLED bezel is a real eighth printable part. Its hidden screws attach to a pl
 
 </details>
 
-The earlier orbit/showcase videos are retired from this README because their visual trim was not the printable geometry. New videos are being rendered from the same CAD-backed scene as these images. Screen text and RGB are simulated, not implemented firmware.
+## Current videos
+
+8-second orbit, rendered from the current exported case geometry:
+
+https://github.com/user-attachments/assets/374409c2-dd60-46ee-b6e8-1e6047b0e55d
+
+12-second layer reveal and folding-stand showcase from the same scene:
+
+https://github.com/user-attachments/assets/80c7520f-9390-4129-8375-dc7f37e87102
+
+The real bezel moves with its plate and the OLED with its main PCB in the layer reveal. The animation separates layers for viewing, not an assembly instruction. The earlier videos with render-only case trim are superseded. Screen text and RGB are simulated, not implemented firmware.
 
 ## Current files
 
 - [V11 STEP/STL CAD package](https://drive.google.com/file/d/1MwyvHQJrw8hHP6b1wnnak9-1JZhYnWLA/view?usp=drivesdk&authuser=adiel12430%40gmail.com): eight mechanical parts, two non-printable sourced board references, checks and source notes.
-- [V11 all-assets package](https://drive.google.com/file/d/10LAgMbvsPsUhagOOtQMLrTfmobDDB2EJ/view?usp=drivesdk&authuser=adiel12430%40gmail.com): same CAD, editable Blender scene, source scripts, assembly notes and current static views.
+- [V11 all-assets package](https://drive.google.com/file/d/10LAgMbvsPsUhagOOtQMLrTfmobDDB2EJ/view?usp=drivesdk&authuser=adiel12430%40gmail.com): same CAD, editable Blender scene, source scripts, assembly notes, current static views and both new videos.
 - [Five hardware checks](planning/verify-on-hardware.md).
 - [Parts and orders](planning/parts-and-orders.md), [vendor records](planning/vendor-quotes.md) and [quote threads](planning/print-quote-threads.md).
 
