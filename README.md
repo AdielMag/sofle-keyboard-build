@@ -2,33 +2,29 @@
 
 **Wireless split keyboard · integrated TPS65 trackpad · RGB**
 
-V11 is the current development CAD, revised 13 October 2026: rounded navy shells, slate-blue THT-style caps, left OLED/encoder, right TPS65 and flat underside strips. The render keeps a clean, flush-looking top with no visible trackpad screws. Real cap seating and physical fit are not yet proved.
+V11 is the current development CAD, revised 14 October 2026: rounded navy shells, slate-blue THT-style caps, left OLED/encoder, right TPS65 and flat underside strips. The render keeps a clean, flush-looking top with no visible trackpad screws. Real cap seating and physical fit are not yet proved.
 
-## A closer look
+## Current CAD-backed views
 
-Eight-second orbit, 30fps and 240 distinct angles, with the corrected OLED surround and sourced stack.
+The OLED bezel is a real eighth printable part. Its hidden screws attach to a plate support routed around the screen's entire insertion path. The encoder platform is printed with the left plate and connects all around, without small struts or side gaps.
 
-https://github.com/user-attachments/assets/d8abccc4-2704-44aa-b761-b6950b700e1e
-
-## Inside Sofle Touch
-
-Twelve-second 30fps layer reveal and folding-stand showcase. The stand motion is a visual reference, not proof that all four tips touch together.
-
-https://github.com/user-attachments/assets/6d000f19-2563-46ea-bc2a-6a64306a3c59
+<img src="https://github.com/user-attachments/assets/d5153700-dc43-4016-8079-145a7f9c519b" alt="Real OLED bezel and continuous encoder platform in the current CAD" width="720" />
 
 <details>
-<summary>Exploded layers and OLED detail</summary>
+<summary>Underside and seated assembly</summary>
 
-<img src="https://github.com/user-attachments/assets/0c84dd85-5b07-4517-a1a8-d64c31d9847f" alt="Current sourced stack with separated caps, switches, plates, PCB references, shells and bottoms" width="720" />
+<img src="https://github.com/user-attachments/assets/991969e2-6cd4-4979-8f49-bb4c1b638e20" alt="Plate underside with clear OLED insertion corridor and continuous encoder wall" width="720" />
 
-<img src="https://github.com/user-attachments/assets/b08a4e0f-ce64-4d89-b5e3-012a3dfef79d" alt="Rounded left OLED surround, aligned to sourced header and module drawing" width="720" />
+<img src="SEATED_URL" alt="Connected OLED seated through the clear support corridor" width="720" />
 
 </details>
 
+The earlier orbit/showcase videos are retired from this README because their visual trim was not the printable geometry. New videos are being rendered from the same CAD-backed scene as these images. Screen text and RGB are simulated, not implemented firmware.
+
 ## Current files
 
-- [V11 STEP/STL CAD package](https://drive.google.com/file/d/1MwyvHQJrw8hHP6b1wnnak9-1JZhYnWLA/view?usp=drivesdk&authuser=adiel12430%40gmail.com): seven mechanical parts, two non-printable sourced board references, checks and source notes.
-- [V11 all-assets package](https://drive.google.com/file/d/10LAgMbvsPsUhagOOtQMLrTfmobDDB2EJ/view?usp=drivesdk&authuser=adiel12430%40gmail.com): same CAD, editable Blender scene, source scripts, review images and current videos.
+- [V11 STEP/STL CAD package](https://drive.google.com/file/d/1MwyvHQJrw8hHP6b1wnnak9-1JZhYnWLA/view?usp=drivesdk&authuser=adiel12430%40gmail.com): eight mechanical parts, two non-printable sourced board references, checks and source notes.
+- [V11 all-assets package](https://drive.google.com/file/d/10LAgMbvsPsUhagOOtQMLrTfmobDDB2EJ/view?usp=drivesdk&authuser=adiel12430%40gmail.com): same CAD, editable Blender scene, source scripts, assembly notes and current static views.
 - [Five hardware checks](planning/verify-on-hardware.md).
 - [Parts and orders](planning/parts-and-orders.md), [vendor records](planning/vendor-quotes.md) and [quote threads](planning/print-quote-threads.md).
 
@@ -39,20 +35,20 @@ Both Drive packages are private. CAD binaries are delivered through Drive; GitHu
 - All 58 switch seats are 1.5mm. Local underside pockets preserve thicker perimeter/ribs.
 - PCB bottom/top is 16.9/18.5mm, from the sourced PG618 family flange-to-board stack. The original board-height visual has been replaced.
 - Controller-border relief and PCB supports now clear the sourced full board outline. Ten slim necks pass through the 4.1mm mounting bores with 0.25mm nominal radial gap; broad bosses sit 0.3mm below the board.
-- Maximum sourced switch body/flange envelopes clear all 58 openings. Seven CAD parts are valid single solids, with watertight STL meshes. Sourced PCB-to-case/plate/bottom intersections and same-half mechanical overlaps are zero.
+- Maximum sourced switch body/flange envelopes clear all 58 openings. Eight CAD parts are valid single solids, with watertight STL meshes. Sourced PCB-to-case/plate/bottom intersections and same-half mechanical overlaps are zero.
 - Plate hardware: ten M2x8 screws and ten M2 inserts, 3mm long, OD 3.2. Nominal 2.7mm screw engagement and 0.5mm tip margin. Install inserts from the detached shell underside before PCB/plate assembly. All ten installation paths clear in CAD.
 - Trackpad cover uses four M2x5 screws from below into four M2 inserts, 3mm long. The 1.0mm touch skin and flat top are retained. Four driver paths clear; the stated sensor envelope remains clear. Magnets are no longer the cover retention method.
 - One flat 54 x 7 x 2mm silicone strip sits under each outer edge. Four stand recesses remain 65.6 x 20.6 x 5.4mm for the purchased nominal 65 x 20 x 5mm stands.
 
-These are envelope checks against cited reference geometry, not a physical-fit or print guarantee. The package's STACK_REVIEW.md, check JSON and source ledger contain details.
+These are envelope checks against cited reference geometry, not a physical-fit or print guarantee. The package's ASSEMBLY.md, release_gate.json, insertion_checks.json and source ledger contain details. All case geometry is shared between exported CAD and the render; purchased hardware remains nominal source references, not exact delivered component models.
 
 ## OLED size and location
 
 Panda's narrow 0.91-inch 128 x 32 module is 38 x 12mm PCB with 30 x 11.5mm glass and 22.384 x 5.58mm active pixels. The kit photo shows this narrow family, not the square 0.96-inch display. The model was already correctly sized; the surround was asymmetric and sharp.
 
-The surround now has 1mm outer corner radii, a softened lip and 0.2mm window allowance around each glass edge. Position is aligned to J3 on the sourced official RGB board and the drawing's 2.19mm header/end offset. The previous visual moved 0.508mm left and 0.447mm up. Exact supplied clone/header and mounted height remain arrival checks.
+The surround now has 1mm outer corner radii, a softened lip and 0.2mm window allowance around each glass edge. Position is aligned to J3 on the sourced official RGB board and the drawing's 2.19mm header/end offset. The previous visual moved 0.508mm left and 0.447mm up. Exact supplied clone/header and mounted height remain arrival checks. Verify OLED bezel height over the real MCU socket and header before printing. The nominal OLED PCB bottom is Z24, only 5.5mm above main PCB top Z18.5; source module dimensions do not prove that installed electronics stack. Check real encoder body/shaft and knob seating height too.
 
-The OLED surround and encoder trim are render-only. They are not printable attached parts in the seven-part CAD package. The cap seat height is also a visual reference, so the apparent cap/cover flushness is not a measured hardware result.
+The OLED bezel is a separate printable CAD part, attached using two M2x6 screws from the detached plate underside into two 3mm M2 inserts. A support rail bypasses the module with a 13x39mm clear vertical corridor. The connected OLED and main PCB insert straight upward; continuous 18mm sweep checks clear the manufacturer's maximum PCB/glass dimensions. Bezel service requires PCB removal. The encoder platform is a continuous 19x16mm raised surface joined all around to the plate, with an open body cavity underneath and a 6.6mm shaft opening. The cap seat height is also a visual reference, so the apparent cap/cover flushness is not a measured hardware result.
 
 ## What remains
 
