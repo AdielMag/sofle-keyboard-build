@@ -11,11 +11,9 @@ The OLED bezel is a real eighth printable part. Its hidden screws attach to a pl
 <img src="https://github.com/user-attachments/assets/d5153700-dc43-4016-8079-145a7f9c519b" alt="Real OLED bezel and continuous encoder platform in the current CAD" width="720" />
 
 <details>
-<summary>Underside and seated assembly</summary>
+<summary>Underside assembly</summary>
 
 <img src="https://github.com/user-attachments/assets/991969e2-6cd4-4979-8f49-bb4c1b638e20" alt="Plate underside with clear OLED insertion corridor and continuous encoder wall" width="720" />
-
-<img src="SEATED_URL" alt="Connected OLED seated through the clear support corridor" width="720" />
 
 </details>
 
