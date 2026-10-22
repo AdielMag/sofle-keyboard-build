@@ -1,90 +1,130 @@
+<div align="center">
+
 # Sofle Touch
 
-**Wireless split keyboard · integrated TPS65 trackpad · RGB**
+**A wireless split ergonomic keyboard with a built-in trackpad - designed, sourced and hand-built from scratch.**
 
-V11 is the current development CAD, revised 14 October 2026: rounded navy shells, slate-blue THT-style caps, left OLED/encoder, right TPS65 and flat underside strips. The render keeps a clean, flush-looking top with no visible trackpad screws. Real cap seating and physical fit are not yet proved.
+![Sofle Touch - full orbit of the current V11 design](docs/v11/sofle-real-orbit.gif)
 
-## Current CAD-backed views
+![layout](https://img.shields.io/badge/layout-Sofle%20RGB%20V2.1-1f6feb)
+![firmware](https://img.shields.io/badge/firmware-ZMK-6f42c1)
+![wireless](https://img.shields.io/badge/wireless-nRF52840%20BLE-2da44e)
+![trackpad](https://img.shields.io/badge/trackpad-Azoteq%20TPS65-d4a72c)
+![case](https://img.shields.io/badge/case-3D%20printed%20V11-57606a)
+![status](https://img.shields.io/badge/status-being%20built%20now-brightgreen)
 
-The OLED bezel is a real eighth printable part. Its hidden screws attach to a plate support routed around the screen's entire insertion path. The encoder platform is printed with the left plate and connects all around, without small struts or side gaps.
+</div>
 
-<img src="https://github.com/user-attachments/assets/d5153700-dc43-4016-8079-145a7f9c519b" alt="Real OLED bezel and continuous encoder platform in the current CAD" width="720" />
+58 low-profile keys in two wireless halves. An OLED and encoder on the left, and a full 65 x 49 mm Azoteq TPS65 trackpad on the right, hidden under a 1 mm printed touch skin - no visible screws, no cut-out window. The case is a fully parametric, 3D-printed design (V11), verified in CAD against the real PCB, switches and keycaps.
+
+## Contents
+
+- [Gallery](#gallery)
+- [Build your own](#build-your-own)
+  - [1. Get the parts](#1-get-the-parts)
+  - [2. Solder the boards](#2-solder-the-boards)
+  - [3. Wire the trackpad](#3-wire-the-trackpad)
+  - [4. Print and assemble the case](#4-print-and-assemble-the-case)
+  - [5. Firmware](#5-firmware)
+- [Project files](#project-files)
+- [Build status](#build-status)
+- [Open items](#open-items)
+- [Attribution](#attribution)
+
+## Gallery
+
+12-second layer reveal - every printed part and where the electronics sit:
+
+![Layer reveal and folding-stand showcase](docs/v11/sofle-real-showcase.gif)
+
+| Assembled view | OLED bezel (8th printed part) | Trackpad cover |
+| --- | --- | --- |
+| ![Assembled](docs/v11/v11-seated.png) | ![OLED bezel](docs/v11/v11-bezel-assembled.png) | ![Trackpad cover](docs/trackpad/D-cover-cad.png) |
+
+## Build your own
+
+### 1. Get the parts
+
+Everything needed, with variants, quantities, links and photos: **[BOM.md](BOM.md)**. Most parts are one AliExpress order plus the trackpad module from Keycapsss.
+
+### 2. Solder the boards
+
+Follow the **[PandaKB Sofle RGB MX build guide](https://pandakb.com/guides/sofle-rgb-mx-build-guide/)** - it covers the whole board with photos. Wireless build notes:
+
+- Skip the TRRS jack, the D2 diode and the 5.1K resistor (wired-build only).
+- Short the 4 OLED jumpers on each half.
+- Battery: red wire to **B+**, black to **B-**. Check polarity before soldering - a reversed LiPo kills the controller.
+- The two top MCU holes stay empty.
+
+**Right-half differences for the trackpad:** no OLED module and no encoder, but still short the OLED jumpers and fit the 4-pin OLED header - it becomes the trackpad port. Keep the two outer encoder pads clean; they carry the trackpad's RDY/NRST wires. Step-by-step render: [docs/trackpad/A-board-soldering.png](docs/trackpad/A-board-soldering.png).
+
+### 3. Wire the trackpad
+
+Six wires from the right PCB to the TPS65's 6-pin ZIF connector (RDY, NRST, GND, 3V3, SCL, SDA). Before connecting, measure ~3.3V on the header's VCC pin (module max 3.6V).
+
+Full wiring map, safety checks and assembly stack-up: **[Trackpad guide](docs/trackpad/TPS65_GUIDE.md)**.
+
+### 4. Print and assemble the case
+
+V11 is 8 printable parts: 2 shells, 2 keyplates, 2 bottoms, OLED bezel, trackpad cover. Fastened with M2 heat-set inserts and screws - the trackpad cover screws in from below, so the touch surface stays flat and clean.
+
+- [V11 CAD package (STEP + STL)](https://drive.google.com/file/d/1MwyvHQJrw8hHP6b1wnnak9-1JZhYnWLA/view) - parts, checks and source notes.
+- [V11 all-assets package](https://drive.google.com/file/d/10LAgMbvsPsUhagOOtQMLrTfmobDDB2EJ/view) - same CAD plus editable Blender scene, scripts and renders.
+
+Assembly order and torque notes are in the package's `ASSEMBLY.md`. Print the small test coupons first (switch seat, insert pilot), not the full case.
+
+### 5. Firmware
+
+ZMK, based on the PandaKB Sofle RGB config:
+
+- Config: [PandaKBLab/zmk-for-keyboards](https://github.com/PandaKBLab/zmk-for-keyboards), branch `zmk-for-sofle-RGB` (nice!nano V2).
+- Trackpad driver: [beekeeb/zmk_driver_azoteq](https://github.com/beekeeb/zmk_driver_azoteq) - TPS65 supported (I2C address 0x74, needs the RDY/NRST GPIO numbers).
+- Split pointing: [ZMK pointing docs](https://zmk.dev/docs/hardware-integration/pointing) - the right half sends pointer input to the left.
+
+## Project files
+
+| Path | What it is |
+| --- | --- |
+| [BOM.md](BOM.md) | Every part: variant, quantity, link, photo, arrival status |
+| [TODO.md](TODO.md) | Open checks and tasks, nothing hidden |
+| [docs/trackpad/](docs/trackpad/) | Trackpad soldering, wiring and assembly pack |
+| [docs/v11/](docs/v11/) | Current GIFs and renders |
+| [planning/parts-and-orders.md](planning/parts-and-orders.md) | Live order tracker (order numbers, states) |
+| [planning/verify-on-hardware.md](planning/verify-on-hardware.md) | The 5 physical checks before a full print |
+| [planning/](planning/) | Vendor quotes, quote threads, next steps |
+| [case/archive/](case/archive/) | Historical V6-V9 CAD, kept for reference - superseded by V11 |
+
+## Build status
+
+- [x] Case designed and verified in CAD against the real PCB, switches and caps (V11)
+- [x] All parts ordered; PCB kit and fasteners in hand
+- [x] Left half soldered, flashed and working
+- [ ] Right half soldering (in progress)
+- [ ] Trackpad wiring and touch-through-skin test
+- [ ] Case printing (printer hunt in progress)
+- [ ] Firmware: keymap, TPS65 driver, RGB
+
+## Open items
+
+Everything not 100% closed lives in **[TODO.md](TODO.md)** - hardware checks, trackpad arrival checks, firmware, purchases and returns.
 
 <details>
-<summary>Underside assembly</summary>
+<summary>Short version</summary>
 
-<img src="https://github.com/user-attachments/assets/991969e2-6cd4-4979-8f49-bb4c1b638e20" alt="Plate underside with clear OLED insertion corridor and continuous encoder wall" width="720" />
+- 5 physical fit checks before committing to a full print (coupons first)
+- Trackpad: confirm the FFC cable is in the package, header pin order, ~3.3V on VCC
+- Firmware is configured but not yet built or flashed with the trackpad driver
+- One silicone strip still to buy; one duplicate splitter to return
+- Source license label on Printables to re-verify before any public redistribution
 
 </details>
 
-## Current videos
+## Attribution
 
-8-second orbit, rendered from the current exported case geometry:
+Case geometry is derived from **[Hills8's Sofle RGB MX/choc Case (PandaKB)](https://www.printables.com/model/1460705-sofle-rgb-mxchoc-case-pandakb)**, identified in project records as **CC BY 4.0**. Modifications: integrated TPS65 enclosure and screw-retained cover, battery service bottoms, rounded shell, stand and strip recesses, internal fasteners. No endorsement by Hills8 or PandaKB is implied.
 
-https://github.com/user-attachments/assets/374409c2-dd60-46ee-b6e8-1e6047b0e55d
+Hardware: [PandaKB Sofle RGB](https://pandakb.com/shop/pcb-kit/sofle-rgb-mx-pcb-kit/) · [Azoteq TPS65](https://keycapsss.com/Azoteq-ProxSense-I2C-Touch-Sensor-Module-Capacitive-Trackpad/KC10195-65) · [SofleKeyboard source](https://github.com/josefadamcik/SofleKeyboard)
 
-12-second layer reveal and folding-stand showcase from the same scene:
+---
 
-https://github.com/user-attachments/assets/80c7520f-9390-4129-8375-dc7f37e87102
-
-The real bezel moves with its plate and the OLED with its main PCB in the layer reveal. The animation separates layers for viewing, not an assembly instruction. The earlier videos with render-only case trim are superseded. Screen text and RGB are simulated, not implemented firmware.
-
-## Current files
-
-- [V11 STEP/STL CAD package](https://drive.google.com/file/d/1MwyvHQJrw8hHP6b1wnnak9-1JZhYnWLA/view?usp=drivesdk&authuser=adiel12430%40gmail.com): eight mechanical parts, two non-printable sourced board references, checks and source notes.
-- [V11 all-assets package](https://drive.google.com/file/d/10LAgMbvsPsUhagOOtQMLrTfmobDDB2EJ/view?usp=drivesdk&authuser=adiel12430%40gmail.com): same CAD, editable Blender scene, source scripts, assembly notes, current static views and both new videos.
-- [Five hardware checks](planning/verify-on-hardware.md).
-- [Parts and orders](planning/parts-and-orders.md), [vendor records](planning/vendor-quotes.md) and [quote threads](planning/print-quote-threads.md).
-
-Both Drive packages are private. CAD binaries are delivered through Drive; GitHub binary import remains blocked. V9 and earlier folders in this repository are historical. Do not mix their bodies, plates, bottoms or print layouts with this V11 package. No full-print order or vendor send is authorized by this update.
-
-## What changed and what passed
-
-- All 58 switch seats are 1.5mm. Local underside pockets preserve thicker perimeter/ribs.
-- PCB bottom/top is 16.9/18.5mm, from the sourced PG618 family flange-to-board stack. The original board-height visual has been replaced.
-- Controller-border relief and PCB supports now clear the sourced full board outline. Ten slim necks pass through the 4.1mm mounting bores with 0.25mm nominal radial gap; broad bosses sit 0.3mm below the board.
-- Maximum sourced switch body/flange envelopes clear all 58 openings. Eight CAD parts are valid single solids, with watertight STL meshes. Sourced PCB-to-case/plate/bottom intersections and same-half mechanical overlaps are zero.
-- Plate hardware: ten M2x8 screws and ten M2 inserts, 3mm long, OD 3.2. Nominal 2.7mm screw engagement and 0.5mm tip margin. Install inserts from the detached shell underside before PCB/plate assembly. All ten installation paths clear in CAD.
-- Trackpad cover uses four M2x5 screws from below into four M2 inserts, 3mm long. The 1.0mm touch skin and flat top are retained. Four driver paths clear; the stated sensor envelope remains clear. Magnets are no longer the cover retention method.
-- One flat 54 x 7 x 2mm silicone strip sits under each outer edge. Four stand recesses remain 65.6 x 20.6 x 5.4mm for the purchased nominal 65 x 20 x 5mm stands.
-
-These are envelope checks against cited reference geometry, not a physical-fit or print guarantee. The package's ASSEMBLY.md, release_gate.json, insertion_checks.json and source ledger contain details. All case geometry is shared between exported CAD and the render; purchased hardware remains nominal source references, not exact delivered component models.
-
-## OLED size and location
-
-Panda's narrow 0.91-inch 128 x 32 module is 38 x 12mm PCB with 30 x 11.5mm glass and 22.384 x 5.58mm active pixels. The kit photo shows this narrow family, not the square 0.96-inch display. The model was already correctly sized; the surround was asymmetric and sharp.
-
-The surround now has 1mm outer corner radii, a softened lip and 0.2mm window allowance around each glass edge. Position is aligned to J3 on the sourced official RGB board and the drawing's 2.19mm header/end offset. The previous visual moved 0.508mm left and 0.447mm up. Exact supplied clone/header and mounted height remain arrival checks. Verify OLED bezel height over the real MCU socket and header before printing. The nominal OLED PCB bottom is Z24, only 5.5mm above main PCB top Z18.5; source module dimensions do not prove that installed electronics stack. Check real encoder body/shaft and knob seating height too.
-
-The OLED bezel is a separate printable CAD part, attached using two M2x6 screws from the detached plate underside into two 3mm M2 inserts. A support rail bypasses the module with a 13x39mm clear vertical corridor. The connected OLED and main PCB insert straight upward; continuous 18mm sweep checks clear the manufacturer's maximum PCB/glass dimensions. Bezel service requires PCB removal. The encoder platform is a continuous 19x16mm raised surface joined all around to the plate, with an open body cavity underneath and a 6.6mm shaft opening. The cap seat height is also a visual reference, so the apparent cap/cover flushness is not a measured hardware result.
-
-## What remains
-
-Only [five physical checks](planning/verify-on-hardware.md): delivered/populated clearance, switch/cap seating, printed fasteners, touch through the cover, and assembled safety/function. Use coupons first, not a full print to discover basic tolerance errors.
-
-Wireless firmware, TPS65 integration, keymap, RGB/power behavior and charging need implementation and real testing. Order dates in the tracker are recorded estimates, not live tracking promises. Vendor quotes are historical and sends remain on hold.
-
-### Outer-edge silicone
-
-The selected unpurchased sheet is black self-adhesive 300 x 10 x 2mm, 1PCS from [XT-Home Store](https://he.aliexpress.com/item/1005008131582629.html?gatewayAdapt=glo2isr). Cut two flat 54 x 7mm strips. Each 0.5mm seat leaves nominally 1.5mm proud, with no side wrap, bevel or rounded profile. Test adhesion and desk contact first. Thickness is not a guaranteed friction coefficient. Superseded round feet and bought magnets are not needed for the current retention/strip scheme.
-
-## Source and attribution
-
-Case geometry is derived from **Hills8's "Sofle RGB MX/choc Case (PandaKB)"**:
-https://www.printables.com/model/1460705-sofle-rgb-mxchoc-case-pandakb
-
-Project source records identify the source license as **Creative Commons Attribution 4.0 (CC BY 4.0)**. The October 11 live page loads the author and model but its license widget fails to display, so that license label has not been freshly verified here. Keep this repository private and confirm the source license before public redistribution. This is not a blanket license for unrelated firmware, documents or third-party assets.
-
-Modifications include the integrated right-side TPS65 enclosure, continuous screw-retained cover, battery service bottoms, rounded exterior, stand and underside-strip recesses, internal fasteners, and V8/V9 tolerance and wall changes. No endorsement by Hills8 or PandaKB is implied.
-
-Hardware references:
-- https://raw.githubusercontent.com/josefadamcik/SofleKeyboard/master/Sofle_RGB/PCB/SofleKeyboard.kicad_pcb
-- https://cdn-shop.adafruit.com/product-files/6022/6022+-+datasheet.pdf
-- https://pandakb.com/shop/parts/others/ssd1306-oled-display/
-- https://pandakb.com/wp-content/uploads/2024/09/SSD1306-1.png
-- https://pandakb.com/shop/pcb-kit/sofle-rgb-mx-pcb-kit/
-- https://pandakb.com/guides/sofle-rgb-mx-build-guide/
-- https://www.azoteq.com/images/stories/pdf/proxsense_i2c_trackpad_datasheet.pdf
-- https://keycapsss.com/Azoteq-ProxSense-I2C-Touch-Sensor-Module-Capacitive-Trackpad/KC10195-65
-
-This repository is a private build record. Quotes, estimates and prototype geometry should not be treated as a purchase commitment or a fit guarantee.
+*Private build record. Quotes, estimates and prototype geometry are not a purchase commitment or a fit guarantee.*

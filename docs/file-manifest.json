@@ -3,229 +3,177 @@
     "bytes": 36,
     "sha256": "dfccd2d4a57094f6702cf1f1c82dd86b390af24f9238e595bf8b3dfe86a7eafc"
   },
+  "BOM.md": {
+    "bytes": 4123,
+    "sha256": "a64c4efdd735733e7412fb0251ce8df63a7964b6711a3ee73c8454b54bfa8d7b"
+  },
   "README.md": {
-    "bytes": 7767,
-    "sha256": "1b2cbc59944ebb5c0269f2a4b1404e6758a5a8542847f19add71066dbbd48058"
+    "bytes": 6903,
+    "sha256": "fff7a901cacc538d25f4ff944adae1b8d9291d1f1646d65b81bc0eb29283c569"
   },
-  "docs/renders/v9_wall_comparison.png": {
-    "bytes": 182084,
-    "sha256": "dac70654f6aef51fc44e7dcb836b4459f33d1f9d2c27573814420477a7712c78"
-  },
-  "docs/renders/rounded_case.png": {
-    "bytes": 136578,
-    "sha256": "2fc0e9c130dd6472682c56fa02df36783c7ce3995edb37da896437c0b153b23a"
-  },
-  "docs/renders/v9_underside_plan.png": {
-    "bytes": 129971,
-    "sha256": "e2884305f89570394d6e729f970afc2fbc6ccd0658305a9519f3155a4cecac29"
-  },
-  "docs/renders/orientation_audit.png": {
-    "bytes": 209992,
-    "sha256": "c7b501dab73c41c75e8326728edc77ff5a27fb6194939f34ace27ed4bd46eb44"
-  },
-  "docs/renders/assembled_preview.png": {
-    "bytes": 94680,
-    "sha256": "426f8892a9d94702c8f6ef9baac7b25605b112768dabb8c6614e263c4cdf16cb"
-  },
-  "planning/parts-and-orders.md": {
-    "bytes": 2424,
-    "sha256": "21da33863f79d21cf1266cab8dbedf483a43e6d1d4d86f02d3c67c674d186bd1"
-  },
-  "planning/next-steps.md": {
-    "bytes": 2018,
-    "sha256": "424bfc001e65da3d310459eb18a6fe6622782c2e0e70fb26df281f7190374dc1"
-  },
-  "planning/print-quote-threads.md": {
-    "bytes": 1138,
-    "sha256": "8127b212289e46a9cd8401dedf856637efa3a3618abe2b30946bb82ffed7f26f"
-  },
-  "planning/vendor-quotes.md": {
-    "bytes": 3289,
-    "sha256": "8c4630698c4ef99a31f04047183261aeca26c9979667d27d7cd51d9a2c53fdc0"
+  "TODO.md": {
+    "bytes": 2684,
+    "sha256": "35f29823826f4cd0d5f7b0f5fdc88e5195e8260f761936220e9ca728993b25be"
   },
   "case/archive/README.md": {
     "bytes": 537,
     "sha256": "aced59a63d6a58c812dbeb103132d57fd8de849aafa300cb8da40886caca00d5"
   },
-  "case/archive/v8/sofle-v8-fit-print-service.zip": {
-    "bytes": 7506919,
-    "sha256": "149c598682893d8c1b1e0eb1530df1f3a34c90bad33685076148592747645e6b"
+  "case/archive/v6/sofle-custom-v6.zip": {
+    "bytes": 6284322,
+    "sha256": "f52c1ca0721f34d984b0e04ce119cce9a3bbf3cb66ee484dd45893714c89c777"
   },
   "case/archive/v7/sofle-custom-v7.zip": {
     "bytes": 6112834,
     "sha256": "77ea2de7b24429a75ea2cc10679ac498863734315a66b65d05abb01d9def0f12"
   },
-  "case/archive/v6/sofle-custom-v6.zip": {
-    "bytes": 6284322,
-    "sha256": "f52c1ca0721f34d984b0e04ce119cce9a3bbf3cb66ee484dd45893714c89c777"
+  "case/archive/v8/sofle-v8-fit-print-service.zip": {
+    "bytes": 7506919,
+    "sha256": "149c598682893d8c1b1e0eb1530df1f3a34c90bad33685076148592747645e6b"
   },
   "case/v9/DESIGN_REVIEW.md": {
     "bytes": 2170,
     "sha256": "ad81e806715fb304fdae022a0bd9b38628bcdf8e22ad50581f56236c22fcba0c"
   },
-  "case/v9/cad/left_FULL_ASSEMBLY.step": {
-    "bytes": 1580123,
-    "sha256": "66fd3ca3c113740055d2ff0a589fb17a918798c82770a01ee0cd0096ca4e1341"
-  },
-  "case/v9/cad/test_cover_1p0_ASSEMBLY.step": {
-    "bytes": 167234,
-    "sha256": "0b8cad63667f6ff31b480caa1332f1797245d57d4b07b0aefa03f234b9f7605e"
-  },
-  "case/v9/cad/left_keyplate_ASSEMBLY.step": {
-    "bytes": 673653,
-    "sha256": "1996285116614e3aa6d8bcf603ab28aa99a54fae646dfde5d50854a08b11ba7b"
-  },
-  "case/v9/cad/left_COMMON_OUTLINE.step": {
-    "bytes": 154785,
-    "sha256": "2298e0c7671776e452f35f2878c86e144b15985aec3be52db974fb36ebffc8c3"
-  },
-  "case/v9/cad/magnet_boss_coupon.step": {
-    "bytes": 10245,
-    "sha256": "c3e2839342b0bedc433c1e77c46bcc448c5fbe88ea164260cc193504adca31fa"
-  },
-  "case/v9/cad/right_shell_ASSEMBLY.step": {
-    "bytes": 644389,
-    "sha256": "129d84b7e92f4b57631852d3af670edda656d42e5df08b53f06293ed470d0994"
-  },
   "case/v9/cad/build_case.py": {
     "bytes": 9781,
     "sha256": "579b12d5f81fac3d7d0934fd36f7ca5b7ac135a471693b8e82405999968228c5"
-  },
-  "case/v9/cad/switch_plate_coupon_1p5.step": {
-    "bytes": 29333,
-    "sha256": "472582c2e0d81a4cbfee6c8911baa54b9c6c51158f992cbb8799d9f1a54fcb0f"
   },
   "case/v9/cad/build_coupons.py": {
     "bytes": 1580,
     "sha256": "d93f10ab4093352b8342ef399688b602819f567cfbbcf6830e5783b315d3640e"
   },
-  "case/v9/cad/right_FULL_ASSEMBLY.step": {
-    "bytes": 2323087,
-    "sha256": "bb67478395cadd038a0770aabd91a0af1d6d3e3448054869a44d7c4290fdf932"
+  "case/v9/cad/left_COMMON_OUTLINE.step": {
+    "bytes": 154785,
+    "sha256": "2298e0c7671776e452f35f2878c86e144b15985aec3be52db974fb36ebffc8c3"
   },
-  "case/v9/cad/right_trackpad_cover_1p0_ASSEMBLY.step": {
-    "bytes": 167234,
-    "sha256": "21f4af69dfed7c8c8eb51b0b6da3c6bf6662dce37ec6cafdc207274271ad96c1"
-  },
-  "case/v9/cad/test_cover_0p8_ASSEMBLY.step": {
-    "bytes": 167234,
-    "sha256": "9f6505d7546111c49c52ea64485ee616da7238efdba8f78c6210edc13da286f7"
-  },
-  "case/v9/cad/magnet_cover_coupon.step": {
-    "bytes": 14182,
-    "sha256": "a1d5c279ae1cf61c6e312bfa50430018a844792b2a4dea519a4d35b5f9062b38"
-  },
-  "case/v9/cad/source_sofle_topkeyplate.step": {
-    "bytes": 207583,
-    "sha256": "759b56829421d56b15d0b33cd4024573a5e9d28cfdb89b2f6ad2f79ebfc289be"
-  },
-  "case/v9/cad/test_cover_1p2_ASSEMBLY.step": {
-    "bytes": 167234,
-    "sha256": "487e339aa2940816cd35920ace381a914828272fedbc5e640ff7a538ace62f05"
-  },
-  "case/v9/cad/right_keyplate_ASSEMBLY.step": {
-    "bytes": 983766,
-    "sha256": "264742400ba206b2a897d4a15a39e80f977c64c9b34c8bd1219b8253b0259b1d"
-  },
-  "case/v9/cad/right_bottom_ASSEMBLY.step": {
-    "bytes": 514514,
-    "sha256": "e7ede5e2914445e38059c44e901dd7088da3dbec92a94b107db1df24fb2c9c9f"
-  },
-  "case/v9/cad/switch_plate_coupon_1p8.step": {
-    "bytes": 29333,
-    "sha256": "a1b7a162c900eb0e866afafc3d9be82de1cf7732ed1821f92e849731f8dfe266"
+  "case/v9/cad/left_FULL_ASSEMBLY.step": {
+    "bytes": 1580123,
+    "sha256": "66fd3ca3c113740055d2ff0a589fb17a918798c82770a01ee0cd0096ca4e1341"
   },
   "case/v9/cad/left_bottom_ASSEMBLY.step": {
     "bytes": 383987,
     "sha256": "8e68ebd0a8336d4c5d70abf8363a47428aa4d140fe20032c02713cad011e2e63"
   },
+  "case/v9/cad/left_keyplate_ASSEMBLY.step": {
+    "bytes": 673653,
+    "sha256": "1996285116614e3aa6d8bcf603ab28aa99a54fae646dfde5d50854a08b11ba7b"
+  },
   "case/v9/cad/left_shell_ASSEMBLY.step": {
     "bytes": 479629,
     "sha256": "1a0310ef3c508c7dbad0e6580ea2f8eb032256b7bef71d198a2681b01e3ac3a3"
+  },
+  "case/v9/cad/magnet_boss_coupon.step": {
+    "bytes": 10245,
+    "sha256": "c3e2839342b0bedc433c1e77c46bcc448c5fbe88ea164260cc193504adca31fa"
+  },
+  "case/v9/cad/magnet_cover_coupon.step": {
+    "bytes": 14182,
+    "sha256": "a1d5c279ae1cf61c6e312bfa50430018a844792b2a4dea519a4d35b5f9062b38"
   },
   "case/v9/cad/right_COMMON_OUTLINE.step": {
     "bytes": 280187,
     "sha256": "1ee78105429b8e17694778530c1ef3e73a75dfeb4b2663b1252be943521351a3"
   },
-  "case/v9/checks/verify_fasteners.py": {
-    "bytes": 3016,
-    "sha256": "9efed9e9bf13e5f8aac080b21b965d3bdae84c11e9a6bbd605df476676f9008e"
+  "case/v9/cad/right_FULL_ASSEMBLY.step": {
+    "bytes": 2323087,
+    "sha256": "bb67478395cadd038a0770aabd91a0af1d6d3e3448054869a44d7c4290fdf932"
+  },
+  "case/v9/cad/right_bottom_ASSEMBLY.step": {
+    "bytes": 514514,
+    "sha256": "e7ede5e2914445e38059c44e901dd7088da3dbec92a94b107db1df24fb2c9c9f"
+  },
+  "case/v9/cad/right_keyplate_ASSEMBLY.step": {
+    "bytes": 983766,
+    "sha256": "264742400ba206b2a897d4a15a39e80f977c64c9b34c8bd1219b8253b0259b1d"
+  },
+  "case/v9/cad/right_shell_ASSEMBLY.step": {
+    "bytes": 644389,
+    "sha256": "129d84b7e92f4b57631852d3af670edda656d42e5df08b53f06293ed470d0994"
+  },
+  "case/v9/cad/right_trackpad_cover_1p0_ASSEMBLY.step": {
+    "bytes": 167234,
+    "sha256": "21f4af69dfed7c8c8eb51b0b6da3c6bf6662dce37ec6cafdc207274271ad96c1"
+  },
+  "case/v9/cad/source_sofle_topkeyplate.step": {
+    "bytes": 207583,
+    "sha256": "759b56829421d56b15d0b33cd4024573a5e9d28cfdb89b2f6ad2f79ebfc289be"
+  },
+  "case/v9/cad/switch_plate_coupon_1p5.step": {
+    "bytes": 29333,
+    "sha256": "472582c2e0d81a4cbfee6c8911baa54b9c6c51158f992cbb8799d9f1a54fcb0f"
+  },
+  "case/v9/cad/switch_plate_coupon_1p8.step": {
+    "bytes": 29333,
+    "sha256": "a1b7a162c900eb0e866afafc3d9be82de1cf7732ed1821f92e849731f8dfe266"
+  },
+  "case/v9/cad/test_cover_0p8_ASSEMBLY.step": {
+    "bytes": 167234,
+    "sha256": "9f6505d7546111c49c52ea64485ee616da7238efdba8f78c6210edc13da286f7"
+  },
+  "case/v9/cad/test_cover_1p0_ASSEMBLY.step": {
+    "bytes": 167234,
+    "sha256": "0b8cad63667f6ff31b480caa1332f1797245d57d4b07b0aefa03f234b9f7605e"
+  },
+  "case/v9/cad/test_cover_1p2_ASSEMBLY.step": {
+    "bytes": 167234,
+    "sha256": "487e339aa2940816cd35920ace381a914828272fedbc5e640ff7a538ace62f05"
   },
   "case/v9/checks/fastener_relocation.json": {
     "bytes": 748,
     "sha256": "ccec2ef663e4935858e9a22f1f45244c60512859a74291c2cc13a7cff4ee787c"
   },
-  "case/v9/checks/verify_bottom_walls.py": {
-    "bytes": 2402,
-    "sha256": "d68dc5487c6126e1056a9616bfdb0afc1996a0ecf8d86b59d031ef5ce639976f"
-  },
   "case/v9/checks/fit_tolerance_verification.json": {
     "bytes": 1236,
     "sha256": "1bd3d32779625084dda44145dee638c7766158f0137b3c058b0c31a2c9ec9d3d"
-  },
-  "case/v9/checks/verify_tolerances.py": {
-    "bytes": 1422,
-    "sha256": "46c3ead49c5481ca492dc1757ee4981b4d18ac134c0106caf74e963c2d43b893"
   },
   "case/v9/checks/v9_bottom_wall_verification.json": {
     "bytes": 1937,
     "sha256": "e30cd890c51f220835a197b420da6ef8a07a2b48192fa4c5b307d544954a6a52"
   },
-  "case/v9/coupons/test_cover_1p0_DEV.stl": {
-    "bytes": 627884,
-    "sha256": "39a13cea098e8011ee19afffbf959a608ac4e88accd86f736f173773b108c50e"
+  "case/v9/checks/verify_bottom_walls.py": {
+    "bytes": 2402,
+    "sha256": "d68dc5487c6126e1056a9616bfdb0afc1996a0ecf8d86b59d031ef5ce639976f"
   },
-  "case/v9/coupons/switch_plate_coupon_1p8.stl": {
-    "bytes": 1684,
-    "sha256": "ea84cf2caf75c09d0c288efe8b37883c53bda4f10c7e0d93bcf4e7a2ac05f1fd"
+  "case/v9/checks/verify_fasteners.py": {
+    "bytes": 3016,
+    "sha256": "9efed9e9bf13e5f8aac080b21b965d3bdae84c11e9a6bbd605df476676f9008e"
   },
-  "case/v9/coupons/test_cover_1p2_DEV.stl": {
-    "bytes": 627884,
-    "sha256": "5f0552f0039474f22c8122d03eb6a3c773c2e5bf843f8fd821b2bf0b855a8821"
-  },
-  "case/v9/coupons/magnet_cover_coupon.stl": {
-    "bytes": 75484,
-    "sha256": "fb3cfb4693f00088f4f71667b37afa04b0a68ba68ae0b4014531789e60a2c8bf"
+  "case/v9/checks/verify_tolerances.py": {
+    "bytes": 1422,
+    "sha256": "46c3ead49c5481ca492dc1757ee4981b4d18ac134c0106caf74e963c2d43b893"
   },
   "case/v9/coupons/magnet_boss_coupon.stl": {
     "bytes": 50284,
     "sha256": "836c2b601c242b35afd92323074a50d44f0a7969c7bf34bd61efc6f4e487a78c"
   },
-  "case/v9/coupons/test_cover_0p8_DEV.stl": {
-    "bytes": 627884,
-    "sha256": "43bdde1afe7d45f614648d4cfe2cf6e6df632a4bc1d9cff33c8a74467d2e45bb"
+  "case/v9/coupons/magnet_cover_coupon.stl": {
+    "bytes": 75484,
+    "sha256": "fb3cfb4693f00088f4f71667b37afa04b0a68ba68ae0b4014531789e60a2c8bf"
   },
   "case/v9/coupons/switch_plate_coupon_1p5.stl": {
     "bytes": 1684,
     "sha256": "a2436adf79d219267dfdab7bf061ed42dcd02d9861c38fdce123af01220949cc"
   },
-  "case/v9/print/sofle_v9_all_7_parts.3mf": {
-    "bytes": 1067597,
-    "sha256": "72ae5982161cf53220b0e233d8650672966ccef553d408ab37f2a3d8b6948b3e"
+  "case/v9/coupons/switch_plate_coupon_1p8.stl": {
+    "bytes": 1684,
+    "sha256": "ea84cf2caf75c09d0c288efe8b37883c53bda4f10c7e0d93bcf4e7a2ac05f1fd"
   },
-  "case/v9/print/sofle_v9_assembled_all_7_parts.3mf": {
-    "bytes": 900754,
-    "sha256": "42c88fd7e64a8747010dfa8c11875345c12ce9baef83185a911276b0900520a8"
+  "case/v9/coupons/test_cover_0p8_DEV.stl": {
+    "bytes": 627884,
+    "sha256": "43bdde1afe7d45f614648d4cfe2cf6e6df632a4bc1d9cff33c8a74467d2e45bb"
   },
-  "case/v9/print/v9_wall_comparison.png": {
-    "bytes": 182084,
-    "sha256": "dac70654f6aef51fc44e7dcb836b4459f33d1f9d2c27573814420477a7712c78"
+  "case/v9/coupons/test_cover_1p0_DEV.stl": {
+    "bytes": 627884,
+    "sha256": "39a13cea098e8011ee19afffbf959a608ac4e88accd86f736f173773b108c50e"
   },
-  "case/v9/print/sofle_v9_all_7_parts.stl": {
-    "bytes": 5009184,
-    "sha256": "9bec7d6a6f021c9321d3ed79dc490ee529a8d3d5ddf422af0a848ba09434dc29"
+  "case/v9/coupons/test_cover_1p2_DEV.stl": {
+    "bytes": 627884,
+    "sha256": "5f0552f0039474f22c8122d03eb6a3c773c2e5bf843f8fd821b2bf0b855a8821"
   },
   "case/v9/print/PRINT_NOTES.md": {
     "bytes": 1504,
     "sha256": "b9b2ff598a08d3d301880c5d7188cb3e4cec18d900af582ff67f463b15e15eca"
-  },
-  "case/v9/print/v9_underside_plan.png": {
-    "bytes": 129971,
-    "sha256": "e2884305f89570394d6e729f970afc2fbc6ccd0658305a9519f3155a4cecac29"
-  },
-  "case/v9/print/orientation_audit.png": {
-    "bytes": 209992,
-    "sha256": "c7b501dab73c41c75e8326728edc77ff5a27fb6194939f34ace27ed4bd46eb44"
   },
   "case/v9/print/assembled_preview.png": {
     "bytes": 94680,
@@ -235,13 +183,25 @@
     "bytes": 801,
     "sha256": "8c52daba67f2084be1658a2ba9471a162e5304cdff2e34152528efee8366bd93"
   },
-  "case/v9/print/v9_bottom_wall_verification.json": {
-    "bytes": 1937,
-    "sha256": "e30cd890c51f220835a197b420da6ef8a07a2b48192fa4c5b307d544954a6a52"
+  "case/v9/print/orientation_audit.png": {
+    "bytes": 209992,
+    "sha256": "c7b501dab73c41c75e8326728edc77ff5a27fb6194939f34ace27ed4bd46eb44"
+  },
+  "case/v9/print/oriented_parts/left_bottom.stl": {
+    "bytes": 867084,
+    "sha256": "1ccc64acac018042e598fcac35efb87ad7969128b493afae96d279e0793105e6"
+  },
+  "case/v9/print/oriented_parts/left_keyplate.stl": {
+    "bytes": 354984,
+    "sha256": "aec5032aaa719532d5ca0c695ff49c4cba643deccbedd021a2561459c32932b4"
   },
   "case/v9/print/oriented_parts/left_shell.stl": {
     "bytes": 864384,
     "sha256": "9a30635b8601563cdcc950b2bb5b1c4af7f18025406e8bdeb163fba848450926"
+  },
+  "case/v9/print/oriented_parts/right_bottom.stl": {
+    "bytes": 936884,
+    "sha256": "4bddf5cf1240fe4e4f7d33a5139f072665d56d30dace8d51e13fa49e3a92fd97"
   },
   "case/v9/print/oriented_parts/right_keyplate.stl": {
     "bytes": 492684,
@@ -251,18 +211,6 @@
     "bytes": 865784,
     "sha256": "0666998ecea076f341aee8b95d191ac593f0e3f8fa9f63b08475beadb3ae2f42"
   },
-  "case/v9/print/oriented_parts/left_keyplate.stl": {
-    "bytes": 354984,
-    "sha256": "aec5032aaa719532d5ca0c695ff49c4cba643deccbedd021a2561459c32932b4"
-  },
-  "case/v9/print/oriented_parts/left_bottom.stl": {
-    "bytes": 867084,
-    "sha256": "1ccc64acac018042e598fcac35efb87ad7969128b493afae96d279e0793105e6"
-  },
-  "case/v9/print/oriented_parts/right_bottom.stl": {
-    "bytes": 936884,
-    "sha256": "4bddf5cf1240fe4e4f7d33a5139f072665d56d30dace8d51e13fa49e3a92fd97"
-  },
   "case/v9/print/oriented_parts/right_trackpad_cover_1p0.stl": {
     "bytes": 627884,
     "sha256": "e23a753330ef48fdfbbf0debe28eab3c2e6fe288634c4144c90fb416f4dc0efb"
@@ -271,24 +219,164 @@
     "bytes": 380427,
     "sha256": "9366d70c4633586d385d96a50624cc023d62fc28633425b858b77d6de08648a4"
   },
-  "case/v9/print/plates/plate_3_250mm.stl": {
-    "bytes": 1475384,
-    "sha256": "fb1a7a8860f47ef9d7414f0733895cf28a0445ff42567bf1722642eb4413044c"
+  "case/v9/print/plates/plate_1_250mm.stl": {
+    "bytes": 1803884,
+    "sha256": "0ab1ef21813f6f6ae68fa604a345adf63552f7d8740df5c352451795b0ab369a"
   },
   "case/v9/print/plates/plate_2_250mm.3mf": {
     "bytes": 370673,
     "sha256": "39b93f23aca583d8d56a433095477d8ab2d681c21e86096e8627ae8269020adf"
   },
-  "case/v9/print/plates/plate_3_250mm.3mf": {
-    "bytes": 317080,
-    "sha256": "a8deb99b0b5fc1b0309ae2066b8ee59e73f6aaa8a6d51956a0b4828b3b8958e8"
-  },
   "case/v9/print/plates/plate_2_250mm.stl": {
     "bytes": 1730084,
     "sha256": "6b460f3020feeb8c86391a2a6ee5405070b0cdba8d08c0dbdde626f9d0590175"
   },
-  "case/v9/print/plates/plate_1_250mm.stl": {
-    "bytes": 1803884,
-    "sha256": "0ab1ef21813f6f6ae68fa604a345adf63552f7d8740df5c352451795b0ab369a"
+  "case/v9/print/plates/plate_3_250mm.3mf": {
+    "bytes": 317080,
+    "sha256": "a8deb99b0b5fc1b0309ae2066b8ee59e73f6aaa8a6d51956a0b4828b3b8958e8"
+  },
+  "case/v9/print/plates/plate_3_250mm.stl": {
+    "bytes": 1475384,
+    "sha256": "fb1a7a8860f47ef9d7414f0733895cf28a0445ff42567bf1722642eb4413044c"
+  },
+  "case/v9/print/sofle_v9_all_7_parts.3mf": {
+    "bytes": 1067597,
+    "sha256": "72ae5982161cf53220b0e233d8650672966ccef553d408ab37f2a3d8b6948b3e"
+  },
+  "case/v9/print/sofle_v9_all_7_parts.stl": {
+    "bytes": 5009184,
+    "sha256": "9bec7d6a6f021c9321d3ed79dc490ee529a8d3d5ddf422af0a848ba09434dc29"
+  },
+  "case/v9/print/sofle_v9_assembled_all_7_parts.3mf": {
+    "bytes": 900754,
+    "sha256": "42c88fd7e64a8747010dfa8c11875345c12ce9baef83185a911276b0900520a8"
+  },
+  "case/v9/print/v9_bottom_wall_verification.json": {
+    "bytes": 1937,
+    "sha256": "e30cd890c51f220835a197b420da6ef8a07a2b48192fa4c5b307d544954a6a52"
+  },
+  "case/v9/print/v9_underside_plan.png": {
+    "bytes": 129971,
+    "sha256": "e2884305f89570394d6e729f970afc2fbc6ccd0658305a9519f3155a4cecac29"
+  },
+  "case/v9/print/v9_wall_comparison.png": {
+    "bytes": 182084,
+    "sha256": "dac70654f6aef51fc44e7dcb836b4459f33d1f9d2c27573814420477a7712c78"
+  },
+  "docs/file-manifest.json": {
+    "bytes": 11038,
+    "sha256": "743923d71e13aa4b17381a57e8fbd5219e56c7c5b864453d672827dc321edf15"
+  },
+  "docs/parts/keycaps.jpg": {
+    "bytes": 38840,
+    "sha256": "b7fad16b59ffd34ecb60a455bee47c523969cf568239c22534ae3c4fab511158"
+  },
+  "docs/parts/oled.png": {
+    "bytes": 94684,
+    "sha256": "e94887c695177ba36fa20d3c49ace5bbeb8bc0269c37c31dc9fa981455560145"
+  },
+  "docs/parts/pcb-kit.jpg": {
+    "bytes": 57692,
+    "sha256": "d7a90ab1e9ad53f750b6901eb1e693c23a7cd63866581de241f0075c0cab54b6"
+  },
+  "docs/parts/tps65.jpg": {
+    "bytes": 22316,
+    "sha256": "3b5e0223f6b662b7d108214bc6b2dabc03290f071d442bf8651328a118afd0fd"
+  },
+  "docs/renders/assembled_preview.png": {
+    "bytes": 94680,
+    "sha256": "426f8892a9d94702c8f6ef9baac7b25605b112768dabb8c6614e263c4cdf16cb"
+  },
+  "docs/renders/orientation_audit.png": {
+    "bytes": 209992,
+    "sha256": "c7b501dab73c41c75e8326728edc77ff5a27fb6194939f34ace27ed4bd46eb44"
+  },
+  "docs/renders/rounded_case.png": {
+    "bytes": 136578,
+    "sha256": "2fc0e9c130dd6472682c56fa02df36783c7ce3995edb37da896437c0b153b23a"
+  },
+  "docs/renders/v9_underside_plan.png": {
+    "bytes": 129971,
+    "sha256": "e2884305f89570394d6e729f970afc2fbc6ccd0658305a9519f3155a4cecac29"
+  },
+  "docs/renders/v9_wall_comparison.png": {
+    "bytes": 182084,
+    "sha256": "dac70654f6aef51fc44e7dcb836b4459f33d1f9d2c27573814420477a7712c78"
+  },
+  "docs/trackpad/A-board-soldering.png": {
+    "bytes": 1053567,
+    "sha256": "be1f79ba3e966472a2386be709a00f164a05349dd1aa9055090c8eaa9966fb24"
+  },
+  "docs/trackpad/B-tps65-wiring.png": {
+    "bytes": 106354,
+    "sha256": "59050a61a5540030f0ac5db0f901e784a6f9e542cbf0436095fdb8208cf30725"
+  },
+  "docs/trackpad/C-tps65-assembly.png": {
+    "bytes": 105055,
+    "sha256": "f27132c5dec86ee0b8bcfa67876650d94b9d1b4b6169e6e457d17a6f3b7b6309"
+  },
+  "docs/trackpad/D-cover-cad.png": {
+    "bytes": 141192,
+    "sha256": "dcc38507597dd4220e2fcc2369515908fbc29f5214329942b33a9e04d6e9f92f"
+  },
+  "docs/trackpad/TPS65_GUIDE.md": {
+    "bytes": 3775,
+    "sha256": "98c744b7da10dfedfc396f4ca2261db683108fd287faf0f96921970feefc3bac"
+  },
+  "docs/v11/layers-motion.gif": {
+    "bytes": 9524619,
+    "sha256": "0e30d229f33a8aed23f46e382d233ec96dabd9d0918a8b90e09eae848e7008e6"
+  },
+  "docs/v11/layers-motion.mp4": {
+    "bytes": 765285,
+    "sha256": "18dfda398d9ece6c21f97f585bd18f700f3f5c63478f0f5db0dbfca9b180384e"
+  },
+  "docs/v11/layers.png": {
+    "bytes": 694291,
+    "sha256": "033a71f7c1feb341d8133cba00fadc0ba1b1a4158fdcff1c30887b02a0111358"
+  },
+  "docs/v11/sofle-real-orbit.gif": {
+    "bytes": 4152559,
+    "sha256": "2414669825e5998730bea9aa5fc52ba90f7e0b2113d18cd2146f9c1290db9d24"
+  },
+  "docs/v11/sofle-real-showcase.gif": {
+    "bytes": 4282216,
+    "sha256": "9d950ac3630543b05994ea598823b85a3ff09b6423a5e6d988258398503ac389"
+  },
+  "docs/v11/turntable.gif": {
+    "bytes": 1571832,
+    "sha256": "f0ed8ea914848cfe338d3f21bfe6f0ff7641f1ca70b8f0da18a46625a22b1b2c"
+  },
+  "docs/v11/v11-bezel-assembled.png": {
+    "bytes": 1033822,
+    "sha256": "6d5df2fff1c0b243e3073cf6555b4d0de644e3a8994ade8268d4aaad1a5ddc50"
+  },
+  "docs/v11/v11-seated.png": {
+    "bytes": 766269,
+    "sha256": "2d1d9900476b357a86cc0929db1152385f558d6090a0b22002d136f882dc633a"
+  },
+  "docs/v11/viewer.html": {
+    "bytes": 1489094,
+    "sha256": "5f1d8fd697206636f4d191d9f256f83747962e55d75513bdcadc79b88649380d"
+  },
+  "planning/next-steps.md": {
+    "bytes": 2018,
+    "sha256": "424bfc001e65da3d310459eb18a6fe6622782c2e0e70fb26df281f7190374dc1"
+  },
+  "planning/parts-and-orders.md": {
+    "bytes": 6996,
+    "sha256": "0ead9473b2a4b4a2653b39d426fcdda449c5b9a8fc72f2b3cb9c22e2dcf9e719"
+  },
+  "planning/print-quote-threads.md": {
+    "bytes": 1138,
+    "sha256": "8127b212289e46a9cd8401dedf856637efa3a3618abe2b30946bb82ffed7f26f"
+  },
+  "planning/vendor-quotes.md": {
+    "bytes": 3289,
+    "sha256": "8c4630698c4ef99a31f04047183261aeca26c9979667d27d7cd51d9a2c53fdc0"
+  },
+  "planning/verify-on-hardware.md": {
+    "bytes": 1842,
+    "sha256": "ed991dad849d8c56ecbd1c42bc577c98ee52645c903a78d8b6b91aa44c8d0f76"
   }
 }
