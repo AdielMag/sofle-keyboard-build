@@ -19,6 +19,20 @@ Fasteners (unchanged from canonical V11):
 - Trackpad cover: four M2x5 screws into M2 inserts.
 - Folding stands and silicone strips: adhesive-bonded, no fasteners.
 
+No magnets (6 Nov 2026):
+
+- The cases contain no magnet features. The 12 inherited shell/bottom magnet
+  joints (6 per half: underside counterbore, printed cup, floor channel) are
+  plugged/removed; the underside counterbores are closed. The previous
+  revision of these two STLs (commit 3fa6895) still had them.
+- Whole build uses inserts and screws only for printed-part joints.
+- Not yet resolved: two small vertical through-holes (about 4.5 mm) in the
+  right half's underside ledge near the trackpad notch, inherited from the
+  canonical V11 bottom, function unconfirmed. Left unchanged.
+- Not yet resolved: folding stands and silicone strips are adhesive-bonded,
+  not inserts/screws. Awaiting decision.
+- Keyplate STLs unchanged. STEP files not regenerated (mesh-level edit).
+
 Notes:
 
 - Battery access is through the fused case's underside battery bay.
