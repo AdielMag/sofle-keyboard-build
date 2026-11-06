@@ -26,11 +26,15 @@ No magnets (6 Nov 2026):
   plugged/removed; the underside counterbores are closed. The previous
   revision of these two STLs (commit 3fa6895) still had them.
 - Whole build uses inserts and screws only for printed-part joints.
-- Not yet resolved: two small vertical through-holes (about 4.5 mm) in the
-  right half's underside ledge near the trackpad notch, inherited from the
-  canonical V11 bottom, function unconfirmed. Left unchanged.
-- Not yet resolved: folding stands and silicone strips are adhesive-bonded,
-  not inserts/screws. Awaiting decision.
+- Resolved (6 Nov 2026): the four small vertical through-holes in the right
+  half's underside are the trackpad cover's screw-access holes - four M2x5
+  screws drive up from below into the cover's four M2 inserts. Two appear as
+  closed rings near the trackpad notch; two sit at the inner case edge. They
+  are required for cover retention and stay open by design.
+- Resolved (6 Nov 2026): folding stands stay adhesive-bonded, confirmed by
+  the user. The purchased stands (AliExpress item 1005007772714012) are an
+  adhesive-only product with no screw interface. Silicone strips are
+  adhesive-bonded as before.
 - Keyplate STLs unchanged. STEP files not regenerated (mesh-level edit).
 
 Notes:
