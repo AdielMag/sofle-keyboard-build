@@ -133,3 +133,8 @@ def section(t, z):
     if s is None: return Polygon()
     p2, _ = s.to_planar(to_2D=np.eye(4))
     return unary_union([q.buffer(0) for q in p2.polygons_full])
+
+
+def sphere(x, y, z, r, seg=64):
+    import manifold3d
+    return manifold3d.Manifold.sphere(r, seg).translate([x, y, z])

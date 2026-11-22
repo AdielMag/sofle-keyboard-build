@@ -264,7 +264,10 @@ def build_case(side):
     # inner features: stand blocks, battery ring, bosses
     adds = []
     for x0, y0, x1, y1 in POCKETS[side]:
-        blk = G.rrect(x0, y0, x1, y1, POCKET_R).buffer(BLOCK_M, join_style=1).intersection(I_low.buffer(0.3))
+        yc = (y0 + y1) / 2
+        p_poly = G.rrect(x0, y0, x1, y1, POCKET_R)
+        scoops_2d = Point(x0, yc).buffer(POCKET_SCOOP_R).union(Point(x1, yc).buffer(POCKET_SCOOP_R))
+        blk = p_poly.union(scoops_2d).buffer(BLOCK_M, join_style=1).intersection(I_low.buffer(0.3))
         adds.append(G.prism(blk, FLOOR - 0.01, POCKET_D + POCKET_ROOF))
     bx0, by0, bx1, by1 = BATTERY[side]
     bat = sbox(bx0, by0, bx1, by1)
@@ -284,8 +287,18 @@ def build_case(side):
     body = G.union([body] + adds)
     # socket reliefs (bosses / blocks under the hot-swap sockets)
     body = body - G.prism(sockets(side).buffer(0.3, join_style=2), PCB_BOT - SOCKET_H - 0.3, PCB_BOT + 0.01)
+    if side == 'left':
+        body = body - G.prism(sbox(120.0, 79.5, 138.5, 113.5), PCB_BOT - 2.7, PCB_BOT + 0.1)
+        body = body - G.prism(sbox(128.5, 40.5, 132.5, 54.0), PCB_BOT - 2.7, PCB_BOT + 0.1)
+    else:
+        body = body - G.prism(sbox(42.5, 80.5, 62.5, 115.0), PCB_BOT - 2.7, PCB_BOT + 0.1)
     # cuts from below / through
-    cuts = [G.prism(G.rrect(x0, y0, x1, y1, POCKET_R), -1, POCKET_D) for x0, y0, x1, y1 in POCKETS[side]]
+    cuts = []
+    for x0, y0, x1, y1 in POCKETS[side]:
+        yc = (y0 + y1) / 2
+        cuts.append(G.prism(G.rrect(x0, y0, x1, y1, POCKET_R), -1, POCKET_D))
+        for xc in (x0, x1):
+            cuts.append(G.sphere(xc, yc, 0.0, POCKET_SCOOP_R))
     sx0, sy0, sx1, sy1 = STRIPS[side]; cuts.append(G.prism(sbox(sx0, sy0, sx1, sy1), -1, STRIP_D))
     cuts.append(G.prism(bat.buffer(BAT_CLR, join_style=2), BAT_FLOOR, FLOOR + 0.5))
     pil = {}

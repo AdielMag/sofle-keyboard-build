@@ -27,9 +27,9 @@ TOP_R = 1.0                 # outer top edge round
 BOT_CH = 0.4                # bottom outer chamfer (elephant foot)
 
 # ---- stands, strips, battery --------------------------------------------------------------------------------
-POCKETS = {'left': [(64.9, 20.9, 130.5, 41.5), (64.9, 85.9, 130.5, 106.5)],      # V12/V20 stand pockets (unchanged XY)
+POCKETS = {'left': [(64.9, 20.9, 130.5, 41.5), (64.9, 85.9, 130.5, 106.5)],      # nominal pocket + half-sphere finger scoops
            'right': [(51.9, 20.9, 117.5, 41.5), (51.9, 85.9, 117.5, 106.5)]}
-POCKET_D, POCKET_ROOF, POCKET_R, BLOCK_M = 5.4, 1.2, 0.8, 1.2
+POCKET_D, POCKET_ROOF, POCKET_R, BLOCK_M = 6.4, 1.2, 0.8, 1.2
 STRIPS = {'left': (5.6, 40.2, 13.6, 94.3), 'right': (168.8, 40.2, 176.8, 94.3)}   # silicone strip recesses (V20)
 STRIP_D = 0.6
 BATTERY = {'left': (56.0, 43.7, 86.0, 83.7),     # 30 x 40, between the two stand pockets (gap y 41.5..85.9)
@@ -108,3 +108,5 @@ SNAP_PITCH = 38.0                            # target spacing between fingers al
 SNAP_KEEP = 0.8                              # slot clearance to switch relief / counterbore / other plate features
 SNAP_MIN_WALL = 1.4                          # wall left outside the groove bottom
 SNAP_ZONE_GAP = 3.0                          # stay this far from the hood / cover zone
+
+POCKET_SCOOP_R = 6.4                # radius of half-sphere finger scoops at pocket ends

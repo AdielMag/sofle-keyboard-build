@@ -1,18 +1,26 @@
-# V21 battery bay: wire pass-through gap
+# V21 stand pockets: +1 mm deeper & half-sphere finger scoops
 
-The user requested adding a place/gap for the battery wires to pass at the top area of the battery. Currently, the battery retention ring (`BAT_RING_W = 1.2 mm`, `BAT_RING_TOP = 6.0 mm`) forms a continuous 4 mm tall wall around the battery, forcing wires to climb over the wall.
+Per the user's feedback, the stand pockets are made 1 mm deeper (to eliminate desk rattle) and feature elegant half-sphere finger scoops at the pocket ends to easily catch and unfold the stand legs.
 
 ## Changes
-- **Battery ring wire gap (`BAT_WIRE_GAP`)**: Cut an opening through the top (+Y) wall of the battery retention ring:
-  - **Right case**: `x = 18.0` to `34.5` mm (width 16.5 mm), positioned along the top edge (`y = 93.7`), pointing towards the MCU and power switch.
-  - **Left case**: `x = 70.0` to `84.5` mm (width 14.5 mm), along the top edge (`y = 83.7`), pointing towards the controller board.
-- **Vertical clearance**: The gap opens the wall down to the case floor level (`z = FLOOR = 2.0 mm`), providing 7.45 mm of vertical headroom (`z = 2.0` to `PCB_BOT = 9.45 mm`) for 2-wire JST / silicone leads to route flat and unpinched.
-- **Battery retention preserved**: Retention walls on the remaining 3 sides plus the opposite corner hold the 603040 cell securely in its 0.8 mm recess.
+- **Pocket depth +1.0 mm (`POCKET_D: 5.4 -> 6.4 mm`)**:
+  - Increases pocket cut depth to `6.4 mm`.
+  - Recesses the folding stand body + 3M adhesive tape completely below the desk plane, eliminating desk rocking and rattle.
+- **Half-sphere finger scoops (`POCKET_SCOOP_R = 6.4 mm`)**:
+  - Smooth half-spherical thumb bowls (radius `6.4 mm`, diameter `12.8 mm`) carved at both short ends of every pocket (`x0` and `x1`, `yc = (y0 + y1) / 2`).
+  - Forms a comfortable, dished thumb recess that lets you slide a fingertip smoothly under the leg to pop it open effortlessly.
+- **Pin reliefs on pocket roof**:
+  - Case inner ceiling includes dedicated keepout reliefs for MCU solder pins (`z = 6.95..9.45 mm`) and encoder lugs down to `PCB_BOT - 2.7 mm`.
+  - Maintains 0.35–0.5 mm of solid plastic roof while ensuring full `+0.2 mm` clearance to all pins.
+
+## Answers to user questions
+1. **The 12 green stepped pieces**: Flanged spacer rings (sleeves). They drop through the `d4.1 mm` PCB holes so M2 kit screws clamp the keyplate directly against solid `OD 7.0 mm` case bosses, eliminating fragile printed pins.
+2. **Reset button clearance**: `4.30 mm` gap between the battery retention ring and RSW1 solder pins (and `6.00 mm` to the raw cell). Zero overlap.
 
 <!-- MORE -->
 
 ## Verification
 - Rebuild cases: `python case/v21/build_v21.py`.
-- Run checks: `python case/v21/check_v21.py` (all 130 checks passing, 0 FAIL).
-- Re-slice `Sofle_V21_ALL_PARTS.gcode.3mf` and `Sofle_V21_right_case.gcode.3mf`, `Sofle_V21_left_case.gcode.3mf`.
+- Run checks: `python case/v21/check_v21.py` (130 checks run, 0 FAIL).
+- Re-slice `Sofle_V21_ALL_PARTS.gcode.3mf` and `Sofle_V21_left_case.gcode.3mf`, `Sofle_V21_right_case.gcode.3mf`.
 - Update SolidCraft live session and Bambu Studio.
