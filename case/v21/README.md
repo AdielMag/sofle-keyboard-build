@@ -32,25 +32,27 @@ V21 rebuilds both halves from scratch: `build_v21.py` with shapely 2D and manifo
 | Part | File | Print (A1 0.4, 0.20 Std, PLA, 15 %, 2 walls, seam back) |
 |---|---|---|
 | left case | `sofle_v21_left_case.stl` | 1 h 38, 55.7 g, no supports |
-| right case | `sofle_v21_right_case.stl` | 1 h 50, 67.2 g, no supports |
+| right case | `sofle_v21_right_case.stl` | 1 h 54, 68.1 g, no supports |
 | left keyplate + OLED hood + knob cover | `sofle_v21_left_keyplate_PRINT.stl` | 1 h 09, 21.6 g, supports on build plate (hood lid) |
-| right keyplate (with the trackpad frame) | `sofle_v21_right_keyplate_PRINT.stl` | 50 min, 14.7 g |
-| trackpad cover, skin down | `sofle_v21_right_trackpad_cover_PRINT_skin_down.stl` | 28 min, 12.2 g |
+| right keyplate (with the trackpad frame) | `sofle_v21_right_keyplate_PRINT.stl` | 49 min, 14.7 g |
+| trackpad cover, skin down | `sofle_v21_right_trackpad_cover_PRINT_skin_down.stl` | 29 min, 12.5 g |
 | plate spacer rings x12 (10 used), print flange-down | `sofle_v21_plate_spacers_x12_PRINT.stl` | 10 min, 0.7 g |
+| all coupons A+B+C+D + rings | `coupons/*.stl` | 1 h 09, 26.7 g together (`Sofle_V21_coupons_ALL`) |
 | coupons A + B (+ the spacer rings) | `coupons/*.stl` | 32 min, 8.6 g together (`Sofle_V21_coupons_AB`) |
-| coupons C (snap strip) + D (cover post corner) | `coupons/*.stl` | 47 min, 17.8 g together (`Sofle_V21_coupons_CD`) |
+| coupons C (snap strip) + D (wing boss & snap lid corner) | `coupons/*.stl` | 47 min, 17.8 g together (`Sofle_V21_coupons_CD`) |
 
 Sliced projects: `slicer/Sofle_V21_*.gcode.3mf` (`slice_v21.py`, Bambu Studio CLI, orientation kept as stored).
 
 ## Fasteners and assembly
 
 - Keyplate: M2x8 (kit) through the counterbore -> spacer ring -> PCB hole -> M2 insert in the case boss. Left TH3..TH7 (5). Right TH3..TH6 (4). Right TH7 sits at the cover edge, so it gets a boss and a spacer ring but no screw.
-- Trackpad cover: 4x M2x5 from **under** the keyplate frame into inserts in the cover posts (3.2 mm engagement). Screw the cover onto the keyplate before the keyplate goes into the case; the case has 4 head pockets (r 2.4) under the posts. The posts sit outside the PCB (x <= 34).
-- The plate rests on the 4 corner/side spacer rings first (ledge is 0.1 mm lower), so the screws set the height; the plate touches the ledge only when pressed.
-- Order: battery into its bay -> switches into the plate, spacer rings on the PCB holes, press plate + switches onto the PCB sockets -> (right) screw on the cover -> drop the sandwich into the case -> M2x8 from the top.
-- Insert pilots: 3.6 deep, or 3.2 where a stand pocket is below (TH3 / TH7), which leaves a 0.85 mm roof. Press those two gently.
+- Trackpad wing: 4x M2x5 (from the kit) from **above** through d3.9 counterbores in the keyplate frame into M2 heat-set inserts in 4 case floor bosses (OD 7.0, d3.2 x 3.8 pilot). Screws flush in the plate. Clamps the cantilever wing firmly to the case floor.
+- Trackpad cover: snap-in lid. 5 in-plane snap fingers in its bottom 4.0 mm flange click into matching grooves in the tall case wall. No screws into the cover, no holes in the bottom shell. Pockets in the cover underside clear the 4 wing screw heads. Pry off with a spudger/pick for service.
+- The plate rests on the spacer rings and case ledge; edge snap fingers around both plates prevent lifting and warping.
+- Order: battery into its bay -> switches into plate, spacer rings on PCB holes, press plate + switches onto PCB sockets -> drop sandwich into case -> M2x8 screws from top -> 4x M2x5 wing screws into case floor bosses -> connect TPS65 cable -> snap trackpad cover into case wall.
+- Insert pilots: 3.6-3.8 deep, or 3.2 where a stand pocket is below (TH3 / TH7), which leaves a 0.85 mm roof. Press those two gently.
 
-## Checks (`python check_v21.py`, 90 checks, 0 FAIL)
+## Checks (`python check_v21.py`, 129 checks, 0 FAIL)
 
 Mesh health (watertight, 1 body, every edge shared by 2 faces). Switch holes vs the print-tested V20 plate (IoU 0.986). Every component envelope +0.2 mm vs every part: sockets, switch bodies, PCB top face, MCU/sockets/board, OLED, USB-C, encoder, THT pins 2.5 mm below the PCB, TPS65, J3, RSW1, battery 6.2. Part vs part (0 overlap). Cover cap gap 1.50, hood cap gap 0.20 (as V20). Caps 2.37 mm inside the lip. Spacer ring vs switch bodies 0.25. Counterbore wall 0.45 (one print line). Cover insert-hole wall 1.1, plate pad bore wall 1.55. Snap fingers: slots 0.8 mm clear of switch reliefs / counterbores, 1.6 mm wall left outside each groove, 0.9 % finger strain, nubs seat in the grooves without touching. Cover screw heads vs case, PCB body vs case, encoder knob. Battery vs pockets and the reset button.
 

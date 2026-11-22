@@ -4,8 +4,8 @@
 
  C  edge snap strip: left case + left keyplate, box x 58..118, y 100..123 = two neighbouring snap fingers (#0, #1) with their wall grooves,
     lip, ledge -> does the plate click in, hold when pulled, and release with a flat tool?
- D  trackpad cover post corner: right case + right keyplate + cover, box x 0..42, y 33..66 = posts (6,38.6) + (30.5,38.6), head pockets,
-    1.1 mm insert wall, M2x5 stack, cover printed skin-down.
+ D  trackpad wing boss & snap lid corner: right case + right keyplate + cover, box x 0..42, y 33..66 = wing bosses (6,39) + (30.5,39),
+    plate pads & counterbores, cover flange finger & screw head relief, cover printed skin-down.
  B  insert over a stand pocket: left case box x 112..142, y 18..37 (stops short of the knob cup) (TH7, 3.2 pilot, 0.85 roof over the 5.4 pocket) + plate patch.
 Usage: python make_coupons.py  -> coupons/*.stl"""
 import sys

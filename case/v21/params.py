@@ -57,7 +57,7 @@ SW_RELIEF, SW_RELIEF_D = 17.0, 0.4   # V20 underside relief (1.4 mm seat, print-
 CAP = 18.2                  # conservative keycap base
 CAP_GAP_TP = 1.5            # trackpad cover -> keycap (user)
 
-# ---- right trackpad cover ----------------------------------------------------------------------------------------
+# ---- right trackpad cover & wing fixing -------------------------------------------------------------------------
 TP_ENV = (6.0, 41.2, 55.0, 106.2)    # TPS65 65 x 49 footprint (V20 clearance)
 TP_STACK = 2.233                     # module + adhesive, max
 SKIN = 1.0
@@ -67,11 +67,18 @@ COVER_WALL = 2.0
 COVER_FRONT_Y = 33.24                # V20 cover front edge (thumb side)
 COVER_KEY_X = 61.89                  # = 72.49 - 9.1 - 1.5 (SW1/SW7 cap base + 1.5)
 MCU_ZONE = (42.4, 81.0)              # right controller notch x0, y0 (to the back wall / cover edge)
-POSTS = [(6.0, 38.6), (6.0, 109.0), (30.5, 38.6), (30.5, 109.0)]   # >= 2.75 mm from the cover edge (insert hole wall 1.15)
-POST_R, POST_INSERT_DEPTH = 2.7, 3.8
-HEAD_POCKET_R = 2.4         # case clearance for the M2x5 head under the plate pad
+WING_SCREWS = [(6.0, 39.0), (6.0, 108.0), (30.5, 39.0), (30.5, 108.0)]   # 4 case floor bosses under the wing
+POSTS = WING_SCREWS                  # backwards-compatible alias
+WING_BOSS_R = 3.5                    # OD 7.0 mm boss in the case floor rising to PLATE_BOT
+WING_INSERT_DEPTH = 3.8              # insert pilot d3.2 in case floor boss
+WING_BORE_DEPTH = 6.5                # M2x5 screw tip clearance bore d2.4 below insert
 FRAME_W = 2.5                        # keyplate frame width under the cover walls
-POST_PAD_R, POST_SCREW_R = 3.6, 1.2
+WING_PAD_R = 3.6                     # keyplate pad around each wing screw
+COVER_FLANGE_W = 4.0                 # bottom inward flange width carrying snap fingers
+COVER_FLANGE_H = 1.8                 # bottom flange height (from PLATE_TOP)
+COVER_SNAP_PITCH = 24.0              # spacing between cover snap fingers along the case wall
+COVER_HEAD_POCKET_R = 2.4            # screw head clearance pocket in cover underside
+COVER_HEAD_POCKET_D = 0.8            # pocket depth into cover flange underside
 
 # ---- left OLED / controller hood (V20 round 18 positions, z shifted) -----------------------------------------------
 HOOD_X0 = 119.23                     # key-side outer face (cap gap 0.20 to an 18.2 cap, as V20)

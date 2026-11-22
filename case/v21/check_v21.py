@@ -64,7 +64,7 @@ def envelopes(side, g=0.0):
         E['usb_port'] = bx(53.79 - 4.5, 53.79 + 4.5, 114.6, 135, 20.9 + DZ, 24.1 + DZ, g)
         E['tps65'] = bx(*TP_ENV[0::2], *TP_ENV[1::2], CAP_TOP - SKIN - TP_STACK, CAP_TOP - SKIN - 0.01, g)
         E['j3_port'] = bx(47.4, 57.6, 75.9, 78.4, PCB_TOP, PCB_TOP + 11.0, g)
-        E['cover_screw_heads'] = trimesh.util.concatenate([G.to_trimesh(G.cyl(px, py, 1.95, PLATE_BOT - 1.3, PLATE_BOT)) for px, py in POSTS])
+        E['wing_screws'] = trimesh.util.concatenate([G.to_trimesh(G.cyl(px, py, CBORE_R, PLATE_TOP - CBORE_D, PLATE_TOP) + G.cyl(px, py, 1.0, PLATE_TOP - CBORE_D - 5.0, PLATE_TOP - CBORE_D)) for px, py in WING_SCREWS])
         E['rsw1_top'] = bx(42.0 - 1.75, 42.0 + 1.75, 74.25 - 3.5, 74.25 + 3.5, PCB_TOP, PCB_TOP + 5.0, g)
         E['rsw1_pins_below'] = bx(42.0 - 1.0, 42.0 + 1.0, 71.0 - 1.0, 77.5 + 1.0, PCB_BOT - 2.5, PCB_BOT, g)
     bx0, by0, bx1, by1 = BATTERY[side]
@@ -100,7 +100,7 @@ def main():
     for side in ('left', 'right'):
         S = {n: load(side, n) for n in ('case', 'keyplate', 'trackpad_cover')}; S = {k: v for k, v in S.items() if v is not None}
         E = envelopes(side); Eg = envelopes(side, GAP)
-        contact = {('battery_6.2', 'case'), ('switch_bodies', 'keyplate'), ('tps65', 'trackpad_cover'), ('pcb_body', 'case')}
+        contact = {('battery_6.2', 'case'), ('switch_bodies', 'keyplate'), ('tps65', 'trackpad_cover'), ('pcb_body', 'case'), ('wing_screws', 'keyplate'), ('wing_screws', 'case')}
         for en in E:
             for sn, s in S.items():
                 if (en, sn) in contact:
@@ -122,18 +122,34 @@ def main():
             rec('right battery+bay clear of reset button RSW1 (x <= 38.0)', far <= RSW1_KEEPOUT_X, f'bay edge x {far:.2f}, RSW1 pins x 42.0')
         # keycap gaps
         caps = B.caps(side)
+        O, I_low, I_top, P = B.zones(side)
         if side == 'right':
             cov = G.section(S['trackpad_cover'], 20.0).union(G.section(S['trackpad_cover'], 25.8))
             gap = cov.distance(caps)
-            co_edge = G.section(S['trackpad_cover'], 20.0)
-            for px, py in POSTS:
-                w = co_edge.exterior.distance(Point(px, py)) - INSERT_R if hasattr(co_edge, 'exterior') else min(q.exterior.distance(Point(px, py)) for q in G.polys(co_edge)) - INSERT_R
-                rec(f'right cover insert hole ({px},{py}) wall to outside >= 1.0', w >= 1.0, f'{w:.2f} mm')
-            pw = min(q.exterior.distance(Point(px, py)) for q in G.polys(G.section(S['keyplate'], PLATE_BOT + 0.9)) for px, py in POSTS) - POST_SCREW_R
-            rec('right plate pad bore wall to plate edge >= 1.0', pw >= 1.0, f'{pw:.2f} mm')
+            for px, py in WING_SCREWS:
+                bw = WING_BOSS_R - INSERT_R
+                rec(f'right case wing boss ({px},{py}) wall >= 1.5', bw >= 1.5, f'{bw:.2f} mm')
+                pd = Tgeom('right', PCB_OUTLINE).distance(Point(px, py)) - WING_BOSS_R
+                rec(f'right case wing boss ({px},{py}) clear of PCB', pd > 0.0, f'{pd:.2f} mm')
+            pw = min(q.exterior.distance(Point(px, py)) for q in G.polys(G.section(S['keyplate'], PLATE_BOT + 0.9)) for px, py in WING_SCREWS) - CBORE_R
+            rec('right plate pad cbore wall to plate edge >= 1.0', pw >= 1.0, f'{pw:.2f} mm')
             rec('right trackpad cover -> 18.2 keycap base >= 1.5', gap >= CAP_GAP_TP - 0.01, f'{gap:.2f} mm (V20: 0.00)')
             mcu_edge = T('right', 109.99, 0)[0]
             rec('right lid edge vs controller board edge (info)', True, f'lid x {cov.bounds[2]:.2f}, board edge x {mcu_edge:.2f}')
+            # cover snap fingers
+            cov_snaps = B.cover_snap_plan(O, I_top, B.cover_outline(P))
+            rec('right cover snap fingers placed (>= 4)', len(cov_snaps) >= 4, f'{len(cov_snaps)} fingers')
+            cwall = min(O.exterior.distance(Point(r['start'] + r['t'] * a + r['n'] * (0.25 + 0.6))) for r in cov_snaps for a in (r['a0'] - 0.45, (r['a0'] + r['a1']) / 2, r['a1'] + 0.45))
+            rec(f'right wall left outside cover groove >= {SNAP_MIN_WALL}', cwall >= SNAP_MIN_WALL - 1e-6, f'min {cwall:.2f} mm')
+            c_defl = SNAP_OUT - PLATE_GAP; c_strain = 1.5 * SNAP_W * c_defl / (SNAP_L - SNAP_NUB_END) ** 2
+            rec('right cover snap finger strain < 2 %', c_strain < 0.02, f'{100 * c_strain:.2f} %')
+            import manifold3d as m3
+            cov_nubs = B.snap_nubs(cov_snaps, z_base=PLATE_TOP)
+            cm_cov = m3.Manifold(m3.Mesh(vert_properties=np.asarray(S['case'].vertices, dtype=np.float32), tri_verts=np.asarray(S['case'].faces, dtype=np.uint32)))
+            v_cnub = (cov_nubs ^ cm_cov).volume()
+            rec('right cover nubs vs case (seated, must not touch)', 0 <= v_cnub < 0.01, f'{v_cnub:.3f} mm3')
+            c_eng = (cov_nubs ^ G.prism(O.difference(I_top), PLATE_TOP - 1, CAP_TOP + 1)).volume() / len(cov_snaps)
+            rec('right cover nubs reach into wall grooves', c_eng > 0.8, f'{c_eng:.2f} mm3 per finger')
         else:
             wx0, wx1, wy0, wy1, _ = OLED_WIN
             hits = S['keyplate'].ray.intersects_location([[(wx0 + wx1) / 2, (wy0 + wy1) / 2, 40]], [[0, 0, -1]])[0]
@@ -143,7 +159,6 @@ def main():
             rec('left hood lid has exactly one window', sum(len(p.interiors) for p in G.polys(lid)) == 1, f'{lid.area:.0f} mm2 lid')
             hood = G.section(S['keyplate'], 22.0)
             gap = hood.distance(caps); rec('left hood -> 18.2 keycap base (V20 0.20)', gap >= 0.15, f'{gap:.2f} mm')
-        O, I_low, I_top, P = B.zones(side)
         gl = caps.difference(I_top).area
         dist = I_top.exterior.distance(caps)
         rec(f'{side} keycaps inside the lip (no cap over the wall)', gl < 0.01, f'cap edge -> lip inner face min {dist:.2f} mm')

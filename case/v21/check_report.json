@@ -347,7 +347,7 @@
  {
   "check": "right tps65 vs trackpad_cover (contact, overlap<1)",
   "ok": true,
-  "value": "0.32 mm3"
+  "value": "0.00 mm3"
  },
  {
   "check": "right j3_port +0.2 vs case",
@@ -365,17 +365,17 @@
   "value": "0.00 mm3"
  },
  {
-  "check": "right cover_screw_heads +0.2 vs case",
+  "check": "right wing_screws vs case (contact, overlap<1)",
   "ok": true,
   "value": "0.00 mm3"
  },
  {
-  "check": "right cover_screw_heads +0.2 vs keyplate",
+  "check": "right wing_screws vs keyplate (contact, overlap<1)",
   "ok": true,
   "value": "0.00 mm3"
  },
  {
-  "check": "right cover_screw_heads +0.2 vs trackpad_cover",
+  "check": "right wing_screws +0.2 vs trackpad_cover",
   "ok": true,
   "value": "0.00 mm3"
  },
@@ -510,29 +510,49 @@
   "value": "bay edge x 36.70, RSW1 pins x 42.0"
  },
  {
-  "check": "right cover insert hole (6.0,38.6) wall to outside >= 1.0",
+  "check": "right case wing boss (6.0,39.0) wall >= 1.5",
   "ok": true,
-  "value": "1.10 mm"
+  "value": "1.90 mm"
  },
  {
-  "check": "right cover insert hole (6.0,109.0) wall to outside >= 1.0",
+  "check": "right case wing boss (6.0,39.0) clear of PCB",
   "ok": true,
-  "value": "1.10 mm"
+  "value": "27.82 mm"
  },
  {
-  "check": "right cover insert hole (30.5,38.6) wall to outside >= 1.0",
+  "check": "right case wing boss (6.0,108.0) wall >= 1.5",
   "ok": true,
-  "value": "1.10 mm"
+  "value": "1.90 mm"
  },
  {
-  "check": "right cover insert hole (30.5,109.0) wall to outside >= 1.0",
+  "check": "right case wing boss (6.0,108.0) clear of PCB",
   "ok": true,
-  "value": "1.10 mm"
+  "value": "30.76 mm"
  },
  {
-  "check": "right plate pad bore wall to plate edge >= 1.0",
+  "check": "right case wing boss (30.5,39.0) wall >= 1.5",
   "ok": true,
-  "value": "1.55 mm"
+  "value": "1.90 mm"
+ },
+ {
+  "check": "right case wing boss (30.5,39.0) clear of PCB",
+  "ok": true,
+  "value": "6.23 mm"
+ },
+ {
+  "check": "right case wing boss (30.5,108.0) wall >= 1.5",
+  "ok": true,
+  "value": "1.90 mm"
+ },
+ {
+  "check": "right case wing boss (30.5,108.0) clear of PCB",
+  "ok": true,
+  "value": "6.26 mm"
+ },
+ {
+  "check": "right plate pad cbore wall to plate edge >= 1.0",
+  "ok": true,
+  "value": "1.40 mm"
  },
  {
   "check": "right trackpad cover -> 18.2 keycap base >= 1.5",
@@ -543,6 +563,31 @@
   "check": "right lid edge vs controller board edge (info)",
   "ok": true,
   "value": "lid x 61.89, board edge x 61.98"
+ },
+ {
+  "check": "right cover snap fingers placed (>= 4)",
+  "ok": true,
+  "value": "5 fingers"
+ },
+ {
+  "check": "right wall left outside cover groove >= 1.4",
+  "ok": true,
+  "value": "min 1.55 mm"
+ },
+ {
+  "check": "right cover snap finger strain < 2 %",
+  "ok": true,
+  "value": "0.89 %"
+ },
+ {
+  "check": "right cover nubs vs case (seated, must not touch)",
+  "ok": true,
+  "value": "0.000 mm3"
+ },
+ {
+  "check": "right cover nubs reach into wall grooves",
+  "ok": true,
+  "value": "1.26 mm3 per finger"
  },
  {
   "check": "right keycaps inside the lip (no cap over the wall)",

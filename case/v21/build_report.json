@@ -29,6 +29,7 @@
   ]
  },
  "right": {
+  "cover_snaps": 5,
   "snaps": 9,
   "insert_pilot_depth": {
    "TH3": 3.2,
@@ -90,7 +91,7 @@
      26.25
     ]
    ],
-   "volume_cm3": 70.52
+   "volume_cm3": 71.76
   },
   "sofle_v21_right_keyplate.stl": {
    "watertight": true,
@@ -112,7 +113,7 @@
    "watertight": true,
    "bounds": [
     [
-     2.45,
+     1.6,
      33.24,
      16.05
     ],
@@ -122,7 +123,7 @@
      26.25
     ]
    ],
-   "volume_cm3": 10.48
+   "volume_cm3": 10.76
   },
   "sofle_v21_plate_spacers_x12.stl": {
    "watertight": false,
