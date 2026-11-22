@@ -1,21 +1,17 @@
-# V21 stand pockets: +1 mm deeper & half-sphere finger scoops
+# V21 stand pockets: inner-only half-sphere finger scoops
 
-Per the user's feedback, the stand pockets are made 1 mm deeper (to eliminate desk rattle) and feature elegant half-sphere finger scoops at the pocket ends to easily catch and unfold the stand legs.
+The user requested keeping the half-sphere finger scoops ONLY at the inner end of each pocket (where the folding leg unfolds towards the center of the desk) and removing the outer scoops (at the hinge end):
+- **Left half**: Keep scoop at `x1 = 130.5` (inner edge). Remove scoop at `x0 = 64.9` (outer pinky edge).
+- **Right half**: Keep scoop at `x0 = 51.9` (inner edge). Remove scoop at `x1 = 117.5` (outer pinky edge).
 
 ## Changes
-- **Pocket depth +1.0 mm (`POCKET_D: 5.4 -> 6.4 mm`)**:
-  - Increases pocket cut depth to `6.4 mm`.
-  - Recesses the folding stand body + 3M adhesive tape completely below the desk plane, eliminating desk rocking and rattle.
-- **Half-sphere finger scoops (`POCKET_SCOOP_R = 6.4 mm`)**:
-  - Smooth half-spherical thumb bowls (radius `6.4 mm`, diameter `12.8 mm`) carved at both short ends of every pocket (`x0` and `x1`, `yc = (y0 + y1) / 2`).
-  - Forms a comfortable, dished thumb recess that lets you slide a fingertip smoothly under the leg to pop it open effortlessly.
-- **Pin reliefs on pocket roof**:
-  - Case inner ceiling includes dedicated keepout reliefs for MCU solder pins (`z = 6.95..9.45 mm`) and encoder lugs down to `PCB_BOT - 2.7 mm`.
-  - Maintains 0.35–0.5 mm of solid plastic roof while ensuring full `+0.2 mm` clearance to all pins.
-
-## Answers to user questions
-1. **The 12 green stepped pieces**: Flanged spacer rings (sleeves). They drop through the `d4.1 mm` PCB holes so M2 kit screws clamp the keyplate directly against solid `OD 7.0 mm` case bosses, eliminating fragile printed pins.
-2. **Reset button clearance**: `4.30 mm` gap between the battery retention ring and RSW1 solder pins (and `6.00 mm` to the raw cell). Zero overlap.
+- **Pocket scoop positioning**:
+  - `inner_xc = x1 if side == 'left' else x0`
+  - Pocket outer ends return to crisp, flat pocket boundaries at the stand hinges.
+  - Pocket inner ends retain the smooth half-spherical thumb scoop (`R = 6.4 mm`) for effortlessly catching the free end of the folding leg.
+- **Roof & pin clearance**:
+  - Stand pocket block `adds` inside the case updated to only add roof material over the inner scoop.
+  - Keeps all 130 CAD clearance checks passing (0 FAIL).
 
 <!-- MORE -->
 

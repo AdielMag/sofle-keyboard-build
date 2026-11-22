@@ -265,9 +265,10 @@ def build_case(side):
     adds = []
     for x0, y0, x1, y1 in POCKETS[side]:
         yc = (y0 + y1) / 2
+        inner_xc = x1 if side == 'left' else x0
         p_poly = G.rrect(x0, y0, x1, y1, POCKET_R)
-        scoops_2d = Point(x0, yc).buffer(POCKET_SCOOP_R).union(Point(x1, yc).buffer(POCKET_SCOOP_R))
-        blk = p_poly.union(scoops_2d).buffer(BLOCK_M, join_style=1).intersection(I_low.buffer(0.3))
+        scoop_2d = Point(inner_xc, yc).buffer(POCKET_SCOOP_R)
+        blk = p_poly.union(scoop_2d).buffer(BLOCK_M, join_style=1).intersection(I_low.buffer(0.3))
         adds.append(G.prism(blk, FLOOR - 0.01, POCKET_D + POCKET_ROOF))
     bx0, by0, bx1, by1 = BATTERY[side]
     bat = sbox(bx0, by0, bx1, by1)
@@ -296,9 +297,9 @@ def build_case(side):
     cuts = []
     for x0, y0, x1, y1 in POCKETS[side]:
         yc = (y0 + y1) / 2
+        inner_xc = x1 if side == 'left' else x0
         cuts.append(G.prism(G.rrect(x0, y0, x1, y1, POCKET_R), -1, POCKET_D))
-        for xc in (x0, x1):
-            cuts.append(G.sphere(xc, yc, 0.0, POCKET_SCOOP_R))
+        cuts.append(G.sphere(inner_xc, yc, 0.0, POCKET_SCOOP_R))
     sx0, sy0, sx1, sy1 = STRIPS[side]; cuts.append(G.prism(sbox(sx0, sy0, sx1, sy1), -1, STRIP_D))
     cuts.append(G.prism(bat.buffer(BAT_CLR, join_style=2), BAT_FLOOR, FLOOR + 0.5))
     pil = {}
