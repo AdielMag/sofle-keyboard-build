@@ -1,0 +1,532 @@
+[
+ {
+  "check": "mesh sofle_v21_left_case.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_left_keyplate.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_left_keyplate_PRINT.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_plate_spacers_x12.stl",
+  "ok": true,
+  "value": "bodies 12, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_plate_spacers_x12_PRINT.stl",
+  "ok": true,
+  "value": "bodies 12, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_right_case.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_right_keyplate.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_right_keyplate_PRINT.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_right_trackpad_cover.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "mesh sofle_v21_right_trackpad_cover_PRINT_skin_down.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
+  "check": "left switch holes match V20 plate (min IoU)",
+  "ok": true,
+  "value": "0.986, 29/29 holes found"
+ },
+ {
+  "check": "right switch holes match V20 plate (min IoU)",
+  "ok": true,
+  "value": "0.986, 29/29 holes found"
+ },
+ {
+  "check": "keycap top (CAP_TOP) <= 26.5",
+  "ok": true,
+  "value": "26.25 (V20 32.72, -6.47)"
+ },
+ {
+  "check": "low wall top <= 17.1",
+  "ok": true,
+  "value": "17.05"
+ },
+ {
+  "check": "left mcu_sockets +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left mcu_sockets +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left mcu_board +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left mcu_board +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left usb_plug +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left usb_plug +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left mcu_pins_top +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left mcu_pins_top +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left oled_module +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left oled_module +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left encoder_body +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left encoder_body +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left encoder_knob +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left encoder_knob +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left encoder_lugs_below +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left encoder_lugs_below +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left mcu_pins_below +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left mcu_pins_below +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left battery_6.2 vs case (contact, overlap<1)",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left battery_6.2 +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left hotswap_sockets +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left hotswap_sockets +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left switch_bodies +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left switch_bodies vs keyplate (contact, overlap<1)",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left pcb_body vs case (contact, overlap<1)",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left pcb_body +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left pcb_top_face +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left pcb_top_face +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "left case vs keyplate",
+  "ok": true,
+  "value": "0.000 mm3"
+ },
+ {
+  "check": "left battery not over a stand pocket",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "left OLED window open through the hood lid",
+  "ok": true,
+  "value": "window x 126.3..134.5, y 81.0..106.8"
+ },
+ {
+  "check": "left hood lid has exactly one window",
+  "ok": true,
+  "value": "885 mm2 lid"
+ },
+ {
+  "check": "left hood -> 18.2 keycap base (V20 0.20)",
+  "ok": true,
+  "value": "0.20 mm"
+ },
+ {
+  "check": "left keycaps inside the lip (no cap over the wall)",
+  "ok": true,
+  "value": "cap edge -> lip inner face min 2.37 mm"
+ },
+ {
+  "check": "left spacer ring OD 4.45 vs switch bodies",
+  "ok": true,
+  "value": "gap 0.25"
+ },
+ {
+  "check": "left counterbore d3.9 -> switch hole wall (>= 0.44 = 1 line)",
+  "ok": true,
+  "value": "0.45 mm"
+ },
+ {
+  "check": "left plate under the counterbore ring = 0.6 (relief kept away)",
+  "ok": true,
+  "value": "min 0.60 mm"
+ },
+ {
+  "check": "right mcu +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right mcu +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right mcu +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right mcu_pins_below +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right mcu_pins_below +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right mcu_pins_below +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right usb_port +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right usb_port +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right usb_port +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right tps65 +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right tps65 +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right tps65 vs trackpad_cover (contact, overlap<1)",
+  "ok": true,
+  "value": "0.32 mm3"
+ },
+ {
+  "check": "right j3_port +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right j3_port +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right j3_port +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right cover_screw_heads +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right cover_screw_heads +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right cover_screw_heads +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right rsw1_top +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right rsw1_top +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right rsw1_top +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right rsw1_pins_below +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right rsw1_pins_below +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right rsw1_pins_below +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right battery_6.2 vs case (contact, overlap<1)",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right battery_6.2 +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right battery_6.2 +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right hotswap_sockets +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right hotswap_sockets +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right hotswap_sockets +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right switch_bodies +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right switch_bodies vs keyplate (contact, overlap<1)",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right switch_bodies +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right pcb_body vs case (contact, overlap<1)",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right pcb_body +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right pcb_body +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right pcb_top_face +0.2 vs case",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right pcb_top_face +0.2 vs keyplate",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right pcb_top_face +0.2 vs trackpad_cover",
+  "ok": true,
+  "value": "0.00 mm3"
+ },
+ {
+  "check": "right case vs keyplate",
+  "ok": true,
+  "value": "0.000 mm3"
+ },
+ {
+  "check": "right case vs cover",
+  "ok": true,
+  "value": "0.000 mm3"
+ },
+ {
+  "check": "right keyplate vs cover (sits on it)",
+  "ok": true,
+  "value": "0.000 mm3"
+ },
+ {
+  "check": "right battery not over a stand pocket",
+  "ok": true,
+  "value": ""
+ },
+ {
+  "check": "right battery+bay clear of reset button RSW1 (x <= 38.0)",
+  "ok": true,
+  "value": "bay edge x 36.70, RSW1 pins x 42.0"
+ },
+ {
+  "check": "right cover insert hole (6.0,38.6) wall to outside >= 1.0",
+  "ok": true,
+  "value": "1.10 mm"
+ },
+ {
+  "check": "right cover insert hole (6.0,109.0) wall to outside >= 1.0",
+  "ok": true,
+  "value": "1.10 mm"
+ },
+ {
+  "check": "right cover insert hole (30.5,38.6) wall to outside >= 1.0",
+  "ok": true,
+  "value": "1.10 mm"
+ },
+ {
+  "check": "right cover insert hole (30.5,109.0) wall to outside >= 1.0",
+  "ok": true,
+  "value": "1.10 mm"
+ },
+ {
+  "check": "right plate pad bore wall to plate edge >= 1.0",
+  "ok": true,
+  "value": "1.55 mm"
+ },
+ {
+  "check": "right trackpad cover -> 18.2 keycap base >= 1.5",
+  "ok": true,
+  "value": "1.50 mm (V20: 0.00)"
+ },
+ {
+  "check": "right lid edge vs controller board edge (info)",
+  "ok": true,
+  "value": "lid x 61.89, board edge x 61.98"
+ },
+ {
+  "check": "right keycaps inside the lip (no cap over the wall)",
+  "ok": true,
+  "value": "cap edge -> lip inner face min 2.37 mm"
+ },
+ {
+  "check": "right spacer ring OD 4.45 vs switch bodies",
+  "ok": true,
+  "value": "gap 0.25"
+ },
+ {
+  "check": "right counterbore d3.9 -> switch hole wall (>= 0.44 = 1 line)",
+  "ok": true,
+  "value": "0.45 mm"
+ },
+ {
+  "check": "right plate under the counterbore ring = 0.6 (relief kept away)",
+  "ok": true,
+  "value": "min 0.60 mm"
+ }
+]

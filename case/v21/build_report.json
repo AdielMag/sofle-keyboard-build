@@ -1,0 +1,150 @@
+{
+ "tube_r_each": [
+  2.23,
+  2.5,
+  2.23,
+  2.5,
+  2.5,
+  2.23,
+  2.5,
+  2.23,
+  2.5,
+  2.5
+ ],
+ "tube_r_min": 2.226136102882871,
+ "left": {
+  "insert_pilot_depth": {
+   "TH3": 3.2,
+   "TH4": 3.6,
+   "TH5": 3.6,
+   "TH6": 3.6,
+   "TH7": 3.2
+  },
+  "outline": [
+   0.0,
+   0.01,
+   153.35,
+   121.7
+  ]
+ },
+ "right": {
+  "insert_pilot_depth": {
+   "TH3": 3.2,
+   "TH4": 3.6,
+   "TH5": 3.6,
+   "TH6": 3.6
+  },
+  "outline": [
+   0.0,
+   0.01,
+   182.42,
+   121.7
+  ]
+ },
+ "files": {
+  "sofle_v21_left_case.stl": {
+   "watertight": true,
+   "bounds": [
+    [
+     0.0,
+     0.01,
+     0.0
+    ],
+    [
+     153.35,
+     121.7,
+     26.05
+    ]
+   ],
+   "volume_cm3": 57.97
+  },
+  "sofle_v21_left_keyplate.stl": {
+   "watertight": true,
+   "bounds": [
+    [
+     2.45,
+     2.47,
+     14.25
+    ],
+    [
+     150.89,
+     119.25,
+     26.05
+    ]
+   ],
+   "volume_cm3": 15.52
+  },
+  "sofle_v21_right_case.stl": {
+   "watertight": true,
+   "bounds": [
+    [
+     0.0,
+     0.01,
+     0.0
+    ],
+    [
+     182.42,
+     121.7,
+     26.25
+    ]
+   ],
+   "volume_cm3": 70.55
+  },
+  "sofle_v21_right_keyplate.stl": {
+   "watertight": true,
+   "bounds": [
+    [
+     2.45,
+     2.47,
+     14.25
+    ],
+    [
+     179.97,
+     119.25,
+     16.05
+    ]
+   ],
+   "volume_cm3": 12.12
+  },
+  "sofle_v21_right_trackpad_cover.stl": {
+   "watertight": true,
+   "bounds": [
+    [
+     2.45,
+     33.24,
+     16.05
+    ],
+    [
+     61.89,
+     115.79,
+     26.25
+    ]
+   ],
+   "volume_cm3": 10.48
+  },
+  "sofle_v21_plate_spacers_x12.stl": {
+   "watertight": false,
+   "bounds": [
+    [
+     -2.23,
+     -2.23,
+     -1.62
+    ],
+    [
+     26.23,
+     18.23,
+     3.2
+    ]
+   ]
+  }
+ },
+ "stack": {
+  "PCB_BOT": 9.450000000000001,
+  "PCB_TOP": 11.05,
+  "PLATE_TOP": 16.05,
+  "WALL_TOP": 17.05,
+  "CAP_TOP": 26.25,
+  "HOOD_TOP": 26.05,
+  "DZ": -6.469999999999999
+ }
+}
