@@ -269,6 +269,9 @@ def build_case(side):
     bx0, by0, bx1, by1 = BATTERY[side]
     bat = sbox(bx0, by0, bx1, by1)
     ring = bat.buffer(BAT_CLR + BAT_RING_W, join_style=2).difference(bat.buffer(BAT_CLR, join_style=2)).intersection(I_low.buffer(0.3))
+    wx0, wx1 = BAT_WIRE_GAP[side]
+    wire_gap = sbox(wx0, by1 - 1.0, wx1, by1 + BAT_CLR + BAT_RING_W + 1.0)
+    ring = ring.difference(wire_gap)
     adds.append(G.prism(ring, FLOOR - 0.01, BAT_RING_TOP))
     pocket_zone = unary_union([sbox(*p) for p in POCKETS[side]])
     bosses = SCREWS[side] + SUPPORT_ONLY[side]

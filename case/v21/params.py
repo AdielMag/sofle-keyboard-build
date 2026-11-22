@@ -35,6 +35,7 @@ STRIP_D = 0.6
 BATTERY = {'left': (56.0, 43.7, 86.0, 83.7),     # 30 x 40, between the two stand pockets (gap y 41.5..85.9)
            'right': (5.0, 53.7, 35.0, 93.7)}     # in the trackpad wing, clear of the reset button
 BAT_CLR, BAT_RING_W, BAT_RING_TOP = 0.5, 1.2, 6.0
+BAT_WIRE_GAP = {'left': (70.0, 84.5), 'right': (18.0, 34.5)}   # wire pass-through opening in the +Y wall of the battery ring
 RSW1_KEEPOUT_X = 38.0       # right: nothing of the battery or bay at x > this (RSW1 pins x 42.0, y 71.0 / 77.5)
 
 # ---- fasteners -------------------------------------------------------------------------------------------------
