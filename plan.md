@@ -1,36 +1,28 @@
-# V21 trackpad wing: case inserts and a snap-in cover
+# V21 trackpad: bottom shell access tunnels & M2x5 clamp
 
-The right keyplate wing under the trackpad is a cantilever: the nearest screw is about 50 mm away and the snap fingers skip that zone, so it can lift and flex. I add 4 insert bosses in the case floor under the wing and screw the plate wing down from above. The cover then no longer screws to the plate from below. It becomes a lid that snaps into the case wall, the same finger trick as the plate, so no screw heads show and the bottom stays closed.
+User requested screw holes on the underside of the right bottom shell so screws drive up from the bottom into the trackpad cover. We add 4 deep access tunnels (d4.5 mm) through the bottom shell up to a 1.0 mm case shelf at z 13.25, letting standard kit M2x5 screws clamp the case shelf and keyplate directly into M2 heat-set inserts in the trackpad cover posts.
 
-## Approach
-- **4 case bosses** (OD 7, d3.2 x 3.6 insert, d2.4 bore below) at the old cover post spots (6, 38.6), (6, 109), (30.5, 38.6), (30.5, 109). Boss top at plate underside level.
-- **Plate wing screws**: M2x5 (the 4 now free in the kit) from above through the plate frame, head flush in a d3.9 counterbore.
-- **Cover as a lid**: the 4 posts and their inserts go away. A 4 mm wide, 1.8 mm thick flange ring at the cover bottom carries in-plane snap fingers that click into grooves in the tall wing wall, about 4 to 6 fingers. The cover has 4 small relief pockets over the screw heads.
-- **Service**: pry the cover off with a pick to reach the wing screws, battery and the TPS65 cable (connect the cable, leave slack, then snap the lid on). Insert count stays 13 of 14.
-- Checks and coupon D are updated; the cover post checks are replaced by wing boss, flange and finger checks.
+## Architecture
+- **Case bottom tunnels**: At `(6.0, 39.0)`, `(6.0, 108.0)`, `(30.5, 39.0)`, `(30.5, 108.0)`, a d4.5 mm tunnel rises from z 0 up to z 13.25 mm inside an OD 8.0 mm solid pillar. The screw head seats at z 13.25 mm. A d2.4 mm screw shank hole continues through the 1.0 mm case shelf up to `PLATE_BOT` (14.25 mm).
+- **Keyplate wing**: Plain d2.4 mm through-holes through the 1.8 mm plate at `WING_SCREWS`. The top counterbores are removed.
+- **Trackpad cover**: 4 solid posts (OD 5.4 mm) with downward-facing M2 heat-set insert pilot holes (d3.2 x 3.8 mm deep from `PLATE_TOP`). Wall thickness around insert hole is 1.1 mm. Snap fingers on the cover are removed (cover is rigidly screwed down with 4 M2 screws from below).
+- **Fastener clamp**: Kit M2x5 screw goes up the tunnel: 1.0 mm case shelf + 1.8 mm keyplate = 2.8 mm clamped thickness. 2.2 mm thread engagement into the M2 insert (5.5 threads). Clamps case, keyplate, and cover together into one solid sandwich.
+- **Assembly order**: Switches + PCB + plate drop into case -> M2x8 plate screws from top -> trackpad cover drops onto wing -> 4x M2x5 screws driven up from bottom shell tunnels.
 
 <!-- MORE -->
 
-## Changes
-| File | Change |
-|---|---|
-| `case/v21/params.py` | `[MODIFY]` `WING_SCREWS` (old `POSTS`), flange width 4.0 and thickness 1.8, cover finger pitch, head relief; remove cover post constants |
-| `case/v21/build_v21.py` | `[MODIFY]` wing bosses and pilots replace the head pockets; plate counterbores at the wing pads; cover without posts, with flange, head reliefs and fingers; `snap_plan()` and `snap_nubs()` / `snap_grooves()` take an outline and a z offset so the cover reuses them; groove cuts also in the tall wing wall |
-| `case/v21/check_v21.py` | `[MODIFY]` drop cover post checks; add boss vs PCB and sockets, M2x5 engagement and bore depth, flange width, cover finger checks |
-| `case/v21/make_coupons.py` | `[MODIFY]` coupon D = wing corner with boss, plate pad and a cover flange finger |
-| `case/v21/README.md`, `slicer/` | `[MODIFY]` re-slice the right case, plate, cover and coupons |
+## Detailed Changes
+| File | Action | Details |
+|---|---|---|
+| `case/v21/params.py` | `[MODIFY]` | Add `TUNNEL_R = 2.25` (d4.5), `TUNNEL_TOP_Z = 13.25` (shelf 1.0 mm), `POST_R = 2.7`, `POST_INSERT_D = 3.8`. Remove cover flange/snap constants. |
+| `case/v21/build_v21.py` | `[MODIFY]` | In `build_case('right')`: add OD 8 pillars from floor to `PLATE_BOT`, cut d4.5 tunnels from z -1 to z 13.25, drill d2.4 through shelf; remove cover snap grooves. In `build_keyplate`: d2.4 through-holes without counterbores. In `build_cover`: 4 posts with d3.2 insert pilots; remove flange/snap fingers. |
+| `case/v21/check_v21.py` | `[MODIFY]` | Update checks: tunnel clearance, case shelf thickness >= 1.0 mm, post insert wall >= 1.1 mm, screw thread engagement >= 2.0 mm, cover post vs keycap gap >= 1.5 mm. |
+| `case/v21/make_coupons.py` | `[MODIFY]` | Update Coupon D: chunk with bottom shell tunnel, case shelf, plate hole, and cover post with insert hole. |
+| `case/v21/README.md`, `slicer/` | `[MODIFY]` | Update assembly instructions and re-slice right case, keyplate, cover, and `Sofle_V21_coupons_ALL.gcode.3mf`. |
 
-## Numbers
-- Screw: M2x5, head seat z 14.85, tip z 9.85; insert z 11.25 to 14.25 (3 mm, fully engaged); the bore under the insert gives the tip 1.4 mm to spare.
-- Boss to PCB: bosses at x 30.5 reach x 34.0, the PCB edge is at x 34.09 at its closest, so the boss radius may shrink in x; the check decides.
-- Cover finger: same 12 x 1.2 mm finger, 0.8 slot, 0.85 nub and 30 degree lift face as the plate, at the flange z 16.05 to 17.85.
-
-## Risks
-- The cover loses its under-screw hold, so its retention is only the fingers; coupon D proves it. If weak, add a second row of fingers.
-- The cover flange overhangs 2 mm inward when printed skin-down; it is a short bridge and should print clean.
-- Printing the cover skin-down needs a re-check of the TPS65 well and skin thickness (unchanged 1.0 mm).
-
-## Verify
-- `python case/v21/build_v21.py` and `python case/v21/check_v21.py`: 0 FAIL, watertight, one body each.
-- Section plot through a wing boss and a cover finger, Blender close-up of the wing.
-- Re-slice right case, right keyplate, cover, coupon plate.
+## Numbers & Verification
+- Clamped stack: 1.0 mm case shelf + 1.8 mm plate = 2.8 mm.
+- M2x5 thread engagement: 5.0 - 2.8 = 2.2 mm (5.5 threads).
+- Tunnel diameter: d4.5 mm clears standard 3.5-4.0 mm precision screwdriver shafts.
+- Boss pillar OD 8.0 mm gives 1.75 mm solid wall around the tunnel.
+- Verification: `python check_v21.py` 0 FAIL, watertight meshes, slice with 0 supports (cover printed skin-down).

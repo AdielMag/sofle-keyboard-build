@@ -277,7 +277,7 @@ def build_case(side):
         adds.append(G.cyl(x, y, BOSS_R, FLOOR - 0.01, PCB_BOT))
     if side == 'right':
         for px, py in WING_SCREWS:
-            adds.append(G.cyl(px, py, WING_BOSS_R, FLOOR - 0.01, PLATE_BOT))
+            adds.append(G.cyl(px, py, TUNNEL_PILLAR_R, FLOOR - 0.01, PLATE_BOT))
     body = G.union([body] + adds)
     # socket reliefs (bosses / blocks under the hot-swap sockets)
     body = body - G.prism(sockets(side).buffer(0.3, join_style=2), PCB_BOT - SOCKET_H - 0.3, PCB_BOT + 0.01)
@@ -291,13 +291,10 @@ def build_case(side):
         d = INSERT_DEPTH_POCKET if pocket_zone.buffer(BOSS_R).contains(Point(x, y)) else INSERT_DEPTH
         pil[n] = d
         cuts.append(G.cyl(x, y, INSERT_R, PCB_BOT - d, PCB_BOT + 1))
-    if side == 'right':     # wing bosses insert pilot & screw clearance bore; cover snap grooves
+    if side == 'right':     # access tunnels from bottom shell to z 13.25 + d2.4 through 1.0 mm shelf
         for px, py in WING_SCREWS:
-            cuts.append(G.cyl(px, py, INSERT_R, PLATE_BOT - WING_INSERT_DEPTH, PLATE_BOT + 0.1))
-            cuts.append(G.cyl(px, py, BORE_R, PLATE_BOT - WING_BORE_DEPTH, PLATE_BOT + 0.1))
-        cov_snaps = cover_snap_plan(O, I_top, cover_outline(P))
-        cuts.append(snap_grooves(cov_snaps, z_base=PLATE_TOP))
-        REPORT.setdefault(side, {})['cover_snaps'] = len(cov_snaps)
+            cuts.append(G.cyl(px, py, TUNNEL_R, -1.0, TUNNEL_SHELF_Z))
+            cuts.append(G.cyl(px, py, BORE_R, TUNNEL_SHELF_Z - 0.1, PLATE_BOT + 0.1))
     snaps = snap_plan(side, (O, I_low, I_top, P))
     cuts.append(snap_grooves(snaps))
     REPORT.setdefault(side, {})['snaps'] = len(snaps)
@@ -336,7 +333,6 @@ def build_keyplate(side, Z):
         extra_cut.append(G.prism(opening.union(mcu), PLATE_BOT - 1, PLATE_TOP + 1))
         for px, py in WING_SCREWS:
             extra_cut.append(G.cyl(px, py, BORE_R, PLATE_BOT - 1, PLATE_TOP + 1))
-            extra_cut.append(G.cyl(px, py, CBORE_R, PLATE_TOP - CBORE_D, PLATE_TOP + 1))
         plate = plate - G.union(extra_cut)
         snaps = snap_plan(side, Z)
         plate = G.union([plate - G.prism(unary_union([r['slot'] for r in snaps]), PLATE_BOT - 1, PLATE_TOP + 1), snap_nubs(snaps)])
@@ -382,19 +378,16 @@ def spacer_rings(n=12):
 
 
 # ------------------------------------------------------------------------------------------------ trackpad cover
-def build_cover(co, cover_snaps):
+def build_cover(co):
     body = G.rounded_prism(co, PLATE_TOP, CAP_TOP, r_top=0.8)
     lid_bot = CAP_TOP - LID_T
-    hollow = co.buffer(-COVER_WALL, join_style=1).union(sbox(MCU_ZONE[0], MCU_ZONE[1], 90, 300))
-    cav = G.prism(hollow, PLATE_TOP + COVER_FLANGE_H, lid_bot)
+    posts = unary_union([Point(px, py).buffer(POST_R, quad_segs=24) for px, py in WING_SCREWS])
+    hollow = co.buffer(-COVER_WALL, join_style=1).union(sbox(MCU_ZONE[0], MCU_ZONE[1], 90, 300)).difference(posts)
+    cav = G.prism(hollow, PLATE_TOP - 1, lid_bot)
     x0, y0, x1, y1 = TP_ENV
     well = G.prism(sbox(x0 - 0.15, y0 - 0.15, x1 + 0.15, y1 + 0.15), CAP_TOP - SKIN - TP_WELL - 1.0, CAP_TOP - SKIN)
-    flange_open = co.buffer(-COVER_FLANGE_W, join_style=1).union(sbox(MCU_ZONE[0], MCU_ZONE[1], 90, 300))
-    flange_cav = G.prism(flange_open, PLATE_TOP - 1, PLATE_TOP + COVER_FLANGE_H + 0.01)
-    pockets = [G.cyl(px, py, COVER_HEAD_POCKET_R, PLATE_TOP - 1, PLATE_TOP + COVER_HEAD_POCKET_D) for px, py in WING_SCREWS]
-    slots = G.prism(unary_union([r['slot'] for r in cover_snaps]), PLATE_TOP - 0.1, PLATE_TOP + COVER_FLANGE_H + 0.1)
-    body = body - G.union([cav, well, flange_cav, slots] + pockets)
-    body = G.union([body, snap_nubs(cover_snaps, z_base=PLATE_TOP)])
+    body = body - G.union([cav, well])
+    body = body - G.union([G.cyl(px, py, INSERT_R, PLATE_TOP - 0.1, PLATE_TOP + POST_INSERT_DEPTH) for px, py in WING_SCREWS])
     return body
 
 
@@ -412,9 +405,7 @@ def main():
         case, Z = build_case(side)
         kp, feat = build_keyplate(side, Z)
         parts = {'case': case, 'keyplate': kp}
-        if side == 'right':
-            cov_snaps = cover_snap_plan(Z[0], Z[2], feat)
-            parts['trackpad_cover'] = build_cover(feat, cov_snaps)
+        if side == 'right': parts['trackpad_cover'] = build_cover(feat)
         for name, s in parts.items():
             path = OUT / f'sofle_v21_{side}_{name}.stl'
             chk, ok = G.export(s, path)

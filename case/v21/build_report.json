@@ -29,7 +29,6 @@
   ]
  },
  "right": {
-  "cover_snaps": 5,
   "snaps": 9,
   "insert_pilot_depth": {
    "TH3": 3.2,
@@ -91,7 +90,7 @@
      26.25
     ]
    ],
-   "volume_cm3": 71.76
+   "volume_cm3": 71.4
   },
   "sofle_v21_right_keyplate.stl": {
    "watertight": true,
@@ -107,13 +106,13 @@
      16.05
     ]
    ],
-   "volume_cm3": 11.96
+   "volume_cm3": 11.99
   },
   "sofle_v21_right_trackpad_cover.stl": {
    "watertight": true,
    "bounds": [
     [
-     1.6,
+     2.45,
      33.24,
      16.05
     ],
@@ -123,7 +122,7 @@
      26.25
     ]
    ],
-   "volume_cm3": 10.76
+   "volume_cm3": 10.57
   },
   "sofle_v21_plate_spacers_x12.stl": {
    "watertight": false,
