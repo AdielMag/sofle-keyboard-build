@@ -329,7 +329,7 @@ def build_keyplate(side, Z):
         co = cover_outline(P)
         pads = unary_union([Point(px, py).buffer(WING_PAD_R, quad_segs=24) for px, py in WING_SCREWS])
         opening = co.buffer(-FRAME_W, join_style=1).difference(pads)
-        mcu = sbox(MCU_ZONE[0], MCU_ZONE[1], 62.2, 300)
+        mcu = sbox(MCU_ZONE[0] - 1.0, 74.0, 62.5, 300)   # clear controller board and J3 trackpad port
         extra_cut.append(G.prism(opening.union(mcu), PLATE_BOT - 1, PLATE_TOP + 1))
         for px, py in WING_SCREWS:
             extra_cut.append(G.cyl(px, py, BORE_R, PLATE_BOT - 1, PLATE_TOP + 1))

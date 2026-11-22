@@ -74,8 +74,8 @@ TUNNEL_SHELF_Z = 13.25               # screw head seats at z 13.25 (1.0 mm shelf
 TUNNEL_PILLAR_R = 4.0                # OD 8.0 mm solid pillar in case around tunnel
 POST_R = 2.7                         # OD 5.4 mm post in cover (wall to outside 1.1 mm)
 POST_INSERT_DEPTH = 3.8              # M2 insert pilot d3.2 in cover post
-FRAME_W = 2.5                        # keyplate frame width under the cover walls
-WING_PAD_R = 3.6                     # keyplate pad around each wing screw
+FRAME_W = 5.0                        # keyplate frame width under the cover walls (beefy 5.0 mm rim)
+WING_PAD_R = 4.2                     # keyplate pad around each wing screw (OD 8.4 mm)
 
 # ---- left OLED / controller hood (V20 round 18 positions, z shifted) -----------------------------------------------
 HOOD_X0 = 119.23                     # key-side outer face (cap gap 0.20 to an 18.2 cap, as V20)
