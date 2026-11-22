@@ -115,6 +115,92 @@ def hood_outline(P):
     return max(G.polys(H.buffer(-1.0, join_style=1).buffer(1.0, join_style=1)), key=lambda q: q.area)   # convex radius >= the 1.0 lid round
 
 
+
+# ------------------------------------------------------------------------------------------------ edge snap fingers
+def _tall_zone(side):
+    return sbox(-20, COVER_FRONT_Y, COVER_KEY_X, 300) if side == 'right' else sbox(HOOD_X0, HOOD_Y0, 400, 400)
+
+
+def snap_keepout(side):
+    rel = unary_union([rsq(cx, cy, SW_RELIEF, a) for _, cx, cy, a in keys(side)])
+    cb = unary_union([Point(*th(side, n)).buffer(CBORE_R + 0.5) for n in SCREWS[side] + SUPPORT_ONLY[side]])
+    extra = [_tall_zone(side).buffer(SNAP_ZONE_GAP)]
+    if side == 'right': extra.append(sbox(MCU_ZONE[0], MCU_ZONE[1], 64.0, 300))
+    else:
+        kx0, ky0, kx1, ky1, _ = KNOB_BOX; extra.append(sbox(kx0 - 1, ky0 - 1, kx1 + 1, ky1 + 1))
+    return unary_union([rel, cb] + extra)
+
+
+def _local_poly(rec, a0, a1, d0, d1):
+    """Rectangle in finger coordinates: a along the edge (tangent), d inward depth (negative = outside)."""
+    o, t, n = rec['start'], rec['t'], rec['n']
+    pts = [(o[0] + t[0] * a - n[0] * d, o[1] + t[1] * a - n[1] * d) for a, d in ((a0, d0), (a1, d0), (a1, d1), (a0, d1))]
+    return Polygon(pts)
+
+
+def nub_profile():
+    """(u, z) polygon of the nub: u outward from the plate edge, z above the plate underside (plate-local)."""
+    za = SNAP_ZA; zt0 = za + SNAP_LEADIN; zt1 = zt0 + SNAP_TIP; zb = zt1 + SNAP_OUT * math.tan(math.radians(SNAP_LIFT_DEG))
+    return [(-0.3, za), (0.0, za), (SNAP_OUT, zt0), (SNAP_OUT, zt1), (0.0, zb), (-0.3, zb)]
+
+
+def snap_plan(side, Z):
+    """Pick finger positions on straight runs of the plate edge. Returns a list of records (start, t, n, polygons)."""
+    O, I_low, I_top, P = Z
+    keep = snap_keepout(side)
+    ring = G.sample_ring(P, 0.25); N = len(ring); ds = P.exterior.length / N
+    nrm = G.outward_normals(ring)
+    span = int((SNAP_L + SNAP_SLOT) / ds) + 1
+    recs, last = [], -10 ** 9
+    Oext = O.exterior
+    for i in range(N):
+        if recs and (i - last) * ds < SNAP_PITCH: continue
+        idx = (np.arange(span) + i) % N
+        seg = ring[idx]; a_pt, b_pt = seg[0], seg[-1]
+        ch = b_pt - a_pt; Lc = float(np.hypot(*ch))
+        if Lc < (SNAP_L + SNAP_SLOT) - 0.3: continue
+        t = ch / Lc; n = np.array([t[1], -t[0]])
+        if np.abs((seg - a_pt) @ n).max() > 0.12: continue                       # straight run only
+        rec = dict(start=a_pt, t=t, n=n, i=i)
+        finger = _local_poly(rec, 0, SNAP_L, 0, SNAP_W)
+        slot = unary_union([_local_poly(rec, 0, SNAP_L + SNAP_SLOT, SNAP_W, SNAP_W + SNAP_SLOT),
+                            _local_poly(rec, SNAP_L, SNAP_L + SNAP_SLOT, -0.6, SNAP_W + SNAP_SLOT)])
+        zone_box = _local_poly(rec, 0, SNAP_L + SNAP_SLOT, 0, SNAP_W + SNAP_SLOT + 0.8)
+        if zone_box.difference(P).area > 0.05: continue                          # slot must stay inside the plate
+        if slot.distance(keep) < SNAP_KEEP: continue
+        a1 = SNAP_L - SNAP_NUB_END; a0 = a1 - SNAP_NUB_L
+        ok = True
+        for a in np.linspace(a0 - 0.45, a1 + 0.45, 7):
+            q = a_pt + t * a + n * (0.25 + 0.6)
+            if Oext.distance(Point(q)) < SNAP_MIN_WALL: ok = False; break
+            if I_top.exterior.distance(Point(a_pt + t * a + n * 0.25)) > 0.08: ok = False; break
+        if not ok: continue
+        rec.update(finger=finger, slot=slot, a0=a0, a1=a1)
+        recs.append(rec); last = i
+    return recs
+
+
+def _profile_solid(poly_uz, rec, a_from, a_to):
+    pts = np.asarray(G.orient(Polygon(poly_uz), 1.0).exterior.coords[:-1], dtype=np.float64)   # CCW
+    sec = G.m3.CrossSection([pts], G.m3.FillRule.EvenOdd)
+    m = G.m3.Manifold.extrude(sec, a_to - a_from)
+    o, t, n = rec['start'], rec['t'], rec['n']
+    P0 = np.array([o[0] + t[0] * a_to, o[1] + t[1] * a_to])
+    mat = np.array([[n[0], 0, -t[0], P0[0]], [n[1], 0, -t[1], P0[1]], [0, 1, 0, 0]], dtype=np.float64)
+    return m.transform(mat)
+
+
+def snap_nubs(recs):
+    prof = [(u, PLATE_BOT + z) for u, z in nub_profile()]
+    return G.union([_profile_solid(prof, r, r['a0'], r['a1']) for r in recs])
+
+
+def snap_grooves(recs):
+    g = Polygon([(u, z) for u, z in nub_profile()]).buffer(SNAP_CLR, join_style=2)
+    g = g.intersection(sbox(0.05, -10, 10, 10))
+    prof = [(u, PLATE_BOT + z) for u, z in G.orient(g, 1.0).exterior.coords[:-1]]
+    return G.union([_profile_solid(prof, r, r['a0'] - 0.3, r['a1'] + 0.3) for r in recs])
+
 # ------------------------------------------------------------------------------------------------ case
 def case_body(side, O, tall_zone, tall_top):
     PO = G.sample_ring(O, 0.3)
@@ -172,6 +258,9 @@ def build_case(side):
         cuts.append(G.cyl(x, y, INSERT_R, PCB_BOT - d, PCB_BOT + 1))
     if side == 'right':     # head clearance for the 4 cover screws (M2x5 heads sit under the keyplate pads)
         for px, py in POSTS: cuts.append(G.cyl(px, py, HEAD_POCKET_R, PLATE_BOT - 2.0, PLATE_BOT + 0.01))
+    snaps = snap_plan(side, (O, I_low, I_top, P))
+    cuts.append(snap_grooves(snaps))
+    REPORT.setdefault(side, {})['snaps'] = len(snaps)
     cuts.append(usb_slot_cutter(side, I_low))
     body = body - G.union(cuts)
     REPORT.setdefault(side, {})['insert_pilot_depth'] = pil
@@ -207,6 +296,8 @@ def build_keyplate(side, Z):
         extra_cut.append(G.prism(opening.union(mcu), PLATE_BOT - 1, PLATE_TOP + 1))
         for px, py in POSTS: extra_cut.append(G.cyl(px, py, POST_SCREW_R, PLATE_BOT - 1, PLATE_TOP + 1))
         plate = plate - G.union(extra_cut)
+        snaps = snap_plan(side, Z)
+        plate = G.union([plate - G.prism(unary_union([r['slot'] for r in snaps]), PLATE_BOT - 1, PLATE_TOP + 1), snap_nubs(snaps)])
         return plate, co
     # ---- left: encoder window + knob cover, hood
     ex, ey = ENC_C
@@ -215,6 +306,8 @@ def build_keyplate(side, Z):
     slot = sbox(HOOD_SLOT_X0, HOOD_Y0_IN, 400, 400).intersection(P.buffer(1.0))
     extra_cut.append(G.prism(slot, PLATE_BOT - 1, PLATE_TOP + 1))
     plate = plate - G.union(extra_cut)
+    snaps = snap_plan(side, Z)
+    plate = G.union([plate - G.prism(unary_union([r['slot'] for r in snaps]), PLATE_BOT - 1, PLATE_TOP + 1), snap_nubs(snaps)])
     kx0, ky0, kx1, ky1, kr = KNOB_BOX
     kb = G.rrect(kx0, ky0, kx1, ky1, kr)
     knob = G.rounded_prism(kb, PLATE_BOT, PLATE_BOT + KNOB_TOP_L, r_top=1.0) \

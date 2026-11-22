@@ -92,3 +92,14 @@ KNOB_TOP_L, KNOB_UNDER_L, KNOB_HOLE_R = 5.8, 4.2, 4.0   # keyplate-local z
 USB_SLOT = {'right': (48.79, 58.79, 16.0 + DZ, 24.8 + DZ),
             'left': (124.19, 137.60, 16.0 + DZ, 28.14 + DZ)}
 USB_SLOT_R = 0.5
+
+# ---- edge snap fingers (plate edge -> groove in the case wall) ---------------------------------------------------------
+SNAP_L, SNAP_W, SNAP_SLOT = 12.0, 1.2, 0.8   # finger length / width / slot kerf (in-plane cantilever cut from the plate)
+SNAP_NUB_L, SNAP_NUB_END = 3.0, 1.0          # nub length along the edge, set back from the finger tip
+SNAP_OUT = 0.85                              # nub protrusion past the plate edge (0.25 gap + 0.60 into the groove)
+SNAP_ZA, SNAP_LEADIN, SNAP_TIP, SNAP_LIFT_DEG = 0.20, 0.64, 0.30, 30.0   # plate-local z of nub root bottom; z rise of the 37 deg lead-in; tip flat; lift face slope
+SNAP_CLR = 0.15                              # groove clearance around the nub
+SNAP_PITCH = 38.0                            # target spacing between fingers along the edge (mm of arc)
+SNAP_KEEP = 0.8                              # slot clearance to switch relief / counterbore / other plate features
+SNAP_MIN_WALL = 1.4                          # wall left outside the groove bottom
+SNAP_ZONE_GAP = 3.0                          # stay this far from the hood / cover zone

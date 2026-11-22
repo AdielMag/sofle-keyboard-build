@@ -13,6 +13,7 @@
  ],
  "tube_r_min": 2.226136102882871,
  "left": {
+  "snaps": 10,
   "insert_pilot_depth": {
    "TH3": 3.2,
    "TH4": 3.6,
@@ -28,6 +29,7 @@
   ]
  },
  "right": {
+  "snaps": 9,
   "insert_pilot_depth": {
    "TH3": 3.2,
    "TH4": 3.6,
@@ -56,23 +58,23 @@
      26.05
     ]
    ],
-   "volume_cm3": 57.97
+   "volume_cm3": 57.95
   },
   "sofle_v21_left_keyplate.stl": {
    "watertight": true,
    "bounds": [
     [
-     2.45,
+     1.61,
      2.47,
      14.25
     ],
     [
      150.89,
-     119.25,
+     120.08,
      26.05
     ]
    ],
-   "volume_cm3": 15.52
+   "volume_cm3": 15.34
   },
   "sofle_v21_right_case.stl": {
    "watertight": true,
@@ -88,7 +90,7 @@
      26.25
     ]
    ],
-   "volume_cm3": 70.55
+   "volume_cm3": 70.52
   },
   "sofle_v21_right_keyplate.stl": {
    "watertight": true,
@@ -99,12 +101,12 @@
      14.25
     ],
     [
-     179.97,
-     119.25,
+     180.8,
+     119.8,
      16.05
     ]
    ],
-   "volume_cm3": 12.12
+   "volume_cm3": 11.96
   },
   "sofle_v21_right_trackpad_cover.stl": {
    "watertight": true,

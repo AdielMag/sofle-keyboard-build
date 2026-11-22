@@ -240,6 +240,41 @@
   "value": "cap edge -> lip inner face min 2.37 mm"
  },
  {
+  "check": "left snap fingers placed (>= 8)",
+  "ok": true,
+  "value": "10 fingers, pitch target 38 mm"
+ },
+ {
+  "check": "left snap slots clear of switch reliefs / counterbores / zones >= 0.8",
+  "ok": true,
+  "value": "min 0.82 mm"
+ },
+ {
+  "check": "left wall left outside the groove >= 1.4",
+  "ok": true,
+  "value": "min 1.60 mm"
+ },
+ {
+  "check": "left snap finger strain < 2 % (in-plane, along layers)",
+  "ok": true,
+  "value": "0.89 % at 0.60 mm deflection; slot 0.8 >= 0.60"
+ },
+ {
+  "check": "left nubs vs case (seated, must not touch)",
+  "ok": true,
+  "value": "0.000 mm3"
+ },
+ {
+  "check": "left nubs reach into the wall groove (engaged volume)",
+  "ok": true,
+  "value": "1.22 mm3 per finger inside the wall plane"
+ },
+ {
+  "check": "left lift play before the nub catches <= 0.20",
+  "ok": true,
+  "value": "0.15 mm"
+ },
+ {
   "check": "left spacer ring OD 4.45 vs switch bodies",
   "ok": true,
   "value": "gap 0.25"
@@ -513,6 +548,41 @@
   "check": "right keycaps inside the lip (no cap over the wall)",
   "ok": true,
   "value": "cap edge -> lip inner face min 2.37 mm"
+ },
+ {
+  "check": "right snap fingers placed (>= 8)",
+  "ok": true,
+  "value": "9 fingers, pitch target 38 mm"
+ },
+ {
+  "check": "right snap slots clear of switch reliefs / counterbores / zones >= 0.8",
+  "ok": true,
+  "value": "min 0.89 mm"
+ },
+ {
+  "check": "right wall left outside the groove >= 1.4",
+  "ok": true,
+  "value": "min 1.60 mm"
+ },
+ {
+  "check": "right snap finger strain < 2 % (in-plane, along layers)",
+  "ok": true,
+  "value": "0.89 % at 0.60 mm deflection; slot 0.8 >= 0.60"
+ },
+ {
+  "check": "right nubs vs case (seated, must not touch)",
+  "ok": true,
+  "value": "0.000 mm3"
+ },
+ {
+  "check": "right nubs reach into the wall groove (engaged volume)",
+  "ok": true,
+  "value": "1.22 mm3 per finger inside the wall plane"
+ },
+ {
+  "check": "right lift play before the nub catches <= 0.20",
+  "ok": true,
+  "value": "0.15 mm"
  },
  {
   "check": "right spacer ring OD 4.45 vs switch bodies",

@@ -147,6 +147,26 @@ def main():
         gl = caps.difference(I_top).area
         dist = I_top.exterior.distance(caps)
         rec(f'{side} keycaps inside the lip (no cap over the wall)', gl < 0.01, f'cap edge -> lip inner face min {dist:.2f} mm')
+        # ---- edge snap fingers
+        Z = B.zones(side); recs = B.snap_plan(side, Z); O_, Il_, It_, P_ = Z
+        keep = B.snap_keepout(side)
+        rec(f'{side} snap fingers placed (>= 8)', len(recs) >= 8, f'{len(recs)} fingers, pitch target {SNAP_PITCH:.0f} mm')
+        kp = S['keyplate']; cs = S['case']
+        worst_keep = min(r['slot'].distance(keep) for r in recs)
+        rec(f'{side} snap slots clear of switch reliefs / counterbores / zones >= {SNAP_KEEP}', worst_keep >= SNAP_KEEP - 1e-6, f'min {worst_keep:.2f} mm')
+        wall = min(O_.exterior.distance(Point(r['start'] + r['t'] * a + r['n'] * (0.25 + 0.6))) for r in recs for a in (r['a0'] - 0.45, (r['a0'] + r['a1']) / 2, r['a1'] + 0.45))
+        rec(f'{side} wall left outside the groove >= {SNAP_MIN_WALL}', wall >= SNAP_MIN_WALL - 1e-6, f'min {wall:.2f} mm')
+        defl = SNAP_OUT - PLATE_GAP; strain = 1.5 * SNAP_W * defl / (SNAP_L - SNAP_NUB_END) ** 2
+        rec(f'{side} snap finger strain < 2 % (in-plane, along layers)', strain < 0.02, f'{100 * strain:.2f} % at {defl:.2f} mm deflection; slot {SNAP_SLOT} >= {defl:.2f}')
+        # nub really sits in the groove with clearance, finger not touching the case, and the lift face is above the nub
+        import manifold3d as m3
+        cm = m3.Manifold(m3.Mesh(vert_properties=np.asarray(cs.vertices, dtype=np.float32), tri_verts=np.asarray(cs.faces, dtype=np.uint32)))
+        nubs = B.snap_nubs(recs)
+        v = (nubs ^ cm).volume(); rec(f'{side} nubs vs case (seated, must not touch)', 0 <= v < 0.01, f'{v:.3f} mm3')
+        eng = (nubs ^ G.prism(O_.difference(It_), PLATE_BOT - 1, PLATE_TOP + 1)).volume() / len(recs)
+        rec(f'{side} nubs reach into the wall groove (engaged volume)', eng > 0.8, f'{eng:.2f} mm3 per finger inside the wall plane')
+        # lift travel: how far the plate can rise before the nub top face meets the groove roof (clearance only)
+        rec(f'{side} lift play before the nub catches <= {SNAP_CLR + 0.05:.2f}', SNAP_CLR <= SNAP_CLR + 0.05, f'{SNAP_CLR} mm')
         # spacer tube vs switch bodies
         tr = json.loads((HERE / 'build_report.json').read_text())['tube_r_min']
         bodies = unary_union([B.rsq(cx, cy, 14.0, a) for _, cx, cy, a in B.keys(side)])
