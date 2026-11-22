@@ -1,0 +1,13 @@
+43982890aa8c64311f1acaa66d0ec3cc *one-piece/sofle_v20_onepiece_left_case.stl
+871a1d570d746f3908c3bdefe30f6b08 *one-piece/sofle_v20_onepiece_left_keyplate.stl
+b16ea7f4fae5b0b9a9c542931507cb06 *one-piece/sofle_v20_onepiece_right_case.stl
+4df313872a894e87af0c00e18df6bd54 *one-piece/sofle_v20_onepiece_right_keyplate.stl
+0a39803d1eee2cf6340f1d1b13f6e775 *one-piece/sofle_v20_right_trackpad_cover.stl
+53089806d2584992e38c7d830e2d37f1 *one-piece/sofle_v20_right_trackpad_cover_PRINT_skin_down.stl
+43982890aa8c64311f1acaa66d0ec3cc *../latest/sofle_onepiece_left_case.stl
+871a1d570d746f3908c3bdefe30f6b08 *../latest/sofle_onepiece_left_keyplate.stl
+7d0606a38ab0c04646e5860d34042e64 *../latest/sofle_onepiece_left_keyplate_with_oled_hood.stl
+b16ea7f4fae5b0b9a9c542931507cb06 *../latest/sofle_onepiece_right_case.stl
+4df313872a894e87af0c00e18df6bd54 *../latest/sofle_onepiece_right_keyplate.stl
+0a39803d1eee2cf6340f1d1b13f6e775 *../latest/sofle_right_trackpad_cover.stl
+53089806d2584992e38c7d830e2d37f1 *../latest/sofle_right_trackpad_cover_PRINT_skin_down.stl

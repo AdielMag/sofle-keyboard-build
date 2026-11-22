@@ -1,0 +1,528 @@
+[
+ {
+  "side": "left",
+  "part": "pcb",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "pcb",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "pcb",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "switch_bodies",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "switch_bodies",
+  "solid": "keyplate",
+  "overlap_mm3": 0.4,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "switch_bodies",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "switch_posts",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "switch_posts",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "switch_posts",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "hotswap_sockets",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "hotswap_sockets",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "hotswap_sockets",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "mcu_sockets",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "mcu_sockets",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "mcu_sockets",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "mcu_board",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "mcu_board",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "mcu_board",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "oled_header",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "oled_header",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "oled_header",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "oled_module",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "oled_module",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "oled_module",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "usb_plug",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "usb_plug",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "usb_plug",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "encoder",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "encoder",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "encoder",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "battery",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "battery",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "battery",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "battery",
+  "solid": "hotswap_sockets",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "switch_posts",
+  "solid": "battery",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "mcu_board",
+  "solid": "oled_module",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "battery_sides",
+  "solid": "case",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "oled_hood",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "left",
+  "part": "keycaps",
+  "solid": "oled_hood",
+  "overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "pcb",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "pcb",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "pcb",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "switch_bodies",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "switch_bodies",
+  "solid": "keyplate",
+  "overlap_mm3": 0.4,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "switch_bodies",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "switch_posts",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "switch_posts",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "switch_posts",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "hotswap_sockets",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "hotswap_sockets",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "hotswap_sockets",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "mcu",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "mcu",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "mcu",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "usb_plug",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "usb_plug",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "usb_plug",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "tps65",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "tps65",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "tps65",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "battery",
+  "solid": "case",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": null,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "battery",
+  "solid": "keyplate",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "battery",
+  "solid": "tp_cover",
+  "overlap_mm3": 0.0,
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "battery",
+  "solid": "hotswap_sockets",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "switch_posts",
+  "solid": "battery",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "mcu",
+  "solid": "tps65",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ },
+ {
+  "side": "right",
+  "part": "battery_sides",
+  "solid": "case",
+  "grown_overlap_mm3": 0.0,
+  "ok": true
+ }
+]

@@ -1,0 +1,68 @@
+left  pcb              vs case      overlap     0.00  +0.2mm   OK
+left  pcb              vs keyplate  overlap     0.00  +0.2mm   OK
+left  pcb              vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  switch_bodies    vs case      overlap     0.00  +0.2mm     0.00  OK
+left  switch_bodies    vs keyplate  overlap     0.40  +0.2mm   OK
+left  switch_bodies    vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  switch_posts     vs case      overlap     0.00  +0.2mm     0.00  OK
+left  switch_posts     vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  switch_posts     vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  hotswap_sockets  vs case      overlap     0.00  +0.2mm     0.00  OK
+left  hotswap_sockets  vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  hotswap_sockets  vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  mcu_sockets      vs case      overlap     0.00  +0.2mm     0.00  OK
+left  mcu_sockets      vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  mcu_sockets      vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  mcu_board        vs case      overlap     0.00  +0.2mm     0.00  OK
+left  mcu_board        vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  mcu_board        vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  oled_header      vs case      overlap     0.00  +0.2mm     0.00  OK
+left  oled_header      vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  oled_header      vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  oled_module      vs case      overlap     0.00  +0.2mm     0.00  OK
+left  oled_module      vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  oled_module      vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  usb_plug         vs case      overlap     0.00  +0.2mm     0.00  OK
+left  usb_plug         vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  usb_plug         vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  encoder          vs case      overlap     0.00  +0.2mm     0.00  OK
+left  encoder          vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  encoder          vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  battery          vs case      overlap     0.00  +0.2mm   OK
+left  battery          vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+left  battery          vs oled_hood overlap     0.00  +0.2mm     0.00  OK
+left  battery          vs hotswap_sockets  +0.2mm     0.00  OK
+left  switch_posts     vs battery          +0.2mm     0.00  OK
+left  mcu_board        vs oled_module      +0.2mm     0.00  OK
+left  battery sides    vs case      +0.2mm     0.00  OK
+left  keycaps          vs oled_hood overlap     0.00  OK
+right pcb              vs case      overlap     0.00  +0.2mm   OK
+right pcb              vs keyplate  overlap     0.00  +0.2mm   OK
+right pcb              vs tp_cover  overlap     0.00  +0.2mm     0.00  OK
+right switch_bodies    vs case      overlap     0.00  +0.2mm     0.00  OK
+right switch_bodies    vs keyplate  overlap     0.00  +0.2mm   OK
+right switch_bodies    vs tp_cover  overlap     0.00  +0.2mm     0.00  OK
+right switch_posts     vs case      overlap     0.00  +0.2mm     0.00  OK
+right switch_posts     vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+right switch_posts     vs tp_cover  overlap     0.00  +0.2mm     0.00  OK
+right hotswap_sockets  vs case      overlap     0.00  +0.2mm     0.00  OK
+right hotswap_sockets  vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+right hotswap_sockets  vs tp_cover  overlap     0.00  +0.2mm     0.00  OK
+right mcu              vs case      overlap     0.00  +0.2mm     0.00  OK
+right mcu              vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+right mcu              vs tp_cover  overlap     0.00  +0.2mm     0.00  OK
+right usb_plug         vs case      overlap     0.00  +0.2mm     0.00  OK
+right usb_plug         vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+right usb_plug         vs tp_cover  overlap     0.00  +0.2mm     0.00  OK
+right tps65            vs case      overlap     0.00  +0.2mm     0.00  OK
+right tps65            vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+right tps65            vs tp_cover  overlap     0.00  +0.2mm   OK
+right battery          vs case      overlap     0.00  +0.2mm   OK
+right battery          vs keyplate  overlap     0.00  +0.2mm     0.00  OK
+right battery          vs tp_cover  overlap     0.00  +0.2mm     0.00  OK
+right battery          vs hotswap_sockets  +0.2mm     0.00  OK
+right switch_posts     vs battery          +0.2mm     0.00  OK
+right mcu              vs tps65            +0.2mm     0.00  OK
+right battery sides    vs case      +0.2mm     0.00  OK
+
+FAILS: 0
