@@ -222,7 +222,7 @@
  {
   "check": "left OLED window open through the hood lid",
   "ok": true,
-  "value": "window x 126.3..134.5, y 81.0..106.8"
+  "value": "window x 126.8..135.0, y 81.0..106.8"
  },
  {
   "check": "left hood lid has exactly one window",
