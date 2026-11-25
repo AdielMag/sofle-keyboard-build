@@ -13,6 +13,8 @@ PLATE_T = 1.8
 PLATE_TOP = PCB_TOP + 5.0                                # 16.05 (MX: plate top 5.0 above PCB top)
 PLATE_BOT = PLATE_TOP - PLATE_T                          # 14.25
 CAP_TOP = PLATE_TOP + 10.2                               # 26.25 (V20: 32.72 - 22.52)
+COVER_DROP = 1.0                                         # trackpad cover is this much lower than the keycap tops (user)
+COVER_TOP = CAP_TOP - COVER_DROP                         # 25.25
 DZ = PCB_BOT - 15.92                                     # shift of everything above the PCB vs V20 (-6.47)
 
 # ---- walls -----------------------------------------------------------------------------------------------------

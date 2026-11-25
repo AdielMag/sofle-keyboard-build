@@ -2,12 +2,12 @@
  "right_trackpad_cover_IRONING": {
   "ok": true,
   "supports": true,
-  "prediction": "6331",
-  "weight": "22.38",
+  "prediction": "6104",
+  "weight": "21.24",
   "warnings": [
    "not_support_traditional_timelapse",
    "not_support_traditional_timelapse"
   ],
-  "time_min": 105.5
+  "time_min": 101.7
  }
 }

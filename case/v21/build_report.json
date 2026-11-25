@@ -87,10 +87,10 @@
     [
      182.42,
      121.7,
-     26.25
+     25.25
     ]
    ],
-   "volume_cm3": 71.5
+   "volume_cm3": 71.14
   },
   "sofle_v21_right_keyplate.stl": {
    "watertight": true,
@@ -119,10 +119,10 @@
     [
      61.89,
      115.79,
-     26.25
+     25.25
     ]
    ],
-   "volume_cm3": 10.16
+   "volume_cm3": 9.65
   },
   "sofle_v21_plate_spacers_x12.stl": {
    "watertight": false,

@@ -255,7 +255,7 @@ def usb_slot_cutter(side, I_low):
 def build_case(side):
     O, I_low, I_top, P = zones(side)
     if side == 'right':
-        zone = sbox(-20, COVER_FRONT_Y, COVER_KEY_X, 300); top = CAP_TOP
+        zone = sbox(-20, COVER_FRONT_Y, COVER_KEY_X, 300); top = COVER_TOP
     else:
         zone = sbox(HOOD_X0, HOOD_Y0, 400, 400); top = HOOD_TOP
     body = case_body(side, O, zone, top)
@@ -396,15 +396,15 @@ def spacer_rings(n=12):
 
 # ------------------------------------------------------------------------------------------------ trackpad cover
 def build_cover(co):
-    body = G.rounded_prism(co, PLATE_TOP, CAP_TOP, r_top=0.8)
-    lid_bot = CAP_TOP - LID_T
+    body = G.rounded_prism(co, PLATE_TOP, COVER_TOP, r_top=0.8)
+    lid_bot = COVER_TOP - LID_T
     posts = unary_union([Point(px, py).buffer(POST_R, quad_segs=24) for px, py in WING_SCREWS])
     hollow = co.buffer(-COVER_WALL, join_style=1).union(sbox(MCU_ZONE[0], MCU_ZONE[1], 90, 300)).difference(posts)
     cav = G.prism(hollow, PLATE_TOP - 1, lid_bot)
     x0, y0, x1, y1 = TP_ENV
     g = 0.15 + TP_WELL_GROW
     wbox = sbox(x0 - g, y0 - g, x1 + g, y1 + g)
-    well_hi = G.prism(wbox, lid_bot + 0.1, CAP_TOP - SKIN)                                  # pocket in the lid
+    well_hi = G.prism(wbox, lid_bot + 0.1, COVER_TOP - SKIN)                                  # pocket in the lid
     well_lo = G.prism(wbox, lid_bot - TP_STACK - 0.2, lid_bot + 0.3)   # module level: same box as the lid well, trims the post tops too (insert pilots end 4 mm lower)
     body = body - G.union([cav, well_hi, well_lo])
     body = body - G.union([G.cyl(px, py, INSERT_R, PLATE_TOP - 0.1, PLATE_TOP + POST_INSERT_DEPTH) for px, py in WING_SCREWS])
