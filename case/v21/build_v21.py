@@ -405,8 +405,7 @@ def build_cover(co):
     g = 0.15 + TP_WELL_GROW
     wbox = sbox(x0 - g, y0 - g, x1 + g, y1 + g)
     well_hi = G.prism(wbox, lid_bot + 0.1, CAP_TOP - SKIN)                                  # pocket in the lid
-    env = sbox(x0 - 0.15, y0 - 0.15, x1 + 0.15, y1 + 0.15)
-    well_lo = G.prism(wbox.difference(posts.buffer(0.05)).union(env), CAP_TOP - SKIN - TP_WELL - 1.0, lid_bot + 0.3)   # module overhang, posts kept intact
+    well_lo = G.prism(wbox, lid_bot - TP_STACK - 0.2, lid_bot + 0.3)   # module level: same box as the lid well, trims the post tops too (insert pilots end 4 mm lower)
     body = body - G.union([cav, well_hi, well_lo])
     body = body - G.union([G.cyl(px, py, INSERT_R, PLATE_TOP - 0.1, PLATE_TOP + POST_INSERT_DEPTH) for px, py in WING_SCREWS])
     return body
