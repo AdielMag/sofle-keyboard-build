@@ -63,7 +63,7 @@ CAP_GAP_TP = 1.5            # trackpad cover -> keycap (user)
 # ---- right trackpad cover & wing fixing (bottom shell tunnels) ----------------------------------------------------
 TP_ENV = (6.0, 41.2, 55.0, 106.2)    # TPS65 65 x 49 footprint (V20 clearance)
 TP_STACK = 2.233                     # module + adhesive, max
-SKIN = 2.0
+SKIN = 1.5
 LID_T = 2.5                          # lid thickness away from the sensor
 TP_WELL = 1.5                        # locating well depth around the module
 TP_WELL_GROW = 1.0                   # well is this much bigger than the module envelope on every side (easier to drop the sensor in)
