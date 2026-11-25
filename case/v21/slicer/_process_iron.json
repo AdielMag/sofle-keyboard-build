@@ -54,7 +54,7 @@
  "internal_solid_infill_speed": [
   "250"
  ],
- "ironing_flow": "15%",
+ "ironing_flow": "12%",
  "ironing_inset": "0.21",
  "ironing_spacing": "0.1",
  "ironing_speed": "20",
