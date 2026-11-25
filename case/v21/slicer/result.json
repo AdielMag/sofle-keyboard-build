@@ -1,277 +1,98 @@
 {
     "error_string": "Success.",
-    "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 233.30859375,
+    "layer_height": 0.11999999731779099,
+    "peak_rss_mb": 125.6953125,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
         {
             "feature_type_times": {
-                "Bottom surface": 609.1459350585938,
-                "Bridge": 1240.21826171875,
-                "Custom": 367.705810546875,
+                "Bottom surface": 0.2803152799606323,
+                "Bridge": 260.1185607910156,
+                "Custom": 393.3138427734375,
                 "Flush": 25.0,
-                "Gap infill": 337.1807861328125,
-                "Inner wall": 872.8914794921875,
-                "Internal solid infill": 2224.80615234375,
-                "Outer wall": 1338.6685791015625,
-                "Overhang wall": 409.5592041015625,
-                "Sparse infill": 796.1054077148438,
-                "Support": 580.5425415039063,
-                "Support interface": 350.5245666503906,
-                "Support transition": 97.26274871826172,
-                "Top surface": 802.6017456054688,
-                "Travel": 1564.913330078125,
-                "Undefined": 1547.6075439453125
+                "Gap infill": 119.99836730957031,
+                "Inner wall": 181.75440979003906,
+                "Internal solid infill": 462.8488464355469,
+                "Ironing": 2245.104736328125,
+                "Outer wall": 690.974609375,
+                "Overhang wall": 36.55245590209961,
+                "Sparse infill": 34.901893615722656,
+                "Support": 581.0371704101563,
+                "Support interface": 367.95977783203125,
+                "Support transition": 200.31443786621094,
+                "Top surface": 209.77183532714844,
+                "Travel": 464.3886413574219,
+                "Undefined": 447.2916259765625
             },
             "filament_change_times": 0,
             "filaments": [
                 {
                     "filament_id": "GFA00",
                     "id": 1,
-                    "main_used_g": 95.43717193603516,
-                    "total_used_g": 95.43717193603516
+                    "main_used_g": 22.05055046081543,
+                    "total_used_g": 22.05055046081543
                 }
             ],
             "id": 1,
             "layer_filament_change": 0,
-            "main_predication": 11198.8994140625,
+            "main_predication": 5830.8349609375,
             "obj_cached_cnt": 0,
             "objects": [
                 {
                     "bbox": {
-                        "depth": 128.8392791748047,
-                        "height": 26.25,
-                        "width": 187.1067352294922,
-                        "x": 50.28657531738281,
-                        "y": 123.5979232788086,
+                        "depth": 82.5542984008789,
+                        "height": 10.199999809265137,
+                        "width": 59.439998626708984,
+                        "x": 98.27999877929688,
+                        "y": 86.72234344482422,
                         "z": 0.0
                     },
-                    "id": 109,
-                    "name": "one-piece/sofle_v21_right_case.stl",
-                    "triangle_count": 19708
-                },
-                {
-                    "bbox": {
-                        "depth": 121.33446502685547,
-                        "height": 11.800000190734863,
-                        "width": 152.19923400878906,
-                        "x": 19.55153465270996,
-                        "y": 6.9416728019714355,
-                        "z": 0.0
-                    },
-                    "id": 120,
-                    "name": "one-piece/sofle_v21_left_keyplate_PRINT.stl",
-                    "triangle_count": 9604
-                },
-                {
-                    "bbox": {
-                        "depth": 28.452198028564453,
-                        "height": 4.820000171661377,
-                        "width": 20.452207565307617,
-                        "x": 181.219482421875,
-                        "y": 87.1482925415039,
-                        "z": 0.0
-                    },
-                    "id": 142,
-                    "name": "one-piece/sofle_v21_plate_spacers_x12_PRINT.stl",
-                    "triangle_count": 9216
+                    "id": 5,
+                    "name": "sofle_v21_right_trackpad_cover_PRINT_ironing.stl",
+                    "triangle_count": 4678
                 }
             ],
             "times": {
-                "conflict_check_time": 147,
-                "detect_overhangs_time": 21,
-                "export_gcode_time": 881,
+                "conflict_check_time": 0,
+                "detect_overhangs_time": 6,
+                "export_gcode_time": 319,
                 "flush_plan_time": 0,
-                "generate_support_material_time": 407,
-                "infill_generate_time": 516,
-                "infill_time": 982,
-                "ironing_time": 0,
-                "make_perimeters_time": 719,
+                "generate_support_material_time": 264,
+                "infill_generate_time": 19,
+                "infill_time": 51,
+                "ironing_time": 1,
+                "make_perimeters_time": 162,
                 "multifilament_segment_2d_time": 0,
-                "other_slice_time": 1,
-                "prepare_infill_time": 466,
+                "other_slice_time": 2,
+                "prepare_infill_time": 32,
                 "region_split_time": 0,
-                "skirt_brim_time": 41,
-                "slice_layers_time": 196,
-                "sliced_time": 3345,
-                "sliced_time_with_cache": 922,
-                "support_detect_time": 447,
+                "skirt_brim_time": 0,
+                "slice_layers_time": 38,
+                "sliced_time": 839,
+                "sliced_time_with_cache": 319,
+                "support_detect_time": 62,
                 "support_interface_time": 2,
-                "support_normal_generate_time": 234,
-                "support_toolpath_time": 11,
+                "support_normal_generate_time": 193,
+                "support_toolpath_time": 7,
                 "support_tree_generate_time": 0,
-                "toolpath_time": 130,
-                "wall_time": 523,
-                "wipe_tower_time": 15
+                "toolpath_time": 30,
+                "wall_time": 124,
+                "wipe_tower_time": 4
             },
-            "total_predication": 11599.2998046875,
-            "triangle_count": 38528,
-            "warning_message": ""
-        },
-        {
-            "feature_type_times": {
-                "Bottom surface": 383.23236083984375,
-                "Bridge": 709.2078247070313,
-                "Custom": 367.025390625,
-                "Flush": 25.0,
-                "Gap infill": 189.69129943847656,
-                "Inner wall": 548.8919677734375,
-                "Internal solid infill": 1153.33740234375,
-                "Outer wall": 783.085205078125,
-                "Overhang wall": 10.579092025756836,
-                "Sparse infill": 622.621826171875,
-                "Support": 326.48797607421875,
-                "Support interface": 103.5774917602539,
-                "Support transition": 64.70918273925781,
-                "Top surface": 456.0427551269531,
-                "Travel": 850.266357421875,
-                "Undefined": 833.426513671875
-            },
-            "filament_change_times": 0,
-            "filaments": [
-                {
-                    "filament_id": "GFA00",
-                    "id": 1,
-                    "main_used_g": 60.10980224609375,
-                    "total_used_g": 60.10980224609375
-                }
-            ],
-            "id": 2,
-            "layer_filament_change": 0,
-            "main_predication": 6176.375,
-            "obj_cached_cnt": 0,
-            "objects": [
-                {
-                    "bbox": {
-                        "depth": 153.3847198486328,
-                        "height": 26.049999237060547,
-                        "width": 121.7354507446289,
-                        "x": 374.3408203125,
-                        "y": 51.29726791381836,
-                        "z": 0.0
-                    },
-                    "id": 98,
-                    "name": "one-piece/sofle_v21_left_case.stl",
-                    "triangle_count": 11984
-                }
-            ],
-            "times": {
-                "conflict_check_time": 0,
-                "detect_overhangs_time": 7,
-                "export_gcode_time": 431,
-                "flush_plan_time": 0,
-                "generate_support_material_time": 188,
-                "infill_generate_time": 128,
-                "infill_time": 264,
-                "ironing_time": 0,
-                "make_perimeters_time": 278,
-                "multifilament_segment_2d_time": 0,
-                "other_slice_time": 1,
-                "prepare_infill_time": 136,
-                "region_split_time": 0,
-                "skirt_brim_time": 4,
-                "slice_layers_time": 80,
-                "sliced_time": 1229,
-                "sliced_time_with_cache": 435,
-                "support_detect_time": 124,
-                "support_interface_time": 0,
-                "support_normal_generate_time": 61,
-                "support_toolpath_time": 3,
-                "support_tree_generate_time": 0,
-                "toolpath_time": 50,
-                "wall_time": 198,
-                "wipe_tower_time": 5
-            },
-            "total_predication": 6576.560546875,
-            "triangle_count": 11984,
-            "warning_message": ""
-        },
-        {
-            "feature_type_times": {
-                "Bottom surface": 168.02381896972656,
-                "Bridge": 323.1788024902344,
-                "Custom": 367.54449462890625,
-                "Flush": 25.0,
-                "Gap infill": 49.47570037841797,
-                "Inner wall": 195.99203491210938,
-                "Internal solid infill": 808.4998168945313,
-                "Outer wall": 267.99346923828125,
-                "Overhang wall": 349.3748779296875,
-                "Sparse infill": 14.795642852783203,
-                "Support interface": 216.69989013671875,
-                "Top surface": 263.0240173339844,
-                "Travel": 288.8801574707031,
-                "Undefined": 271.7018737792969
-            },
-            "filament_change_times": 0,
-            "filaments": [
-                {
-                    "filament_id": "GFA00",
-                    "id": 1,
-                    "main_used_g": 16.121944427490234,
-                    "total_used_g": 16.121944427490234
-                }
-            ],
-            "id": 3,
-            "layer_filament_change": 0,
-            "main_predication": 2920.444091796875,
-            "obj_cached_cnt": 0,
-            "objects": [
-                {
-                    "bbox": {
-                        "depth": 129.84625244140625,
-                        "height": 1.7999999523162842,
-                        "width": 186.32464599609375,
-                        "x": 35.20310974121094,
-                        "y": -242.47642517089844,
-                        "z": 0.0
-                    },
-                    "id": 131,
-                    "name": "one-piece/sofle_v21_right_keyplate_PRINT.stl",
-                    "triangle_count": 7046
-                }
-            ],
-            "times": {
-                "conflict_check_time": 0,
-                "detect_overhangs_time": 4,
-                "export_gcode_time": 249,
-                "flush_plan_time": 0,
-                "generate_support_material_time": 110,
-                "infill_generate_time": 292,
-                "infill_time": 632,
-                "ironing_time": 0,
-                "make_perimeters_time": 105,
-                "multifilament_segment_2d_time": 0,
-                "other_slice_time": 1,
-                "prepare_infill_time": 340,
-                "region_split_time": 0,
-                "skirt_brim_time": 19,
-                "slice_layers_time": 39,
-                "sliced_time": 1154,
-                "sliced_time_with_cache": 268,
-                "support_detect_time": 97,
-                "support_interface_time": 0,
-                "support_normal_generate_time": 11,
-                "support_toolpath_time": 2,
-                "support_tree_generate_time": 0,
-                "toolpath_time": 24,
-                "wall_time": 66,
-                "wipe_tower_time": 9
-            },
-            "total_predication": 3320.810302734375,
-            "triangle_count": 7046,
+            "total_predication": 6257.0517578125,
+            "triangle_count": 4678,
             "warning_message": ""
         }
     ],
     "sparse_infill_density": 15.0,
     "times": {
-        "export_3mf_time": 532,
+        "export_3mf_time": 135,
         "export_slicedata_time": 0,
-        "export_time": 780,
-        "import_time": 65,
+        "export_time": 389,
+        "import_time": 7,
         "load_slicedata_time": 0,
-        "prepare_time": 215
+        "prepare_time": 17
     },
     "wall_loops": 2
 }

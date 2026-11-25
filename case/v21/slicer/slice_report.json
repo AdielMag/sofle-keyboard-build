@@ -1,7 +1,7 @@
 {
  "right_trackpad_cover_IRONING": {
   "ok": true,
-  "supports": false,
+  "supports": true,
   "prediction": "6257",
   "weight": "22.05",
   "warnings": [

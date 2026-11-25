@@ -16,11 +16,11 @@ IRON = dict(base, **SUP,
     top_shell_layers='8', top_shell_thickness='1.0', bottom_shell_layers='4',
     top_surface_pattern='monotonic', top_surface_speed=['60'], top_surface_acceleration=['2000'],
     ironing_type='topmost', ironing_flow='15%', ironing_spacing='0.1', ironing_speed='20', ironing_inset='0.21',
-    ironing_pattern='rectilinear', ironing_direction='45',
+    ironing_pattern='zig-zag', ironing_direction='45',
     outer_wall_speed=['60'], outer_wall_acceleration=['2500'], slow_down_layers='2',
     support_top_z_distance='0.18', support_bottom_z_distance='0.2', support_interface_top_layers='3', support_interface_bottom_layers='0',
     support_interface_spacing='0.1', support_interface_pattern='rectilinear', support_base_pattern='rectilinear', support_object_xy_distance='0.4',
-    brim_type='no_brim')
+    brim_type='no_brim', name='0.12mm Fine @BBL A1', inherits='0.12mm Fine @BBL A1')
 proc = {'nosup': dict(base), 'sup': dict(base, **SUP), 'iron': IRON}
 for k, p in proc.items():
     (SL / f'_process_{k}.json').write_text(json.dumps(p, indent=1))
@@ -37,6 +37,18 @@ for name, stl, pk in JOBS:
            '--curr-bed-type', 'Textured PEI Plate', '--slice', '0', '--outputdir', str(SL), '--export-3mf', out, str(OP / stl)]
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=1800)
     ok = (SL / out).exists()
+    if ok and pk == 'iron':   # mark every overridden key as 'modified vs system preset' so Bambu Studio shows them
+        tmp = SL / (out + '.tmp')
+        with zipfile.ZipFile(SL / out) as zi, zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zo:
+            for it in zi.infolist():
+                d = zi.read(it.filename)
+                if it.filename == 'Metadata/project_settings.config':
+                    c = json.loads(d)
+                    c['print_settings_id'] = '0.12mm Fine @BBL A1'
+                    c['different_settings_to_system'] = [';'.join(sorted(k for k in IRON if k not in ('name', 'inherits') and IRON[k] != base.get(k))), '', '']
+                    d = json.dumps(c, indent=4).encode()
+                zo.writestr(it, d)
+        tmp.replace(SL / out)
     info = {}
     if ok:
         with zipfile.ZipFile(SL / out) as z:
