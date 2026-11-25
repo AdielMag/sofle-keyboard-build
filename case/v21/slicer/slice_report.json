@@ -1,68 +1,13 @@
 {
- "left_case": {
+ "right_trackpad_cover_IRONING": {
   "ok": true,
   "supports": false,
-  "prediction": "5869",
-  "weight": "55.72",
+  "prediction": "6257",
+  "weight": "22.05",
   "warnings": [
    "not_support_traditional_timelapse",
    "not_support_traditional_timelapse"
   ],
-  "time_min": 97.8
- },
- "right_case": {
-  "ok": true,
-  "supports": false,
-  "prediction": "6954",
-  "weight": "68.31",
-  "warnings": [
-   "not_support_traditional_timelapse",
-   "not_support_traditional_timelapse"
-  ],
-  "time_min": 115.9
- },
- "left_keyplate_hood": {
-  "ok": true,
-  "supports": true,
-  "prediction": "4110",
-  "weight": "21.57",
-  "warnings": [
-   "not_support_traditional_timelapse",
-   "not_support_traditional_timelapse"
-  ],
-  "time_min": 68.5
- },
- "right_keyplate": {
-  "ok": true,
-  "supports": false,
-  "prediction": "2982",
-  "weight": "14.71",
-  "warnings": [
-   "not_support_traditional_timelapse",
-   "not_support_traditional_timelapse"
-  ],
-  "time_min": 49.7
- },
- "right_trackpad_cover": {
-  "ok": true,
-  "supports": false,
-  "prediction": "1683",
-  "weight": "12.25",
-  "warnings": [
-   "not_support_traditional_timelapse",
-   "not_support_traditional_timelapse"
-  ],
-  "time_min": 28.1
- },
- "plate_spacers_x12": {
-  "ok": true,
-  "supports": false,
-  "prediction": "630",
-  "weight": "0.71",
-  "warnings": [
-   "not_support_traditional_timelapse",
-   "not_support_traditional_timelapse"
-  ],
-  "time_min": 10.5
+  "time_min": 104.3
  }
 }

@@ -64,6 +64,7 @@ TP_STACK = 2.233                     # module + adhesive, max
 SKIN = 1.0
 LID_T = 2.5                          # lid thickness away from the sensor
 TP_WELL = 1.5                        # locating well depth around the module
+TP_WELL_GROW = 2.5                   # well is this much bigger than the module envelope on every side (easier to drop the sensor in)
 COVER_WALL = 2.0
 COVER_FRONT_Y = 33.24                # V20 cover front edge (thumb side)
 COVER_KEY_X = 61.89                  # = 72.49 - 9.1 - 1.5 (SW1/SW7 cap base + 1.5)

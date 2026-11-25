@@ -402,8 +402,12 @@ def build_cover(co):
     hollow = co.buffer(-COVER_WALL, join_style=1).union(sbox(MCU_ZONE[0], MCU_ZONE[1], 90, 300)).difference(posts)
     cav = G.prism(hollow, PLATE_TOP - 1, lid_bot)
     x0, y0, x1, y1 = TP_ENV
-    well = G.prism(sbox(x0 - 0.15, y0 - 0.15, x1 + 0.15, y1 + 0.15), CAP_TOP - SKIN - TP_WELL - 1.0, CAP_TOP - SKIN)
-    body = body - G.union([cav, well])
+    g = 0.15 + TP_WELL_GROW
+    wbox = sbox(x0 - g, y0 - g, x1 + g, y1 + g)
+    well_hi = G.prism(wbox, lid_bot + 0.1, CAP_TOP - SKIN)                                  # pocket in the lid
+    env = sbox(x0 - 0.15, y0 - 0.15, x1 + 0.15, y1 + 0.15)
+    well_lo = G.prism(wbox.difference(posts.buffer(0.05)).union(env), CAP_TOP - SKIN - TP_WELL - 1.0, lid_bot + 0.3)   # module overhang, posts kept intact
+    body = body - G.union([cav, well_hi, well_lo])
     body = body - G.union([G.cyl(px, py, INSERT_R, PLATE_TOP - 0.1, PLATE_TOP + POST_INSERT_DEPTH) for px, py in WING_SCREWS])
     return body
 
@@ -432,6 +436,7 @@ def main():
         G.export(kp, OUT / f'sofle_v21_{side}_keyplate_PRINT.stl', drop_to_bed=True)
         if side == 'right':
             G.export(parts['trackpad_cover'], OUT / 'sofle_v21_right_trackpad_cover_PRINT_skin_down.stl', flip=True)
+            G.export(parts['trackpad_cover'], OUT / 'sofle_v21_right_trackpad_cover_PRINT_ironing.stl', drop_to_bed=True)   # finger face UP, ironed, supports inside
         REPORT[side]['outline'] = [round(v, 2) for v in Z[0].bounds]
     chk, ok = G.export(spacer_rings(), OUT / 'sofle_v21_plate_spacers_x12.stl')                    # as installed: spigot down
     G.export(spacer_rings(), OUT / 'sofle_v21_plate_spacers_x12_PRINT.stl', flip=True)             # flange face on the bed, spigot up

@@ -45,6 +45,11 @@
   "value": "bodies 1, bad edges 0"
  },
  {
+  "check": "mesh sofle_v21_right_trackpad_cover_PRINT_ironing.stl",
+  "ok": true,
+  "value": "bodies 1, bad edges 0"
+ },
+ {
   "check": "mesh sofle_v21_right_trackpad_cover_PRINT_skin_down.stl",
   "ok": true,
   "value": "bodies 1, bad edges 0"
