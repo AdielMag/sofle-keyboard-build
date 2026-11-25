@@ -14,12 +14,12 @@ SUP = dict(enable_support='1', support_type='normal(auto)', support_on_build_pla
 IRON = dict(base, **SUP,
     layer_height='0.12', initial_layer_print_height='0.2',
     top_shell_layers='8', top_shell_thickness='1.0', bottom_shell_layers='4',
-    top_surface_pattern='monotonic', top_surface_speed=['60'], top_surface_acceleration=['2000'],
+    top_surface_pattern='monotonic', top_surface_speed=['45'], bridge_flow='0.95', bridge_speed=['30'], enable_support_ironing='1', support_ironing_pattern='zig-zag', support_ironing_speed='20', support_ironing_flow='12%', support_ironing_spacing='0.1', support_ironing_inset='0.0', support_interface_speed=['40'], top_surface_acceleration=['2000'],
     ironing_type='topmost', ironing_flow='12%', ironing_spacing='0.1', ironing_speed='20', ironing_inset='0.21',
     ironing_pattern='zig-zag', ironing_direction='45',
     outer_wall_speed=['60'], outer_wall_acceleration=['2500'], slow_down_layers='2',
-    support_top_z_distance='0.18', support_bottom_z_distance='0.2', support_interface_top_layers='3', support_interface_bottom_layers='0',
-    support_interface_spacing='0.1', support_interface_pattern='rectilinear', support_base_pattern='rectilinear', support_object_xy_distance='0.4',
+    support_top_z_distance='0.12', support_bottom_z_distance='0.2', support_interface_top_layers='4', support_interface_bottom_layers='0',
+    support_interface_spacing='0', support_interface_pattern='rectilinear', support_base_pattern='rectilinear', support_object_xy_distance='0.4',
     brim_type='no_brim', name='0.12mm Fine @BBL A1', inherits='0.12mm Fine @BBL A1')
 proc = {'nosup': dict(base), 'sup': dict(base, **SUP), 'iron': IRON}
 for k, p in proc.items():
