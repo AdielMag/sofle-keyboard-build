@@ -1,13 +1,13 @@
 {
- "right_trackpad_cover_IRONING": {
+ "right_trackpad_cover_FACEDOWN": {
   "ok": true,
-  "supports": true,
-  "prediction": "9497",
-  "weight": "25.91",
+  "supports": false,
+  "prediction": "1763",
+  "weight": "14.16",
   "warnings": [
    "not_support_traditional_timelapse",
    "not_support_traditional_timelapse"
   ],
-  "time_min": 158.3
+  "time_min": 29.4
  }
 }

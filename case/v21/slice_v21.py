@@ -26,6 +26,7 @@ for k, p in proc.items():
     (SL / f'_process_{k}.json').write_text(json.dumps(p, indent=1))
 JOBS = [('left_case', 'sofle_v21_left_case.stl', 'nosup'), ('right_case', 'sofle_v21_right_case.stl', 'nosup'),
         ('left_keyplate_hood', 'sofle_v21_left_keyplate_PRINT.stl', 'sup'), ('right_keyplate', 'sofle_v21_right_keyplate_PRINT.stl', 'nosup'),
+        ('right_trackpad_cover_FACEDOWN', 'sofle_v21_right_trackpad_cover_PRINT_skin_down.stl', 'nosup'),
         ('right_trackpad_cover_IRONING', 'sofle_v21_right_trackpad_cover_PRINT_ironing.stl', 'iron'), ('plate_spacers_x12', 'sofle_v21_plate_spacers_x12_PRINT.stl', 'nosup')]
 only = sys.argv[1:]
 res = {}
