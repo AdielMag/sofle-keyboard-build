@@ -12,3 +12,4 @@ _work/
 .plan-previewer-*.json
 /result.json
 node_modules/
+case/v21/slicer/studio-datadir/

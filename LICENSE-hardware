@@ -5,11 +5,15 @@ Licensed under the Creative Commons Attribution-ShareAlike 4.0 International
 License (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
 Full legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
 
-This covers the files in case/ (STL, 3MF, STEP, .blend), docs/, showreel/
-media and the Markdown documentation. Source code and scripts (*.py, *.js,
+This covers the models and print files in case/ (STL, 3MF, .blend, .sc),
+renders in docs/, the showreel video and the Markdown documentation. Source code and scripts (*.py, *.js,
 *.html, *.sh) are under the MIT License in LICENSE.
+
+Not covered (third-party, their own licenses apply): the Sofle RGB KiCad PCB
+in case/v12/fit-check/ref/, the Azoteq TPS65 datasheet, the Outemu switch
+drawing, and the vendor product photos in docs/parts/.
 
 Attribution: early case geometry (V6-V11) was derived from "Sofle RGB MX/choc
 Case (PandaKB)" by Hills8, https://www.printables.com/model/1460705, licensed
-CC BY 4.0. Changes: integrated trackpad enclosure, one-piece shells, stand
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Changes: integrated trackpad enclosure, one-piece shells, stand
 pockets, internal fasteners, and a full parametric rebuild in V21.

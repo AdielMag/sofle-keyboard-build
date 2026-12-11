@@ -1,6 +1,6 @@
 # Bill of materials - Sofle Touch
 
-Everything used in the build, with the exact variant that was bought. Links are the listings used; any equivalent part works if the dimensions match.
+Everything used in the build, with the exact variant that was bought. V20 was built with these parts; the V21 case uses the same electronics and fasteners. Links are the listings used; any equivalent part works if the dimensions match.
 
 ## Electronics
 
@@ -31,7 +31,7 @@ Everything used in the build, with the exact variant that was bought. Links are 
 
 | Part | Variant / spec | Qty | Source |
 | --- | --- | --- | --- |
-| M2 heat-set inserts | M2 x 3 mm (9 keyplate + 1 spare boss at right TH7 + 4 cover) | 14 | [kit "Round Head Bolt YT2"](https://www.aliexpress.com/item/1005008394979732.html) |
+| M2 heat-set inserts | M2 x 3 mm (9 keyplate bosses + 4 trackpad cover posts) | 13 + spares | [kit "Round Head Bolt YT2"](https://www.aliexpress.com/item/1005008394979732.html) |
 | M2x8 button head screws | keyplate to case (5 left, 4 right), head height 1.4 mm or less | 9 | same kit |
 | M2x5 screws | trackpad cover, driven from below | 4 | same kit |
 | Folding laptop stands | aluminium, 65 x 20 x 5 mm folded; used as tenting feet | 2 | [AliExpress](https://www.aliexpress.com/item/1005007772714012.html) |

@@ -8,4 +8,4 @@ Only checks that online dimensions and CAD cannot settle. Switch seats are decid
 - [ ] **Touch through the cover:** test the real TPS65 with the intended 1.0mm skin, adhesive and finish. Check normal and edge touches/gestures and noise before changing thickness.
 - [ ] **Assembled safety and function:** check stand/strip adhesion and flat/tented stability, then verify battery polarity/charging and all keys, wireless, encoder/OLED and trackpad work with the installed firmware.
 
-These are acceptance checks, not a guarantee of physical fit. Use one matching CAD revision. Record only failures and the changes they require alongside [parts and orders](parts-and-orders.md).
+These are acceptance checks, not a guarantee of physical fit. Use one matching CAD revision. Record failures and the changes they require.

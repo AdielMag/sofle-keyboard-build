@@ -25,7 +25,3 @@ Check an item only when it is verified on real hardware.
 
 - [ ] Nothing in the keymap activates the ADJUST layer (the tri-layer was removed). Decide whether to add `&mo 3`.
 - [ ] `docs/STUDIO.md` and `docs/TRAY_APP.md` are partly out of date (unlock key location, tray app source path).
-
-## Repo
-
-- [ ] Re-check the license of the original case on [Printables 1460705](https://www.printables.com/model/1460705) before making the repo public.
