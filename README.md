@@ -106,7 +106,7 @@ pip install numpy shapely manifold3d trimesh
 cd case/v21
 python build_v21.py   # writes one-piece/*.stl
 python check_v21.py   # 130 checks: mesh health, clearances, part overlaps
-python slice_v21.py   # optional, Windows only: needs Bambu Studio and the print3d A1 profiles (paths at the top of the file)
+python slice_v21.py   # optional: needs Bambu Studio + A1 profiles (set BAMBU_STUDIO / PRINT3D_PROFILES)
 ```
 
 The build also reads the PCB geometry from `case/v12/fit-check/` (KiCad file) and reference STLs from `case/v20/one-piece/`, so keep those folders. Tested with Python 3.10.

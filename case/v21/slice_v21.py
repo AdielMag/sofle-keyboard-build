@@ -1,11 +1,15 @@
 """Slice every V21 print part with the Bambu Studio CLI (A1 0.4, 0.20 Standard, PLA Basic, 15 %, 2 walls, seam back).
 Orientation is NOT changed (no --orient): the STLs are already in print orientation. Left keyplate (hood lid) gets
-normal supports on the build plate only. Usage: python slice_v21.py"""
-import json, subprocess, sys, shutil, zipfile, re
+normal supports on the build plate only. Usage: python slice_v21.py
+
+Paths: BAMBU_STUDIO = bambu-studio executable, PRINT3D_PROFILES = folder with the A1 0.4 machine/process/filament JSON
+(the 'a1-0.4' profile set of the print3d tool). Both fall back to the default Windows install locations."""
+import json, os, subprocess, sys, shutil, zipfile, re
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; OP = HERE / 'one-piece'; SL = HERE / 'slicer'; SL.mkdir(exist_ok=True)
-STUDIO = r'C:\Program Files\Bambu Studio\bambu-studio.exe'
-PROF = Path(r'C:\Users\Adiel\AppData\Roaming\uv\tools\print3d\Lib\site-packages\print3d\profiles\a1-0.4')
+STUDIO = os.environ.get('BAMBU_STUDIO', r'C:\Program Files\Bambu Studio\bambu-studio.exe')
+PROF = Path(os.environ.get('PRINT3D_PROFILES') or
+            Path(os.environ.get('APPDATA', '.')) / 'uv' / 'tools' / 'print3d' / 'Lib' / 'site-packages' / 'print3d' / 'profiles' / 'a1-0.4')
 base = json.loads((PROF / 'process.json').read_text())
 base['seam_position'] = 'back'
 SUP = dict(enable_support='1', support_type='normal(auto)', support_on_build_plate_only='1')

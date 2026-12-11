@@ -1,6 +1,6 @@
 """Slice every V14 printed part with print3d (Bambu A1, 0.4, PLA, supports OFF) and report time/grams/advice."""
-import subprocess, json, sys
-P = r'C:\Users\Adiel\.local\bin\print3d.exe'
+import subprocess, json, sys, os, shutil
+P = os.environ.get('PRINT3D') or shutil.which('print3d') or os.path.expanduser(r'~\.local\bin\print3d.exe')
 parts = {'right_keyplate': 'sofle_v14_onepiece_right_keyplate', 'left_keyplate': 'sofle_v14_onepiece_left_keyplate',
          'left_case': 'sofle_v14_onepiece_left_case', 'right_case': 'sofle_v14_onepiece_right_case',
          'cover': 'sofle_v14_right_trackpad_cover_PRINT_skin_down'}
