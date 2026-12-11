@@ -1,45 +1,31 @@
-# TODO - open items
+# TODO and known issues
 
-Everything not 100% closed, in one place. Check an item only when it is verified on real hardware.
+Check an item only when it is verified on real hardware.
 
-## Hardware checks before a full print
+## V21 case
 
-From [planning/verify-on-hardware.md](planning/verify-on-hardware.md) - use the test coupons first, not a full print:
+- [ ] Print the coupons ([case/v21/coupons/](case/v21/coupons/)) and check:
+  - [ ] A, wrap corner: keycap skirt clears the 1.0 mm lip
+  - [ ] B, insert over a stand pocket: the 0.85 mm roof survives pressing the insert
+  - [ ] C, snap strip: click-in force, pull-out force, removal with a flat tool
+  - [ ] D, cover post corner: M2x5 from below reaches the insert, cover sits flat
+- [ ] Full V21 print and assembly
+- [ ] Counterbore wall at TH3 / TH5 is 0.45 mm (one line): check it does not break through
+- [ ] USB-C plug reach on both halves (same geometry as V20)
+- [ ] Touch quality through the 1.5 mm cover skin
 
-- [ ] Dry-fit the populated PCB (sockets, controller, OLED, encoder, USB, power switch, battery, TPS65 cable) - nothing compressed or pinched
-- [ ] Switch + cap coupon at 1.5 mm seat: latch feel, seated cap height, full travel
-- [ ] Insert-pilot coupon: insert holds without splitting the boss, screws don't bottom out
-- [ ] Touch through the 1.0 mm printed skin with the real TPS65 (normal + edge touches, noise)
-- [ ] Assembled safety and function: stand/strip adhesion, battery polarity and charging, all keys, wireless, encoder/OLED, trackpad
+## Build notes to keep
 
-## Trackpad arrival checks
+- Trim THT pins (MCU sockets, encoder lugs) to 2.5 mm or less under the PCB.
+- Use button-head M2 screws (head height 1.4 mm or less). Cheese heads stand 0.8 mm proud.
+- Battery polarity: red to B+, black to B-. Check before soldering.
+- Measure about 3.3 V on the trackpad header before connecting the TPS65 (max 3.6 V).
 
-- [ ] Check the Keycapsss package for a 6-pin FFC cable - the order listed only the module; if missing, source one (likely 0.5 mm pitch, verify in hand)
-- [ ] Confirm the OLED header pin order on the board silk before wiring
-- [ ] Measure ~3.3V between OLED header VCC and GND before connecting the module (max 3.6V)
-- [ ] Continuity-beep the two encoder pads to the MCU socket pins; record the pin numbers for the firmware (rdy-gpios / rst-gpios)
-- [ ] Battery polarity before soldering: red to B+, black to B-
+## Firmware ([zmk-config-sofle](https://github.com/AdielMag/zmk-config-sofle))
 
-## Right-half soldering (in progress)
+- [ ] Nothing in the keymap activates the ADJUST layer (the tri-layer was removed). Decide whether to add `&mo 3`.
+- [ ] `docs/STUDIO.md` and `docs/TRAY_APP.md` are partly out of date (unlock key location, tray app source path).
 
-- [ ] Short the 4 OLED jumpers, fit the 4-pin header - see [docs/trackpad/A-board-soldering.png](docs/trackpad/A-board-soldering.png)
-- [ ] Skip TRRS jack, D2, 5.1K resistor (wireless build)
-- [ ] RDY/NRST wires on the two outer encoder pads; no encoder body on the right
+## Repo
 
-## Firmware
-
-- [ ] Fork [PandaKBLab/zmk-for-keyboards](https://github.com/PandaKBLab/zmk-for-keyboards) (branch `zmk-for-sofle-RGB`) and add [beekeeb/zmk_driver_azoteq](https://github.com/beekeeb/zmk_driver_azoteq) with the recorded RDY/NRST pins
-- [ ] Enable split pointing ([ZMK docs](https://zmk.dev/docs/hardware-integration/pointing))
-- [ ] Keymap, OLED behavior, RGB, power management
-- [ ] Flash and test each half, then integration test
-
-## Purchases and returns
-
-- [ ] Buy the silicone anti-slip strip ([listing](https://he.aliexpress.com/item/1005008131582629.html), choose 300x10x2mm 1PCS)
-- [ ] Return the duplicate Hagibis splitter in-app (free, 90-day window) when it arrives
-- [ ] Printer: decide on the used Bambu Lab A1 hunt vs a print service
-
-## Docs and repo
-
-- [ ] README refresh: merge to main after review (preview branch `readme-refresh`)
-- [ ] Re-verify the source license label on [Printables 1460705](https://www.printables.com/model/1460705) before any public redistribution
+- [ ] Re-check the license of the original case on [Printables 1460705](https://www.printables.com/model/1460705) before making the repo public.

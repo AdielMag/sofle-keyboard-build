@@ -1,0 +1,474 @@
+"""Build Sofle V14 Slim case & keyplate meshes (3.30 mm lower profile).
+
+Keyplate geometry: uses the proven V13 keyplate with widened opening, pocketed rim, and
+re-centred holes. Seated on the case pins at z = 20.72 mm (underside), plate top 22.52 mm (exact 5.0 mm above PCB top 17.52).
+
+Case:
+  - Boss tops cut to z 15.92 mm, M2 brass insert pilots drilled 4.5 mm deep (down to z 11.90 mm).
+  - Internal battery tray walls and controller ribs trimmed down to z 13.70 mm (keeping full 6.2 mm
+    deep tray for the 6.0 mm battery, while giving 0.37 mm clearance under the Kailh sockets at z 14.07 mm).
+  - Outer perimeter case walls trimmed by 3.30 mm from z 24.00 down to z 20.70 mm.
+  - Hot-swap socket reliefs carved into boss tops.
+
+Run: python build_v14.py
+"""
+from pathlib import Path
+import shutil, trimesh, numpy as np
+
+HERE = Path(__file__).resolve().parent
+SRC = HERE.parent / 'v13' / 'one-piece'
+OUT = HERE / 'one-piece'
+OUT.mkdir(exist_ok=True)
+
+DROP = 3.30
+PCB_BOTTOM = 19.22 - DROP    # 15.92 mm
+WALL_TOP = 20.71                # just above the 20.70 layer mid-plane so it prints to 20.8 like the pins (20.72); 0.01 mm from the keyplate underside
+PIN_R, PIN_BORE_R = 1.80, 1.15   # OD 3.6 in the 4.1 PCB hole (0.25 play), ID 2.3 for M2
+KEYPLATE_UNDERSIDE = 4.80       # local z of the V13 keyplate plate underside
+PIN_TOP = PCB_BOTTOM + KEYPLATE_UNDERSIDE   # 20.72
+SIDE_NOW = ['right']
+RIB_MAX = 13.70              # Trim inner tray walls & ribs to 13.70 mm (battery top is 13.50, sockets are 14.07)
+SEG = 96
+
+KICAD_HOLES = {'TH3': (129.975, 57.075), 'TH4': (206.225, 61.775), 'TH5': (130.025, 97.575),
+               'TH6': (206.175, 100.025), 'TH7': (103.0, 119.0)}
+V12_BOSS = {
+    'right': {'TH3': (81.997, 94.753), 'TH4': (157.997, 90.253), 'TH5': (81.997, 54.253),
+              'TH6': (157.997, 51.753), 'TH7': (54.997, 32.753)},
+    'left':  {'TH3': (100.419, 94.753), 'TH4': (24.419, 90.253), 'TH5': (100.419, 54.253),
+              'TH6': (24.419, 51.753), 'TH7': (127.419, 32.753)},
+}
+RECENTRE = ('TH4', 'TH6')
+
+def kicad_to_case(side, x, y):
+    return (x - 48.011, 151.745 - y) if side == 'right' else (230.427 - x, 151.745 - y)
+
+def cyl(cx, cy, r, z0, z1):
+    c = trimesh.creation.cylinder(radius=r, height=z1 - z0, sections=SEG)
+    c.apply_translation((cx, cy, (z0 + z1) / 2))
+    return c
+
+def diff(a, parts):
+    if not parts: return a
+    if len(parts) > 1: parts = [trimesh.boolean.union(parts, engine='manifold')]
+    return trimesh.boolean.difference([a] + parts, engine='manifold')
+
+SOCKET_POLY = [(1.54, -6.76), (-0.9, -4.87), (-5.6, -4.87), (-7.89, -3.39), (-7.89, -1.7), (-6.1, -0.85), (-0.5, -0.85), (-0.49, -3.66), (2.82, -0.85), (6.65, -4.24), (6.65, -5.93), (4.81, -6.76)]
+SOCKET_H = 1.85
+RELIEF = 0.3
+
+def socket_reliefs(side):
+    import sys, math
+    from shapely.geometry import Point, Polygon
+    sys.path.insert(0, str(HERE.parent / 'v12' / 'fit-check'))
+    from pcbgeo import M
+    sx = -1 if side == 'right' else 1
+    local = Polygon([(sx * x, y) for x, y in SOCKET_POLY]).buffer(RELIEF, join_style=2)
+    bosses = [Point(kicad_to_case(side, *KICAD_HOLES[t])) for t in KICAD_HOLES]
+    out = []
+    for ref, m in M.items():
+        if not ref.startswith('SW') or ref == 'SW25': continue
+        a = math.radians(-m['rot'])
+        pts = [kicad_to_case(side, m['x'] + lx * math.cos(a) - ly * math.sin(a), m['y'] + lx * math.sin(a) + ly * math.cos(a))
+               for lx, ly in local.exterior.coords[:-1]]
+        poly = Polygon(pts).buffer(0)
+        if not poly.exterior.is_ccw: poly = Polygon(list(poly.exterior.coords)[::-1])
+        if min(poly.distance(b) for b in bosses) >= 3.5: continue
+        pr = trimesh.creation.extrude_polygon(poly, SOCKET_H + RELIEF + 0.01)
+        pr.apply_translation((0, 0, PCB_BOTTOM - SOCKET_H - RELIEF))
+        out.append(pr)
+    print(f'  {side}: {len(out)} socket reliefs')
+    return out
+
+def fill_pad_cavities(m, z_ceiling=11.3, z_floor=7.45):
+    """Six round cavities per case (r 4.7, z 7.45..11.3) are leftovers of the removed shell/bottom magnet cups. Each is capped by
+    a D-shaped slab (z 11.3..13.7) hanging off the wall, so the slab floats over 3.9 mm of air (needs supports, looks broken) and the
+    cavity breaches the 4 mm wall skin at its tangent. Fill the cavity: the slab becomes a solid half-round post, the wall stays whole."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    dn = (m.face_normals[:, 2] < -0.99) & (abs(m.triangles_center[:, 2] - z_ceiling) < 0.05)
+    g = unary_union([Polygon(t[:, :2]).buffer(0) for t in m.triangles[dn] if Polygon(t[:, :2]).area > 1e-9]).buffer(0)
+    n = 0
+    for q in getattr(g, 'geoms', [g]):
+        if q.geom_type != 'Polygon' or q.area < 20: continue
+        c = trimesh.creation.extrude_polygon(q, (z_ceiling + 0.1) - (z_floor - 0.1)); c.apply_translation((0, 0, z_floor - 0.1))
+        m = trimesh.boolean.union([m, c], engine='manifold'); n += 1
+    print(f'  pad cavities filled: {n}')
+    return m
+
+
+def clean_bosses(m, floor_top=9.1):
+    """TH4/TH6 were re-centred in V13 by adding a new boss next to the old one, so their outline is two overlapping circles with a
+    vertical crease (the 'elliptical flat' on the side). Where a boss stands free, carve the leftover crescent off so it is one clean
+    r 3.65 cylinder around the PCB hole."""
+    from shapely.geometry import Polygon, Point
+    from shapely.ops import unary_union
+    from shapely.affinity import affine_transform
+    n = 0
+    for th, (hx, hy) in KICAD_HOLES.items():
+        cx, cy = kicad_to_case(SIDE_NOW[0], hx, hy)
+        sec = m.section(plane_origin=[0, 0, 12.0], plane_normal=[0, 0, 1]); pl, T = sec.to_2D()
+        g = unary_union([Polygon(q.exterior.coords, [i.coords for i in q.interiors]) for q in pl.polygons_full])
+        g = affine_transform(g, [T[0, 0], T[0, 1], T[1, 0], T[1, 1], T[0, 3], T[1, 3]]).buffer(0)
+        near = g.intersection(Point(cx, cy).buffer(5.5))
+        isolated = near.difference(Point(cx, cy).buffer(4.3)).area < 0.01      # nothing attaches beyond r 4.3
+        extra = near.difference(Point(cx, cy).buffer(3.65, 96)).area
+        if isolated and extra > 0.02:
+            ring = Point(cx, cy).buffer(4.5, 96).difference(Point(cx, cy).buffer(3.65, 96))
+            c = trimesh.creation.extrude_polygon(ring, PCB_BOTTOM + 0.2 - floor_top); c.apply_translation((0, 0, floor_top))
+            m = trimesh.boolean.difference([m, c], engine='manifold'); n += 1
+    print(f'  bosses cleaned: {n}')
+    return m
+
+
+CORNER_X_OLD, CORNER_X_NEW = 2.6, 3.6                      # corner screw axes move 1.0 mm inward (skin was 0.03-0.26 mm, open at z 14-18)
+CORNER_Y = (37.7, 109.7)
+CHANNEL_R = 2.25                                           # case screw-access channel (M2 head r 1.9 + clearance)
+
+WALL_FACE = ([6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 20.72], [0.0, 0.0, 0.09, 0.32, 0.55, 0.64, 0.55, 0.32, 0.25])   # measured x of the right case's outer wall (barrel profile)
+
+def shift_corner_channels(m, z0=7.0, z1=None):
+    """Right case: the old corner channels cut the corner wall apart (left wall strip and front wall are separate pieces for z >= 12) and leave
+    a 0.03-0.26 mm skin below. Rebuild the corner: take the intact outline at z 10, move it inward by the wall's barrel profile for each 0.5 mm
+    slice, fill the old channel's outer lune inside it, then cut the channel 1.0 mm further in."""
+    from shapely.geometry import Polygon, Point
+    from shapely.ops import unary_union
+    from shapely.affinity import affine_transform
+    z1 = z1 or WALL_TOP
+    def poly_at(z):
+        sec = m.section(plane_origin=[0, 0, z], plane_normal=[0, 0, 1]); pl, T = sec.to_2D()
+        g = unary_union([Polygon(q.exterior.coords, [i.coords for i in q.interiors]) for q in pl.polygons_full])
+        return affine_transform(g, [T[0, 0], T[0, 1], T[1, 0], T[1, 1], T[0, 3], T[1, 3]]).buffer(0)
+    base = poly_at(10.0)
+    base = max((Polygon(q.exterior) for q in getattr(base, 'geoms', [base])), key=lambda q: q.area)
+    d10 = np.interp(10.0, *WALL_FACE)
+    fills = []
+    for cy in CORNER_Y:
+        old = Point(CORNER_X_OLD, cy).buffer(CHANNEL_R + 0.05, 96); new = Point(CORNER_X_NEW, cy).buffer(CHANNEL_R, 96)
+        lune = old.difference(new)
+        z = z0
+        while z < z1 - 1e-6:
+            zt = min(z + 0.5, z1); zc = (z + zt) / 2
+            d = np.interp(zc, *WALL_FACE) - d10                      # inward shift of the outer face relative to z 10
+            env = base.buffer(-d, join_style=1) if abs(d) > 1e-6 else base
+            reg = lune.intersection(env).difference(poly_at(zc))
+            for q in getattr(reg, 'geoms', [reg]):
+                if q.geom_type == 'Polygon' and q.area > 0.05:
+                    f = trimesh.creation.extrude_polygon(q.buffer(0.01), zt - z + 0.02); f.apply_translation((0, 0, z - 0.01)); fills.append(f)
+            z = zt
+    print(f'  corner channel fills: {len(fills)}')
+    for f in fills: m = trimesh.boolean.union([m, f], engine='manifold')
+    for cy in CORNER_Y:
+        m = trimesh.boolean.difference([m, cyl(CORNER_X_NEW, cy, CHANNEL_R, -1.0, z1 + 1.0)], engine='manifold')
+    return m
+
+
+def flush_bottom(m, z_wall=7.60, z_ref=4.0):
+    """Fill the ring between the vertical outer wall (z >= 7.60) and the inset foot (z <= 5.0)
+    so the outer wall drops straight down vertically to the bed (z=0) with zero overhang, zero fold,
+    and zero staircase seam."""
+    from shapely.geometry import Polygon
+    sec_wall = m.section(plane_origin=[0, 0, z_wall], plane_normal=[0, 0, 1])
+    wall_ext = max((Polygon(l[:, :2]) for l in sec_wall.discrete if len(l) > 3), key=lambda p: p.area).buffer(0)
+    sec_foot = m.section(plane_origin=[0, 0, z_ref], plane_normal=[0, 0, 1])
+    foot_ext = max((Polygon(l[:, :2]) for l in sec_foot.discrete if len(l) > 3), key=lambda p: p.area).buffer(-0.2, join_style=2)
+    ring = wall_ext.difference(foot_ext).simplify(0.005)
+    
+    parts = list(getattr(ring, 'geoms', [ring]))
+    fills = [trimesh.creation.extrude_polygon(p, z_wall) for p in parts if p.area > 0.5]
+    fill_mesh = trimesh.util.concatenate(fills) if len(fills) > 1 else fills[0]
+    m = trimesh.boolean.union([m, fill_mesh], engine='manifold')
+    print(f'  bottom flush: {len(fills)} ring piece(s), area {ring.area:.0f} mm2')
+    return m
+
+
+def build_case(side):
+    SIDE_NOW[0] = side
+    # Start from proven V13 case
+    m = trimesh.load(SRC / f'sofle_v13_onepiece_{side}_case.stl')
+    cuts = []
+    
+    # 1. Cut boss tops from 19.22 down to PCB_BOTTOM (15.92)
+    for th in KICAD_HOLES:
+        nx, ny = kicad_to_case(side, *KICAD_HOLES[th])
+        cuts.append(cyl(nx, ny, 4.5, PCB_BOTTOM, 20.0))
+
+    # 2. Trim outer wall top by DROP (from 24.00 down to 20.70 mm)
+    wall_cut = trimesh.creation.box(extents=(300.0, 300.0, 10.0))
+    wall_cut.apply_translation((100.0, 100.0, WALL_TOP + 5.0))
+    cuts.append(wall_cut)
+
+    # 3. Trim internal ribs / tray walls above RIB_MAX (13.70 mm) inside the case cavity up to 20.0 mm
+    rib_cut = trimesh.creation.box(extents=(200.0, 200.0, 20.0 - RIB_MAX))
+    rib_cut.apply_translation((100.0, 65.0, (RIB_MAX + 20.0) / 2))
+    
+    # But preserve the bosses up to PCB_BOTTOM by subtracting cylinders from the rib cut
+    boss_keep = [cyl(kicad_to_case(side, *KICAD_HOLES[th])[0], kicad_to_case(side, *KICAD_HOLES[th])[1], 3.65, RIB_MAX - 0.5, PCB_BOTTOM)
+                 for th in KICAD_HOLES]
+    # Preserve the outer perimeter wall (V13 wall footprint at z=22) so it stays solid 13.7..20.7
+    from shapely.geometry import Polygon
+    sec = m.section(plane_origin=[0, 0, 22.0], plane_normal=[0, 0, 1])
+    wall_poly = max((Polygon(l[:, :2]) for l in sec.discrete if len(l) > 3), key=lambda p: p.area).buffer(0.0)
+    wall_keep = trimesh.creation.extrude_polygon(wall_poly, 20.0 - RIB_MAX + 0.4)
+    wall_keep.apply_translation((0, 0, RIB_MAX - 0.2))
+    rib_cut_hollow = diff(rib_cut, boss_keep + [wall_keep])
+    cuts.append(rib_cut_hollow)
+
+    m = diff(m, cuts)
+    m = diff(m, socket_reliefs(side))
+    # (z0.5 bottom recess raised to 0.6 below, after the boolean cuts)
+    # 4. Locating/clamping pins on the boss tops (moved off the keyplate so it prints flat, no supports).
+    #    Same OD 3.6 / ID 2.3 as the old keyplate spigots; top at the keyplate underside (20.72).
+    pins = [cyl(*kicad_to_case(side, *KICAD_HOLES[th]), PIN_R, PCB_BOTTOM - 0.5, PIN_TOP) for th in KICAD_HOLES]
+    m = trimesh.boolean.union([m] + pins, engine='manifold')
+    # insert pilot (d3.0, to z 11.9) + pin bore (d2.3), cut in one go so they overlap cleanly
+    bores = []
+    for th in KICAD_HOLES:
+        cx, cy = kicad_to_case(side, *KICAD_HOLES[th])
+        bores += [cyl(cx, cy, 1.5, 11.9, PCB_BOTTOM), cyl(cx, cy, PIN_BORE_R, PCB_BOTTOM - 0.5, PIN_TOP + 1.0)]
+    m = diff(m, bores)
+    m = fill_pad_cavities(m)
+    m = clean_bosses(m)
+    m = flush_bottom(m)
+    if side == 'right': m = shift_corner_channels(m)
+    return deepen_recess(m, 0.50, 0.60)
+
+def deepen_recess(k, z_from, z_to, min_area=0.5):
+    """Raise the ceiling of a shallow bottom-face recess from z_from to z_to so it lands on a 0.2 mm layer boundary
+    (a 0.3 / 0.5 mm recess makes the slicer insert 0.1 mm layers and print a floating first layer)."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    dn = (k.face_normals[:, 2] < -0.99) & (abs(k.triangles_center[:, 2] - z_from) < 0.02)
+    g = unary_union([Polygon(t[:, :2]).buffer(0) for t in k.triangles[dn] if Polygon(t[:, :2]).area > 1e-9]).buffer(0)
+    cutters = []
+    for q in getattr(g, 'geoms', [g]):
+        if q.geom_type == 'Polygon' and q.area > min_area:
+            c = trimesh.creation.extrude_polygon(q.buffer(0.003), z_to - z_from + 0.05); c.apply_translation((0, 0, z_from - 0.05)); cutters.append(c)
+    print(f'  recess {z_from}->{z_to}: {len(cutters)} blobs, area {g.area:.0f} mm2')
+    if not cutters: return k
+    return trimesh.boolean.difference([k, trimesh.boolean.union(cutters, engine='manifold')], engine='manifold')
+
+
+CORNER_POCKETS = [(57.8, 37.7), (57.8, 109.7)]   # right keyplate: old V9 cover-post seats (r 3.7 pockets in the rim corners)
+
+def fill_corner_pockets(k, rim_top):
+    """The right rim corners at x 57.8 had round seats for the V9 cover posts. The V14 cover has its posts at the
+    screw holes instead, so these seats are orphans: they cut the corner ears down to a hairline crescent (the 'slit').
+    Fill each with the ear footprint (z 5.0 section) inside r 4.3, from z 5.2 up to the rim top."""
+    from shapely.geometry import Polygon, Point
+    from shapely.ops import unary_union
+    from shapely.affinity import affine_transform
+    sec = k.section(plane_origin=[0, 0, 5.0], plane_normal=[0, 0, 1]); pl, T = sec.to_2D()
+    g = unary_union([Polygon(q.exterior.coords, [i.coords for i in q.interiors]) for q in pl.polygons_full])
+    g = affine_transform(g, [T[0, 0], T[0, 1], T[1, 0], T[1, 1], T[0, 3], T[1, 3]]).buffer(0)
+    fills = []
+    for cx, cy in CORNER_POCKETS[:1]:
+        reg = g.intersection(Point(cx, cy).buffer(4.3, 96))
+        for q in getattr(reg, 'geoms', [reg]):
+            if q.geom_type == 'Polygon' and q.area > 1.0:
+                f = trimesh.creation.extrude_polygon(q, rim_top - 5.2); f.apply_translation((0, 0, 5.2)); fills.append(f)
+    # top-right corner: the rim there is a flange hanging off the plate (underside z 5.6), so no z 5.0 footprint exists.
+    # Rebuild its ear as disk(r 3.9) intersected with the two bars (top bar y 107.0..114.2, right bar x 55.8..61.7).
+    from shapely.geometry import box as sbox
+    cx, cy = CORNER_POCKETS[1]
+    ear = Point(cx, cy).buffer(3.9, 96).intersection(unary_union([sbox(0, 107.0, 61.7, 114.2), sbox(55.8, 100, 61.7, 114.2)]))
+    f = trimesh.creation.extrude_polygon(ear, rim_top - 5.4); f.apply_translation((0, 0, 5.4)); fills.append(f)
+    print(f'  corner pockets filled: {len(fills)}')
+    k = trimesh.boolean.union([k] + fills, engine='manifold') if fills else k
+    # the ear arcs stuck out 0.4-0.7 mm past the straight right bar edge (x 61.0): trim them flush
+    trims = []
+    for y0, y1 in ((32.0, 42.0), (104.0, 116.0)):
+        t = trimesh.creation.box(extents=(2.0, y1 - y0, rim_top + 1.0 - 1.8)); t.apply_translation((62.0, (y0 + y1) / 2, 1.8 + (rim_top + 1.0 - 1.8) / 2))
+        trims.append(t)   # trimmed only above the plate (z > 1.8)
+    for t in trims: k = trimesh.boolean.difference([k, t], engine='manifold')
+    return k
+
+
+RIM_POCKETS_OLD = [(2.6, 37.7), (2.6, 109.7), (30.5, 36.7), (30.5, 110.7)]      # cover-post seats in the right keyplate rim
+RIM_POCKET_R_OLD, RIM_POCKET_R = 3.75, 2.7       # old r 3.55 pockets bit through the 7.2 mm bars (0.05-0.15 mm skin) and the rounded corners
+
+def rebuild_rim_pockets(k, rim_top):
+    """Fill the four rim pockets/bores inside the rim's own outline (z 5.0 footprint) and recut them smaller. The two corner axes move from
+    x 2.6 to x 3.6 (same move as the case channel) so nothing breaks out through the rim edge any more."""
+    from shapely.geometry import Polygon, Point
+    from shapely.ops import unary_union
+    from shapely.affinity import affine_transform
+    sec = k.section(plane_origin=[0, 0, 5.0], plane_normal=[0, 0, 1]); pl, T = sec.to_2D()
+    env = unary_union([Polygon(q.exterior) for q in pl.polygons_full])
+    env = affine_transform(env, [T[0, 0], T[0, 1], T[1, 0], T[1, 1], T[0, 3], T[1, 3]]).buffer(0)
+    fills = []
+    for cx, cy in RIM_POCKETS_OLD:
+        corner = cx < 10
+        for r, z0, z1 in ((RIM_POCKET_R_OLD, 5.4, rim_top), (2.3, 0.0, 5.5) if corner else (None, 0, 0)):
+            if r is None: continue
+            reg = env.intersection(Point(cx, cy).buffer(r, 96))
+            for q in getattr(reg, 'geoms', [reg]):
+                if q.geom_type == 'Polygon' and q.area > 0.5:
+                    f = trimesh.creation.extrude_polygon(q, z1 - z0); f.apply_translation((0, 0, z0)); fills.append(f)
+    print(f'  rim pocket fills: {len(fills)}')
+    for f in fills: k = trimesh.boolean.union([k, f], engine='manifold')
+    for cx, cy in RIM_POCKETS_OLD:
+        nx = CORNER_X_NEW if cx < 10 else cx
+        k = trimesh.boolean.difference([k, cyl(nx, cy, RIM_POCKET_R, 5.5, rim_top + 0.5)], engine='manifold')
+        if cx < 10:
+            k = trimesh.boolean.difference([k, cyl(nx, cy, 2.25, -0.5, 3.5)], engine='manifold')
+            k = trimesh.boolean.difference([k, cyl(nx, cy, 1.15, 3.4, 5.6)], engine='manifold')
+    return k
+
+
+def trim_rim_to_cover(k, rim_top):
+    """The rim corner ears stuck 0.2-0.5 mm past the cover skirt's rounded corner (a light sliver and small jogs in the seam). Cut the rim
+    (z > plate top) to the cover's own outline so cover and rim share one flush edge."""
+    from shapely.geometry import Polygon, box as sbox
+    from shapely.ops import unary_union
+    from shapely.affinity import affine_transform
+    cov = trimesh.load(OUT / 'sofle_v14_right_trackpad_cover.stl')
+    sec = cov.section(plane_origin=[0, 0, 30.5], plane_normal=[0, 0, 1]); pl, T = sec.to_2D()
+    outline = unary_union([Polygon(q.exterior) for q in pl.polygons_full])
+    outline = affine_transform(outline, [T[0, 0], T[0, 1], T[1, 0], T[1, 1], T[0, 3], T[1, 3]]).buffer(0)
+    region = sbox(-3.0, 30.0, 64.0, 118.0).difference(outline)
+    n = 0
+    for q in getattr(region, 'geoms', [region]):
+        if q.geom_type == 'Polygon' and q.area > 0.01:
+            c = trimesh.creation.extrude_polygon(q, rim_top + 1.0 - 3.0); c.apply_translation((0, 0, 3.0))
+            k = trimesh.boolean.difference([k, c], engine='manifold'); n += 1
+    print(f'  rim trimmed to cover outline with {n} cutters; outline bounds {np.round(outline.bounds, 2).tolist()}')
+    return k
+
+
+def redesign_left_knob_and_gaps(k):
+    """Redesign the left keyplate top-left area:
+    1. Soften the harsh rectangular encoder knob base with 2.5 mm rounded corners and a 0.7 mm 45-deg chamfered rim.
+    2. Fill the ugly horizontal slit (y 53.5..71.3, x 119.5..144.5) solid with 1.8 mm plate material.
+    3. Fill the two orphan OLED standoff screw holes at (140.43, 68.2) and (140.43, 107.2).
+    4. Add smooth 2.0 mm fillets to the inside corners of the MCU cutout (119.93, 71.25) and (138.73, 71.25).
+    """
+    from shapely.geometry import box as sbox, Point
+    cx, cy = 130.4214, 46.8099
+    w, h = 19.0, 16.0
+    r = 2.5
+
+    # 1. Round the 4 outer vertical corners of the encoder base
+    sharp_box = sbox(cx - w/2 - 0.2, cy - h/2 - 0.2, cx + w/2 + 0.2, cy + h/2 + 0.2)
+    inset = sbox(cx - w/2 + r, cy - h/2 + r, cx + w/2 - r, cy + h/2 - r)
+    rounded_poly = inset.buffer(r, resolution=32)
+    corner_diff = sharp_box.difference(rounded_poly)
+    corner_cutter = trimesh.creation.extrude_polygon(corner_diff, 5.0)
+    corner_cutter.apply_translation((0, 0, 1.7))
+
+    # Chamfer the top rim (0.7 mm chamfer from z=5.8 to 6.5)
+    chamfer_slices = []
+    n_steps = 7
+    for i in range(n_steps):
+        z_bot = 5.8 + i * (0.7 / n_steps)
+        z_thick = 0.7 / n_steps + 0.01
+        inset_dist = (i + 1) * (0.7 / n_steps)
+        inset_box = sbox(cx - w/2 + r + inset_dist, cy - h/2 + r + inset_dist,
+                         cx + w/2 - r - inset_dist, cy + h/2 - r - inset_dist)
+        keep_poly = inset_box.buffer(r, resolution=32)
+        cut_poly = sharp_box.difference(keep_poly)
+        sl = trimesh.creation.extrude_polygon(cut_poly, z_thick)
+        sl.apply_translation((0, 0, z_bot))
+        chamfer_slices.append(sl)
+    chamfer_cutter = trimesh.boolean.union(chamfer_slices, engine='manifold')
+
+    # 2. Fill the slit between knob base and MCU frame (with overlap into adjacent walls)
+    slit_fill = trimesh.creation.box(extents=(144.5 - 119.5, 71.3 - 53.5, 1.8))
+    slit_fill.apply_translation(((119.5 + 144.5) / 2, (53.5 + 71.3) / 2, 0.9))
+
+    # 3. Fill the two orphan OLED standoff screw holes
+    h1 = trimesh.creation.cylinder(radius=1.8, height=1.8)
+    h1.apply_translation((140.43, 68.2, 0.9))
+    h2 = trimesh.creation.cylinder(radius=1.8, height=1.8)
+    h2.apply_translation((140.43, 107.2, 0.9))
+
+    # 4. Add fillets to inside corners of MCU cutout with overlap
+    def fillet_corner(cx, cy, qx, qy, r, ov=0.2):
+        x0, x1 = sorted([cx - qx * ov, cx + qx * r])
+        y0, y1 = sorted([cy - qy * ov, cy + qy * r])
+        box_2d = sbox(x0, y0, x1, y1)
+        center = Point(cx + qx * r, cy + qy * r)
+        circle = center.buffer(r, resolution=32)
+        fillet = box_2d.difference(circle)
+        return trimesh.creation.extrude_polygon(fillet, 1.8)
+
+    f1 = fillet_corner(119.93, 71.25, 1, 1, 2.0, ov=0.2)
+    f2 = fillet_corner(138.73, 71.25, -1, 1, 2.0, ov=0.2)
+
+    # Apply operations
+    k = trimesh.boolean.difference([k, corner_cutter, chamfer_cutter], engine='manifold')
+    k = trimesh.boolean.union([k, slit_fill, h1, h2, f1, f2], engine='manifold')
+    print('  left keyplate: softened knob base, filled horizontal slit and orphan standoff holes')
+    return k
+
+
+def build_keyplate(side):
+    """V13 keyplate minus its 5 spigots, dropped so the flat plate underside is z=0 (prints on the bed, no supports).
+    In the assembly it sits at z = PIN_TOP (20.72)."""
+    k = trimesh.load(SRC / f'sofle_v13_onepiece_{side}_keyplate.stl')
+    cutter = trimesh.creation.box(extents=(400, 400, KEYPLATE_UNDERSIDE + 2.0))
+    cutter.apply_translation((100, 60, (KEYPLATE_UNDERSIDE - 2.0) / 2))      # z -2 .. 4.80
+    k = trimesh.boolean.difference([k, cutter], engine='manifold')
+    k.apply_translation((0, 0, -k.bounds[0][2]))
+    # left: the pad over the encoder is a ceiling over the encoder body, must stay open (clearance.py FAIL if filled)
+    # fill_under_ledges() is intentionally NOT applied: the ledges are only 0.8-1.7 mm above the plate (tiny arcs), and
+    # filling under them left hairline fins/slits at the cover-rim screw bosses. Kept for reference.
+    if side == 'left':
+        k = redesign_left_knob_and_gaps(k)
+    elif side == 'right':
+        k = fill_corner_pockets(k, k.bounds[1][2])
+        k = rebuild_rim_pockets(k, k.bounds[1][2])
+        k = trim_rim_to_cover(k, k.bounds[1][2])
+    return deepen_recess(k, 0.30, 0.40)      # switch-body relief rings: 0.4 = two clean 0.2 layers
+
+
+def fill_under_ledges(k, plate_top=1.8):
+    """Under every ledge/pad that hangs above the plate but still lies over the plate, grow a solid column down to
+    the plate top, so it prints without support. Ledges overhanging past the plate edge are reported, not filled."""
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    from shapely.affinity import affine_transform
+    sec = k.section(plane_origin=[0, 0, 0.9], plane_normal=[0, 0, 1]); pl, T = sec.to_2D()
+    plate = unary_union([Polygon(q.exterior.coords, [i.coords for i in q.interiors]) for q in pl.polygons_full])
+    plate = affine_transform(plate, [T[0, 0], T[0, 1], T[1, 0], T[1, 1], T[0, 3], T[1, 3]]).buffer(0)
+    dn = (k.face_normals[:, 2] < -0.99) & (k.triangles_center[:, 2] > plate_top + 0.1)
+    cols, left_out = [], 0.0
+    zs = np.round(k.triangles_center[dn, 2], 2); tri = k.triangles[dn]
+    for z in np.unique(zs):
+        g = unary_union([Polygon(t[:, :2]).buffer(0) for t in tri[zs == z] if Polygon(t[:, :2]).area > 1e-9]).buffer(0)
+        ins = g.buffer(0.02).intersection(plate.buffer(0.02))   # slightly oversize: shrinking left 0.03 mm slits against the walls
+        left_out += g.area - ins.area
+        for q in getattr(ins, 'geoms', [ins]):
+            if q.area > 0.5 and q.geom_type == 'Polygon':
+                c = trimesh.creation.extrude_polygon(q, z + 0.4 - 0.9); c.apply_translation((0, 0, 0.9)); cols.append(c)
+    print(f'  ledge columns: {len(cols)}, overhang left outside plate edge: {left_out:.0f} mm2')
+    return trimesh.boolean.union([k] + cols, engine='manifold') if cols else k
+
+def _roundtrip(m, snap):
+    import io
+    c = trimesh.Trimesh(np.round(m.vertices, 3) if snap else m.vertices, m.faces, process=bool(snap))
+    if snap: c.update_faces(c.nondegenerate_faces()); c.remove_unreferenced_vertices()
+    c = trimesh.load(io.BytesIO(c.export(file_type='stl')), file_type='stl')   # what the slicer will read
+    parts = sorted(c.split(only_watertight=False), key=lambda q: -abs(q.volume))
+    if len(parts) > 1 and not all(abs(q.volume) < 1.0 for q in parts[1:]): return None   # a real second body
+    return parts[0] if parts[0].is_watertight else None
+
+def clean(m):
+    """Return a mesh that is still one watertight body after the float32 STL round trip (as-is, else snapped to
+    1 um with stray < 1 mm3 slivers dropped). Raises instead of silently exporting a broken mesh."""
+    for snap in (False, True):
+        c = _roundtrip(m, snap)
+        if c is not None: return c
+    raise RuntimeError('clean(): no watertight single-body mesh after STL round trip')
+
+def report(name, m):
+    b = m.bounds
+    print(f'{name}: watertight={m.is_watertight} vol={m.volume/1000:.2f} cm3 '
+          f'bbox=({b[1][0]-b[0][0]:.2f} x {b[1][1]-b[0][1]:.2f} x {b[1][2]-b[0][2]:.2f}) min={np.round(b[0],3).tolist()}')
+
+if __name__ == '__main__':
+    for side in ('left', 'right'):
+        c = clean(build_case(side)); c.export(OUT / f'sofle_v14_onepiece_{side}_case.stl'); report(f'{side} case', c)
+        k = clean(build_keyplate(side)); k.export(OUT / f'sofle_v14_onepiece_{side}_keyplate.stl'); report(f'{side} keyplate', k)
+    shutil.copy(SRC / 'sofle_v9_right_trackpad_cover_1p0.stl', OUT / 'sofle_v9_right_trackpad_cover_1p0.stl')
+    print('V14 Slim build complete! Keyplate z offset in case =', PIN_TOP)

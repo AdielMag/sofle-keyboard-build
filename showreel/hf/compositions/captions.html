@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Outfit", sans-serif; }
+    .cap { position: absolute; left: 0; width: 1920px; bottom: 100px; text-align: center; font-size: 58px; font-weight: 700; letter-spacing: -0.015em; color: #eaf3f1; text-shadow: 0 2px 18px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.6); overflow: visible; }
+    .cap span { padding: 0 14px; }
+    .cap b { color: #3ddbb0; font-weight: 800; }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1920" data-height="1080">
+    <div id="cap0" class="cap clip" data-start="0.78" data-duration="1.52"><span>Meet Sofle Touch,</span></div>
+    <div id="cap1" class="cap clip" data-start="2.46" data-duration="1.54"><span>a wireless split keyboard,</span></div>
+    <div id="cap2" class="cap clip" data-start="4.06" data-duration="1.24"><span>built from <b>scratch.</b></span></div>
+    <div id="cap3" class="cap clip" data-start="6.68" data-duration="2.12"><span>Fifty-eight <b>low-profile</b> keys</span></div>
+    <div id="cap4" class="cap clip" data-start="8.84" data-duration="1.31"><span>in two halves,</span></div>
+    <div id="cap5" class="cap clip" data-start="10.2" data-duration="1.25"><span>with an <b>OLED</b></span></div>
+    <div id="cap6" class="cap clip" data-start="11.56" data-duration="1.64"><span>and an encoder on the left.</span></div>
+    <div id="cap7" class="cap clip" data-start="14.0" data-duration="2.25"><span>On the right, a full <b>trackpad,</b></span></div>
+    <div id="cap8" class="cap clip" data-start="16.32" data-duration="1.78"><span>hidden under a <b>one-millimetre</b></span></div>
+    <div id="cap9" class="cap clip" data-start="18.16" data-duration="1.44"><span>printed skin,</span></div>
+    <div id="cap10" class="cap clip" data-start="19.68" data-duration="1.37"><span><b>no cut-out,</b></span></div>
+    <div id="cap11" class="cap clip" data-start="21.12" data-duration="1.58"><span>no screws on top.</span></div>
+    <div id="cap12" class="cap clip" data-start="23.4" data-duration="1.55"><span>Folding <b>stands.</b></span></div>
+    <div id="cap13" class="cap clip" data-start="25.0" data-duration="1.45"><span>Three angles.</span></div>
+    <div id="cap14" class="cap clip" data-start="26.5" data-duration="1.2"><span>Rock <b>steady.</b></span></div>
+    <div id="cap15" class="cap clip" data-start="29.28" data-duration="2.92"><span>ZMK firmware. Bluetooth.</span></div>
+    <div id="cap16" class="cap clip" data-start="32.24" data-duration="0.86"><span>Your keyboard,</span></div>
+    <div id="cap17" class="cap clip" data-start="33.7" data-duration="1.0"><span>your <b>rules.</b></span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#cap0', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 0.78);
+    tl.to('#cap0', {opacity:0,duration:0.12,ease:'power2.in'}, 2.18);
+    tl.fromTo('#cap1', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 2.46);
+    tl.to('#cap1', {opacity:0,duration:0.12,ease:'power2.in'}, 3.88);
+    tl.fromTo('#cap2', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 4.06);
+    tl.to('#cap2', {opacity:0,duration:0.12,ease:'power2.in'}, 5.18);
+    tl.fromTo('#cap3', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 6.68);
+    tl.to('#cap3', {opacity:0,duration:0.12,ease:'power2.in'}, 8.68);
+    tl.fromTo('#cap4', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 8.84);
+    tl.to('#cap4', {opacity:0,duration:0.12,ease:'power2.in'}, 10.03);
+    tl.fromTo('#cap5', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 10.2);
+    tl.to('#cap5', {opacity:0,duration:0.12,ease:'power2.in'}, 11.33);
+    tl.fromTo('#cap6', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 11.56);
+    tl.to('#cap6', {opacity:0,duration:0.12,ease:'power2.in'}, 13.08);
+    tl.fromTo('#cap7', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 14.0);
+    tl.to('#cap7', {opacity:0,duration:0.12,ease:'power2.in'}, 16.13);
+    tl.fromTo('#cap8', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 16.32);
+    tl.to('#cap8', {opacity:0,duration:0.12,ease:'power2.in'}, 17.98);
+    tl.fromTo('#cap9', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 18.16);
+    tl.to('#cap9', {opacity:0,duration:0.12,ease:'power2.in'}, 19.48);
+    tl.fromTo('#cap10', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 19.68);
+    tl.to('#cap10', {opacity:0,duration:0.12,ease:'power2.in'}, 20.93);
+    tl.fromTo('#cap11', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 21.12);
+    tl.to('#cap11', {opacity:0,duration:0.12,ease:'power2.in'}, 22.58);
+    tl.fromTo('#cap12', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 23.4);
+    tl.to('#cap12', {opacity:0,duration:0.12,ease:'power2.in'}, 24.83);
+    tl.fromTo('#cap13', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 25.0);
+    tl.to('#cap13', {opacity:0,duration:0.12,ease:'power2.in'}, 26.33);
+    tl.fromTo('#cap14', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 26.5);
+    tl.to('#cap14', {opacity:0,duration:0.12,ease:'power2.in'}, 27.58);
+    tl.fromTo('#cap15', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 29.28);
+    tl.to('#cap15', {opacity:0,duration:0.12,ease:'power2.in'}, 32.08);
+    tl.fromTo('#cap16', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 32.24);
+    tl.to('#cap16', {opacity:0,duration:0.12,ease:'power2.in'}, 32.98);
+    tl.fromTo('#cap17', {opacity:0,y:18,filter:'blur(6px)'}, {opacity:1,y:0,filter:'blur(0px)',duration:0.18,ease:'power3.out'}, 33.7);
+    tl.to('#cap17', {opacity:0,duration:0.12,ease:'power2.in'}, 34.58);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

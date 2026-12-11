@@ -1,0 +1,15 @@
+Sofle Touch case models, print files, renders and documentation
+Copyright (c) 2026 Adiel Magenheim
+
+Licensed under the Creative Commons Attribution-ShareAlike 4.0 International
+License (CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/
+Full legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+This covers the files in case/ (STL, 3MF, STEP, .blend), docs/, showreel/
+media and the Markdown documentation. Source code and scripts (*.py, *.js,
+*.html, *.sh) are under the MIT License in LICENSE.
+
+Attribution: early case geometry (V6-V11) was derived from "Sofle RGB MX/choc
+Case (PandaKB)" by Hills8, https://www.printables.com/model/1460705, licensed
+CC BY 4.0. Changes: integrated trackpad enclosure, one-piece shells, stand
+pockets, internal fasteners, and a full parametric rebuild in V21.

@@ -1,0 +1,5 @@
+assets/frames/
+assets/logs/
+assets/*.mp3
+hf/.hyperframes/
+hf/node_modules/

@@ -1,0 +1,132 @@
+{
+ "sofle_v14_onepiece_left_case": {
+  "watertight": true,
+  "volume_ok": true,
+  "bodies": 1,
+  "size": [
+   153.4,
+   121.7,
+   20.7
+  ],
+  "wall": {
+   "min": 0.01,
+   "p05": 1.8,
+   "median": 9.1
+  },
+  "open_edges": 0,
+  "as_stored": {
+   "overhang_mm2": 3099,
+   "height": 20.7,
+   "overhang_pct_area": 5.7
+  },
+  "flip_x180": {
+   "overhang_mm2": 13751,
+   "height": 20.7,
+   "overhang_pct_area": 25.3
+  }
+ },
+ "sofle_v14_onepiece_right_case": {
+  "watertight": true,
+  "volume_ok": true,
+  "bodies": 1,
+  "size": [
+   182.4,
+   121.7,
+   20.7
+  ],
+  "wall": {
+   "min": 0.01,
+   "p05": 1.8,
+   "median": 7.5
+  },
+  "open_edges": 0,
+  "as_stored": {
+   "overhang_mm2": 3101,
+   "height": 20.7,
+   "overhang_pct_area": 4.9
+  },
+  "flip_x180": {
+   "overhang_mm2": 16321,
+   "height": 20.7,
+   "overhang_pct_area": 25.8
+  }
+ },
+ "sofle_v14_onepiece_left_keyplate": {
+  "watertight": true,
+  "volume_ok": true,
+  "bodies": 1,
+  "size": [
+   153.4,
+   121.7,
+   6.5
+  ],
+  "wall": {
+   "min": 0.25,
+   "p05": 1.4,
+   "median": 1.8
+  },
+  "open_edges": 0,
+  "as_stored": {
+   "overhang_mm2": 2715,
+   "height": 6.5,
+   "overhang_pct_area": 12.1
+  },
+  "flip_x180": {
+   "overhang_mm2": 8541,
+   "height": 6.5,
+   "overhang_pct_area": 38.0
+  }
+ },
+ "sofle_v14_onepiece_right_keyplate": {
+  "watertight": true,
+  "volume_ok": true,
+  "bodies": 1,
+  "size": [
+   182.4,
+   121.7,
+   7.7
+  ],
+  "wall": {
+   "min": 0.05,
+   "p05": 1.4,
+   "median": 1.8
+  },
+  "open_edges": 0,
+  "as_stored": {
+   "overhang_mm2": 2875,
+   "height": 7.7,
+   "overhang_pct_area": 10.9
+  },
+  "flip_x180": {
+   "overhang_mm2": 7844,
+   "height": 7.7,
+   "overhang_pct_area": 29.7
+  }
+ },
+ "sofle_v14_right_trackpad_cover": {
+  "watertight": true,
+  "volume_ok": true,
+  "bodies": 1,
+  "size": [
+   61.0,
+   81.0,
+   6.5
+  ],
+  "wall": {
+   "min": 0.05,
+   "p05": 1.5,
+   "median": 1.5
+  },
+  "open_edges": 0,
+  "as_stored": {
+   "overhang_mm2": 4893,
+   "height": 6.5,
+   "overhang_pct_area": 41.0
+  },
+  "flip_x180": {
+   "overhang_mm2": 68,
+   "height": 6.5,
+   "overhang_pct_area": 0.6
+  }
+ }
+}

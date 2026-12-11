@@ -1,15 +1,29 @@
-# Sofle - latest print set = V20 round 26 (cases: print defects + outer-wall hairlines closed r21-22, right battery bay under trackpad r24-25, bottom switch cutout widened/opened r26; keyplates round 18)
+# Latest print set: V21
 
-User-approved ("awesome version"). Frozen copy: `v20/release_r17/` (+ the hood build script).
+Copies of the current V21 files, renamed only by folder. Source, checks and full notes: [`../v21/`](../v21/README.md).
 
-| File | Source |
-|---|---|
-| sofle_onepiece_left_case.stl | v20/one-piece/sofle_v20_onepiece_left_case.stl (round 19: foot flush with the wall at the USB end, no ledge) |
-| sofle_onepiece_left_keyplate_with_oled_hood.stl | v20/one-piece/sofle_v20_left_keyplate_hood_1.stl (round 18: + 0.87 key wall, no seam on the outside corners; round 17: hood flush with plate edges, smooth r1 lid; OLED window x 126.3..134.5) |
-| sofle_onepiece_left_keyplate_with_oled_hood_PRINT_A1.gcode.3mf | sliced: A1 0.4, 0.20 Standard, 15%, 2 walls, supports normal(auto), seam = back; 73 min, 25.8 g |
-| sofle_onepiece_left_keyplate.stl | plain left keyplate (no hood), alternative |
-| sofle_onepiece_right_case.stl / right_keyplate.stl | v20/one-piece |
-| sofle_right_trackpad_cover(_PRINT_skin_down).stl | v20/one-piece |
+![V21](v21_hero.png)
 
-Details and history: `v20/README.md` (Round 17, Round 21 for the cases).
-| sofle_onepiece_{left,right}_case_PRINT_A1.gcode.3mf | sliced round 26 (Bambu Studio CLI): A1 0.4, 0.20, PLA Basic, 15%, 2 walls, no supports; left 2h00 76.5 g, right 2h11 88.8 g. From v20/slicer/Sofle_V20_{left,right}_case_r26_sliced.gcode.3mf |
+Bambu Lab A1, 0.4 mm nozzle, 0.20 mm layers, PLA, 15 % infill, 2 walls, seam at the back. STLs are already in print orientation.
+
+| Part | STL | Sliced A1 project | Time / filament |
+|---|---|---|---|
+| Left case | `sofle_v21_left_case.stl` | `Sofle_V21_left_case.gcode.3mf` | 1 h 38, 56 g, no supports |
+| Right case | `sofle_v21_right_case.stl` | `Sofle_V21_right_case.gcode.3mf` | 1 h 56, 68 g, no supports |
+| Left keyplate + OLED hood + knob cover | `sofle_v21_left_keyplate_PRINT.stl` | `Sofle_V21_left_keyplate_hood.gcode.3mf` | 1 h 09, 22 g, supports on build plate |
+| Right keyplate (with trackpad frame) | `sofle_v21_right_keyplate_PRINT.stl` | `Sofle_V21_right_keyplate.gcode.3mf` | 50 min, 15 g |
+| Trackpad cover, touch face down | `sofle_v21_right_trackpad_cover_PRINT_skin_down.stl` | `Sofle_V21_right_trackpad_cover_FACEDOWN.gcode.3mf` | 29 min, 14 g, no supports |
+| Plate spacer rings x12 (10 used) | `sofle_v21_plate_spacers_x12_PRINT.stl` | `Sofle_V21_plate_spacers_x12.gcode.3mf` | 10 min, 1 g |
+| Everything, one part per plate | | `Sofle_V21_ALL_PARTS.gcode.3mf` | |
+
+`sofle_v21_assembled.blend` is the assembled Blender scene.
+
+Print the coupons in [`../v21/coupons/`](../v21/coupons/) first (`../v21/slicer/Sofle_V21_coupons_ALL.gcode.3mf`, 1 h 10).
+
+## Fasteners
+
+- 9x M2x8 button head (keyplates: 5 left, 4 right) into M2 heat-set inserts in the case bosses, each through a printed spacer ring.
+- 4x M2x5 from under the right case, through the access tunnels, into M2 inserts in the trackpad cover posts.
+- 14x M2 heat-set inserts (right TH7 gets a boss and spacer ring but no screw).
+
+Previous set (V20, printed and approved): [`../v20/`](../v20/README.md).

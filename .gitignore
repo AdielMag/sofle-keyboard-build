@@ -3,3 +3,12 @@ __pycache__/
 .DS_Store
 .venv/
 case/v15/blender/*.blend
+*.blend1
+*.sc.bak
+_work/
+.~*.lock
+/plan.md
+.plan-feedback.*
+.plan-previewer-*.json
+/result.json
+node_modules/

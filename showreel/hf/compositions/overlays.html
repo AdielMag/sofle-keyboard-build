@@ -1,0 +1,127 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Outfit", sans-serif; color: #eaf3f1; }
+    .mono { font-family: "JetBrains Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; }
+    .scrim { position: absolute; background: linear-gradient(90deg, rgba(5,8,10,0.78), rgba(5,8,10,0)); }
+    .teal { color: #3ddbb0; }
+    .eyebrow { position: absolute; font-size: 28px; color: #3ddbb0; }
+    .hero { position: absolute; font-weight: 900; line-height: 0.92; letter-spacing: -0.035em; }
+    .sub { position: absolute; font-size: 34px; font-weight: 400; color: #bcd0cc; letter-spacing: -0.01em; line-height: 1.3; }
+    .chip { position: absolute; padding: 14px 26px; border: 2px solid rgba(61,219,176,0.7); border-radius: 999px; font-size: 28px; background: rgba(5,8,10,0.62); color: #eaf3f1; white-space: nowrap; }
+    .chip.r { border-color: rgba(240,105,63,0.85); }
+    .rule { position: absolute; height: 3px; background: #3ddbb0; }
+    .flash { position: absolute; inset: 0; background: #d8fff4; opacity: 0; }
+    .num { position: absolute; font-weight: 900; letter-spacing: -0.05em; line-height: 0.85; }
+    .dotrow { position: absolute; display: flex; gap: 22px; align-items: center; }
+    .dot { width: 78px; height: 78px; border-radius: 50%; border: 3px solid rgba(234,243,241,0.35); display: flex; align-items: center; justify-content: center; font-family: "JetBrains Mono", monospace; font-size: 30px; color: rgba(234,243,241,0.55); background: rgba(5,8,10,0.55); }
+    .endcard { position: absolute; inset: 0; background: #05080a; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="overlays" data-width="1920" data-height="1080">
+    <div id="s1-scrim" class="scrim clip" data-start="0.2" data-duration="6.0" style="left:0;top:0;width:1100px;height:460px;"></div>
+    <div id="s1-eyebrow" class="eyebrow mono clip" data-start="0.7" data-duration="5.5" style="left:120px;top:92px;">Wireless · Split · Ergonomic</div>
+    <div id="s1-rule" class="rule clip" data-start="0.7" data-duration="5.5" style="left:120px;top:140px;width:170px;"></div>
+    <div id="s1-title" class="hero clip" data-start="0.9" data-duration="5.3" style="left:112px;top:160px;font-size:170px;"><span id="s1-t1">Sofle</span><br><span id="s1-t2" class="teal">Touch</span></div>
+
+    <div id="s2-scrim" class="scrim clip" data-start="6.5" data-duration="7.2" style="left:0;top:0;width:900px;height:1080px;"></div>
+    <div id="s2-eyebrow" class="eyebrow mono clip" data-start="6.9" data-duration="6.6" style="left:120px;top:112px;">Low-profile keys</div>
+    <div id="s2-num" class="num clip" data-start="6.9" data-duration="6.4" style="left:112px;top:150px;font-size:300px;"><span id="s2-n">0</span></div>
+    <div id="s2-chip1" class="chip mono clip" data-start="10.3" data-duration="3.2" style="left:120px;top:520px;">OLED display</div>
+    <div id="s2-chip2" class="chip r mono clip" data-start="11.6" data-duration="1.9" style="left:120px;top:604px;">Rotary encoder</div>
+
+    <div id="s3-scrim" class="scrim clip" data-start="14.3" data-duration="8.7" style="left:0;top:0;width:1000px;height:1080px;"></div>
+    <div id="s3-eyebrow" class="eyebrow mono clip" data-start="14.6" data-duration="8.2" style="left:120px;top:112px;">Printed touch skin</div>
+    <div id="s3-num" class="num clip" data-start="16.4" data-duration="6.1" style="left:112px;top:150px;font-size:300px;"><span id="s3-n">1</span><span id="s3-u" class="teal" style="font-size:120px;letter-spacing:-0.02em;"> mm</span></div>
+    <div id="s3-sub" class="sub clip" data-start="17.2" data-duration="5.6" style="left:120px;top:470px;">Azoteq TPS65, 65 × 49 mm,<br>sits right underneath.</div>
+    <div id="s3-chip1" class="chip mono clip" data-start="19.6" data-duration="3.2" style="left:120px;top:640px;">No cut-out</div>
+    <div id="s3-chip2" class="chip r mono clip" data-start="20.9" data-duration="1.9" style="left:120px;top:724px;">No screws on top</div>
+
+    <div id="s4-scrim" class="scrim clip" data-start="23.3" data-duration="5.5" style="left:0;top:0;width:1000px;height:560px;"></div>
+    <div id="s4-eyebrow" class="eyebrow mono clip" data-start="23.5" data-duration="5.2" style="left:120px;top:92px;">Folding aluminium stands</div>
+    <div id="s4-title" class="hero clip" data-start="23.6" data-duration="5.0" style="left:112px;top:140px;font-size:130px;">3 angles.<br><span class="teal">Rock steady.</span></div>
+    <div id="s4-dots" class="dotrow clip" data-start="23.6" data-duration="5.0" style="left:120px;top:440px;">
+      <div id="s4-d1" class="dot">1</div><div id="s4-d2" class="dot">2</div><div id="s4-d3" class="dot">3</div>
+    </div>
+
+    <div id="s5-c1" class="chip mono clip" data-start="29.7" data-duration="3.7" style="left:150px;top:96px;">ZMK firmware</div>
+    <div id="s5-c2" class="chip mono clip" data-start="30.05" data-duration="3.35" style="left:560px;top:96px;">Bluetooth LE</div>
+    <div id="s5-c3" class="chip r mono clip" data-start="30.4" data-duration="3.0" style="left:960px;top:96px;">nRF52840</div>
+    <div id="s5-c4" class="chip r mono clip" data-start="30.75" data-duration="2.65" style="left:1330px;top:96px;">58 keys</div>
+
+    <div id="endcard" class="endcard clip" data-start="33.2" data-duration="3.4"></div>
+    <div id="end-rule" class="rule clip" data-start="33.6" data-duration="3.0" style="left:880px;top:340px;width:160px;"></div>
+    <div id="end-title" class="hero clip" data-start="33.4" data-duration="3.2" style="left:0;width:1920px;top:380px;text-align:center;font-size:190px;"><span id="e1">Sofle</span> <span id="e2" class="teal">Touch</span></div>
+    <div id="end-sub" class="sub clip" data-start="33.8" data-duration="2.8" style="left:0;width:1920px;top:610px;text-align:center;font-size:40px;">Your keyboard, your rules.</div>
+
+    <div id="f1" class="flash clip" data-start="6.3" data-duration="0.4"></div>
+    <div id="f2" class="flash clip" data-start="13.7" data-duration="0.4"></div>
+    <div id="f3" class="flash clip" data-start="23.1" data-duration="0.4"></div>
+    <div id="f4" class="flash clip" data-start="28.9" data-duration="0.4"></div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    function rise(sel, at, outAt, y) {
+      tl.fromTo(sel, { opacity: 0, y: y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power4.out" }, at);
+      tl.to(sel, { opacity: 0, duration: 0.3, ease: "power2.in" }, outAt - 0.3);
+    }
+    function wipe(sel, at, outAt) {
+      tl.fromTo(sel, { scaleX: 0, transformOrigin: "left center" }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, at);
+      tl.to(sel, { opacity: 0, duration: 0.3 }, outAt - 0.3);
+    }
+    function scrim(sel, at, outAt) {
+      tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, at);
+      tl.to(sel, { opacity: 0, duration: 0.4 }, outAt - 0.4);
+    }
+
+    scrim("#s1-scrim", 0.2, 6.2);
+    rise("#s1-eyebrow", 0.7, 6.2, 20);
+    wipe("#s1-rule", 0.75, 6.2);
+    tl.fromTo("#s1-t1", { opacity: 0, y: 70, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power4.out" }, 0.9);
+    tl.fromTo("#s1-t2", { opacity: 0, y: 70, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power4.out" }, 1.1);
+    tl.to("#s1-title", { opacity: 0, duration: 0.35, ease: "power2.in" }, 5.85);
+
+    scrim("#s2-scrim", 6.5, 13.7);
+    rise("#s2-eyebrow", 6.9, 13.5, 20);
+    const cnt = { v: 0 };
+    tl.fromTo("#s2-num", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power4.out" }, 6.9);
+    tl.fromTo(cnt, { v: 0 }, { v: 58, duration: 1.7, ease: "power2.out", onUpdate: function () { document.querySelector("#s2-n").textContent = Math.round(cnt.v); } }, 7.0);
+    tl.to("#s2-num", { opacity: 0, duration: 0.3 }, 13.0);
+    rise("#s2-chip1", 10.3, 13.5, 24);
+    rise("#s2-chip2", 11.6, 13.5, 24);
+
+    scrim("#s3-scrim", 14.3, 23.0);
+    rise("#s3-eyebrow", 14.6, 22.8, 20);
+    tl.fromTo("#s3-num", { opacity: 0, y: 40, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 16.4);
+    tl.to("#s3-num", { opacity: 0, duration: 0.3 }, 22.2);
+    rise("#s3-sub", 17.2, 22.8, 24);
+    rise("#s3-chip1", 19.6, 22.8, 24);
+    rise("#s3-chip2", 20.9, 22.8, 24);
+
+    scrim("#s4-scrim", 23.3, 28.8);
+    rise("#s4-eyebrow", 23.5, 28.7, 20);
+    rise("#s4-title", 23.6, 28.7, 50);
+    tl.fromTo("#s4-dots", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 23.7);
+    tl.to("#s4-dots", { opacity: 0, duration: 0.3 }, 28.6);
+    [[23.5, "#s4-d1"], [25.1, "#s4-d2"], [26.7, "#s4-d3"]].forEach(function (p) {
+      tl.to(p[1], { borderColor: "#3ddbb0", color: "#3ddbb0", scale: 1.18, duration: 0.35, ease: "back.out(2)" }, p[0]);
+    });
+
+    rise("#s5-c1", 29.7, 33.4, 24);
+    rise("#s5-c2", 30.05, 33.4, 24);
+    rise("#s5-c3", 30.4, 33.4, 24);
+    rise("#s5-c4", 30.75, 33.4, 24);
+    tl.fromTo("#endcard", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 33.2);
+    tl.fromTo("#e1", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power4.out" }, 33.4);
+    tl.fromTo("#e2", { opacity: 0, y: 60, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "power4.out" }, 33.6);
+    tl.fromTo("#end-rule", { scaleX: 0, transformOrigin: "center center" }, { scaleX: 1, duration: 0.6, ease: "power3.out" }, 33.6);
+    tl.fromTo("#end-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 34.0);
+
+    [["#f1", 6.3], ["#f2", 13.7], ["#f3", 23.1], ["#f4", 28.9]].forEach(function (p) {
+      tl.fromTo(p[0], { opacity: 0 }, { opacity: 0.55, duration: 0.1, ease: "power2.out" }, p[1]);
+      tl.to(p[0], { opacity: 0, duration: 0.3, ease: "power2.in" }, p[1] + 0.1);
+    });
+
+    window.__timelines["overlays"] = tl;
+  </script>
+</template>
