@@ -20,8 +20,3 @@ Check an item only when it is verified on real hardware.
 - Use button-head M2 screws (head height 1.4 mm or less). Cheese heads stand 0.8 mm proud.
 - Battery polarity: red to B+, black to B-. Check before soldering.
 - Measure about 3.3 V on the trackpad header before connecting the TPS65 (max 3.6 V).
-
-## Firmware ([zmk-config-sofle](https://github.com/AdielMag/zmk-config-sofle))
-
-- [ ] Nothing in the keymap activates the ADJUST layer (the tri-layer was removed). Decide whether to add `&mo 3`.
-- [ ] `docs/STUDIO.md` and `docs/TRAY_APP.md` are partly out of date (unlock key location, tray app source path).
